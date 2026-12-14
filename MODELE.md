@@ -8,7 +8,7 @@ source non relue jusqu'au bout peut être citée de travers sur les détails. Le
 gardées, avec la raison.
 
 Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3. Peut-on les prédire ? ·
-4. Comment réagir · 5. Les pièges · 6. Bilan · Annexe : essai de backtest fait trop tôt.
+4. Comment réagir · 5. Les pièges · 6. Bilan.
 
 ## 1. Comment marchent BTC et ETH
 
@@ -255,70 +255,3 @@ Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3
 
 À trancher ensemble avant tout modèle : ce qu'on affiche comme prévision (direction ou seulement fourchette),
 et quelles données on accepte d'utiliser.
-
-## Annexe : essai de backtest fait trop tôt (14 décembre 2026)
-
-Fait avant que la revue soit discutée : ce n'est pas un choix de modèle. Le code est dans `app/modele.py` et
-`app/backtest.py`. **Conséquence à retenir : la période 2022-2026 a déjà été regardée.** Pour juger le futur
-modèle, il faudra tenir compte de ce regard (le dire, ou juger aussi sur des jours à venir).
-
-Règles essayées : R0 acheter moitié BTC, moitié ETH et garder ; R1 tendance (investi au-dessus de la moyenne
-mobile sur 50, 100 ou 200 jours, avec ou sans bande de ±5 %) ; R2 momentum (investi si le rendement sur 1, 4 ou
-12 semaines est positif) ; R3 rotation (tout dans la crypto qui a le plus monté sur 1, 4 ou 12 semaines, si
-elle a monté). Réglage sur 2017-2021, jugement sur 2022-2026, frais de 0,99 % par ordre.
-
-### Résultats (14 décembre 2026, `uv run bulletin backtest`)
-
-Budget de départ = 1, frais de 0,99 % par ordre. « Pire » : la plus forte baisse depuis un sommet. « Frais » :
-total payé, en part du budget de départ (il peut dépasser 100 % quand le budget a grossi).
-
-**Réglage, du 4 mars 2018 au 31 décembre 2021**
-
-| Règle | Final | Pire | Ordres | Frais |
-|---|---|---|---|---|
-| R0 acheter et garder | 4,09 | −81 % | 1 | 1,0 % |
-| R1 MM50 ±0 % | 6,16 | −59 % | 139 | 171,1 % |
-| **R1 MM50 ±5 %** | **11,87** | −53 % | 44 | 82,6 % |
-| R1 MM100 ±0 % | 6,38 | −50 % | 86 | 131,4 % |
-| R1 MM100 ±5 % | 9,69 | −50 % | 27 | 42,6 % |
-| R1 MM200 ±0 % | 3,41 | −64 % | 57 | 54,3 % |
-| R1 MM200 ±5 % | 4,49 | −67 % | 25 | 19,1 % |
-| R2 1 sem. | 1,16 | −66 % | 385 | 227,5 % |
-| R2 4 sem. | 2,86 | −67 % | 199 | 117,7 % |
-| R2 12 sem. | 3,19 | −76 % | 104 | 49,9 % |
-| R3 1 sem. | 1,41 | −77 % | 320 | 272,8 % |
-| R3 4 sem. | 1,11 | −83 % | 150 | 94,8 % |
-| R3 12 sem. | 0,76 | −85 % | 113 | 69,6 % |
-
-Retenue sur le réglage : **R1 MM50 ±5 %**. Seule la famille tendance bat la référence ; le momentum et la
-rotation perdent, surtout à cause des frais (plusieurs centaines d'ordres).
-
-**Jugement, du 1er janvier 2022 au 13 décembre 2026** (lancé une fois ; sur cette période le BTC finit au même
-prix, 47 723 → 47 601 $, et l'ETH perd 61 %, 3 766 → 1 470 $)
-
-| Règle | Final | Pire | Ordres | Frais |
-|---|---|---|---|---|
-| R0 acheter et garder | 0,69 | −69 % | 1 | 1,0 % |
-| **R1 MM50 ±5 %** | **0,85** | −51 % | 73 | 28,8 % |
-| R2 12 sem. | 0,69 | −52 % | 136 | 53,7 % |
-| R3 1 sem. | 0,03 | −97 % | 435 | 115,7 % |
-
-- La règle retenue fait mieux que garder (0,85 contre 0,69, soit +23 %) et tombe moins bas (−51 % contre −69 %),
-  mais **perd quand même de l'argent** sur une période où l'ETH s'effondre.
-- Les frais lui coûtent 0,29 du budget. Sans frais, elle finirait à 1,25 (calculé après coup, pour information :
-  ce chiffre ne sert à aucun choix).
-- Une seule période de test : l'écart avec la référence n'est pas testé statistiquement.
-
-**Prévision J+1 de la règle retenue, sur 2022-2026**
-
-| | Confiance si haussier / baissier | Brier (naïf) | Fourchette 80 % : contient | Score d'intervalle (fixe) |
-|---|---|---|---|---|
-| BTC | 53,8 % / 50,8 % | 0,2513 (0,2509) | 77 % | 0,1005 (0,1060) |
-| ETH | 54,2 % / 49,0 % | 0,2508 (0,2503) | 75 % | 0,1331 (0,1420) |
-
-- **La direction du lendemain ne vaut rien** : le score de Brier est légèrement moins bon que celui du modèle
-  naïf, pour les deux cryptos. C'est ce que la revue laissait attendre au jour près.
-- **La fourchette vaut quelque chose** : celle qui suit la volatilité des 30 derniers jours fait mieux que la
-  fourchette fixe (−5 % et −6 % sur le score), mais elle est un peu trop étroite (77 % et 75 % au lieu de 80 %).
-  La corriger maintenant serait la régler sur la période de jugement : c'est noté, pas corrigé.
-

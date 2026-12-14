@@ -17,6 +17,13 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-14 — backtest archivé (Fripon)
+
+- Fait : code du backtest retiré (`app/modele.py`, `app/backtest.py`, `tests/test_modele.py`, commande
+  `backtest`), récupérable au commit `91e686b` ; ses résultats passent de MODELE.md à
+  `archives/backtest-2026-12-14.md`. Restent la table `prix` et `uv run bulletin prix`.
+- Décision : le backtest ne sert plus de référence dans la discussion du modèle (demande de Fripon).
+
 ## 2026-12-14 — revue élargie, retour en arrière sur le modèle (Fripon)
 
 - Fait : MODELE.md réécrit en revue complète (fonctionnement de BTC et ETH, ce qui fait bouger les prix, méthodes
