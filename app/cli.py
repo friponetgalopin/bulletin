@@ -12,11 +12,25 @@ def main() -> None:
     serve.add_argument("--host", default=config.HOST)
     serve.add_argument("--port", type=int, default=config.PORT)
     sub.add_parser("init", help="crée ou met à jour la base (idempotent)")
+    sub.add_parser("prix", help="télécharge les clôtures BTC et ETH manquantes")
+    sub.add_parser("backtest", help="règle les variantes sur 2017-2021 et juge sur 2022-2026")
     args = parser.parse_args()
 
     if args.cmd == "init":
         db.init()
         print(f"✔ Base prête : {config.DB_PATH}")
+    elif args.cmd == "prix":
+        from app import prix
+
+        conn = db.connect()
+        print(f"✔ {prix.mettre_a_jour(conn)} jours ajoutés")
+        conn.close()
+    elif args.cmd == "backtest":
+        from app import backtest, prix
+
+        conn = db.connect()
+        print(backtest.rapport(*prix.series(conn)))
+        conn.close()
     elif args.cmd == "serve":
         import uvicorn
 

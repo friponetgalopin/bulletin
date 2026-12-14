@@ -17,6 +17,18 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-14 — backtest du modèle (Fripon)
+
+- Fait : table `prix` (symbole, jour, clôture) remplie par `uv run bulletin prix` depuis data-api.binance.vision
+  (3 406 jours BTC et ETH, sans trou) ; `uv run bulletin backtest` simule 13 variantes (app/modele.py,
+  app/backtest.py) ; résultats dans MODELE.md. Rien ne part vers l'extérieur à part ce téléchargement.
+- Décision : la règle gelée est choisie sur 2017-2021 seulement — la choisir sur 2022-2026 reviendrait à régler
+  dessus. Retenue : tendance MM50 ±5 %. Sur 2022-2026 elle finit à 0,85 contre 0,69 en gardant.
+- Décision : nouvel environnement cloud « bulletin » qui autorise data.binance.vision et data-api.binance.vision —
+  le Default bloquait les prix — environnement par défaut modifié écarté (il sert à tous les dépôts).
+- Question ouverte : la direction J+1 ne bat pas le naïf ; comment l'afficher (Fripon). Gel à confirmer (Fripon).
+- À suivre : → TODO.md
+
 ## 2026-12-14 — revue de la littérature (Fripon)
 
 - Fait : MODELE.md contient la revue (11 sources vérifiées sur leur notice ou résumé), les hypothèses et 13

@@ -11,6 +11,14 @@ CREATE TABLE IF NOT EXISTS settings (
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL
 );
+
+-- Clôture journalière (00:00 UTC, en USDT) d'un jour terminé ; source : archives publiques Binance.
+CREATE TABLE IF NOT EXISTS prix (
+    symbole TEXT NOT NULL,          -- BTC ou ETH
+    jour    TEXT NOT NULL,          -- AAAA-MM-JJ (UTC)
+    cloture REAL NOT NULL,
+    PRIMARY KEY (symbole, jour)
+);
 """
 
 

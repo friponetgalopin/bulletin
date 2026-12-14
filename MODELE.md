@@ -125,7 +125,7 @@ quand seul le résumé a été lu, c'est précisé.
 | Apprentissage automatique | — | écartée : voir point 6 |
 | Sentiment, financement des contrats à terme, on-chain | — | écartées pour la v1 : données en plus, risque de surajustement |
 
-## Règles candidates (à tester, rien n'est encore mesuré)
+## Règles candidates
 
 Budget fictif en USDC, positions possibles : USDC, BTC, ETH, ou un mélange. Frais de 0,99 % sur chaque ordre.
 
@@ -134,24 +134,82 @@ Budget fictif en USDC, positions possibles : USDC, BTC, ETH, ou un mélange. Fra
   *n* jours, sinon en USDC. Une bande de ± *b* % autour de la moyenne évite les allers-retours quand le prix
   la frôle. Paramètres : *n* ∈ {50, 100, 200}, *b* ∈ {0, 5 %}.
 - **R2 — Momentum** : investi si le rendement des *k* dernières semaines est positif. *k* ∈ {1, 4, 12}.
-- **R3 — Rotation** : R1, mais la part investie va à la crypto au meilleur momentum sur *k* semaines.
+- **R3 — Rotation** : tout le budget dans la crypto au meilleur rendement sur *k* semaines, si ce rendement est
+  positif ; sinon tout en USDC. *k* ∈ {1, 4, 12}.
 
-Soit 1 + 6 + 3 + 3 = 13 variantes au plus. Chacune est réglée sur 2017-2021 ; seule la meilleure de chaque
-famille passe sur 2022-2026, et une seule est gelée.
+Soit 1 + 6 + 3 + 3 = 13 variantes au plus. Chacune est mesurée sur 2017-2021 (à partir du 4 mars 2018, quand la
+moyenne sur 200 jours existe). Critère : la valeur finale du budget. La meilleure de chaque famille passe sur
+2022-2026, mais **celle qu'on gèle est choisie sur 2017-2021** : la choisir sur 2022-2026 reviendrait à régler
+dessus. Le jugement est lancé une seule fois, et noté tel quel ci-dessous.
 
 **La prévision J+1** de chaque jour, pour chaque crypto :
 - direction = celle de l'état de la règle (au-dessus de la moyenne : hausse) ;
 - confiance = part des jours en hausse dans cet état, mesurée sur 2017-2021 ;
 - fourchette à 80 % = quantiles 10 % et 90 % des rendements quotidiens des 30 derniers jours.
 
-Notée par le score de Brier (direction) et le score d'intervalle (fourchette), chacun comparé au modèle naïf :
-confiance de 50 % et fourchette tirée des mêmes 30 jours, sans direction.
+Notée par le score de Brier (direction) et le score d'intervalle (fourchette), chacun comparé à un modèle naïf :
+pour la direction, la part des jours en hausse sur 2017-2021, quel que soit l'état ; pour la fourchette, les
+quantiles 10 % et 90 % de tous les rendements de 2017-2021, sans tenir compte de la volatilité récente.
 
 ## Données
 
-Clôtures journalières BTCUSDT et ETHUSDT de Binance, depuis le 17 août 2017 (archives publiques
-data.binance.vision). Pas encore téléchargées : l'accès réseau de la session de travail doit d'abord l'autoriser.
+Clôtures journalières BTCUSDT et ETHUSDT de Binance (archives publiques, data-api.binance.vision), du
+17 août 2017 au 13 décembre 2026 : 3 406 jours pour chacune, aucun jour manquant. Commande : `uv run bulletin prix`.
+Les prix sont en USDT, assimilé à l'USDC du budget fictif.
 
-## Résultats
+## Résultats (14 décembre 2026, `uv run bulletin backtest`)
+
+Budget de départ = 1, frais de 0,99 % par ordre. « Pire » : la plus forte baisse depuis un sommet. « Frais » :
+total payé, en part du budget de départ (il peut dépasser 100 % quand le budget a grossi).
+
+**Réglage, du 4 mars 2018 au 31 décembre 2021**
+
+| Règle | Final | Pire | Ordres | Frais |
+|---|---|---|---|---|
+| R0 acheter et garder | 4,09 | −81 % | 1 | 1,0 % |
+| R1 MM50 ±0 % | 6,16 | −59 % | 139 | 171,1 % |
+| **R1 MM50 ±5 %** | **11,87** | −53 % | 44 | 82,6 % |
+| R1 MM100 ±0 % | 6,38 | −50 % | 86 | 131,4 % |
+| R1 MM100 ±5 % | 9,69 | −50 % | 27 | 42,6 % |
+| R1 MM200 ±0 % | 3,41 | −64 % | 57 | 54,3 % |
+| R1 MM200 ±5 % | 4,49 | −67 % | 25 | 19,1 % |
+| R2 1 sem. | 1,16 | −66 % | 385 | 227,5 % |
+| R2 4 sem. | 2,86 | −67 % | 199 | 117,7 % |
+| R2 12 sem. | 3,19 | −76 % | 104 | 49,9 % |
+| R3 1 sem. | 1,41 | −77 % | 320 | 272,8 % |
+| R3 4 sem. | 1,11 | −83 % | 150 | 94,8 % |
+| R3 12 sem. | 0,76 | −85 % | 113 | 69,6 % |
+
+Retenue sur le réglage : **R1 MM50 ±5 %**. Seule la famille tendance bat la référence ; le momentum et la
+rotation perdent, surtout à cause des frais (plusieurs centaines d'ordres).
+
+**Jugement, du 1er janvier 2022 au 13 décembre 2026** (lancé une fois ; sur cette période le BTC finit au même
+prix, 47 723 → 47 601 $, et l'ETH perd 61 %, 3 766 → 1 470 $)
+
+| Règle | Final | Pire | Ordres | Frais |
+|---|---|---|---|---|
+| R0 acheter et garder | 0,69 | −69 % | 1 | 1,0 % |
+| **R1 MM50 ±5 %** | **0,85** | −51 % | 73 | 28,8 % |
+| R2 12 sem. | 0,69 | −52 % | 136 | 53,7 % |
+| R3 1 sem. | 0,03 | −97 % | 435 | 115,7 % |
+
+- La règle retenue fait mieux que garder (0,85 contre 0,69, soit +23 %) et tombe moins bas (−51 % contre −69 %),
+  mais **perd quand même de l'argent** sur une période où l'ETH s'effondre.
+- Les frais lui coûtent 0,29 du budget. Sans frais, elle finirait à 1,25 (calculé après coup, pour information :
+  ce chiffre ne sert à aucun choix).
+- Une seule période de test : l'écart avec la référence n'est pas testé statistiquement.
+
+**Prévision J+1 de la règle retenue, sur 2022-2026**
+
+| | Confiance si haussier / baissier | Brier (naïf) | Fourchette 80 % : contient | Score d'intervalle (fixe) |
+|---|---|---|---|---|
+| BTC | 53,8 % / 50,8 % | 0,2513 (0,2509) | 77 % | 0,1005 (0,1060) |
+| ETH | 54,2 % / 49,0 % | 0,2508 (0,2503) | 75 % | 0,1331 (0,1420) |
+
+- **La direction du lendemain ne vaut rien** : le score de Brier est légèrement moins bon que celui du modèle
+  naïf, pour les deux cryptos. C'est ce que la revue laissait attendre au jour près.
+- **La fourchette vaut quelque chose** : celle qui suit la volatilité des 30 derniers jours fait mieux que la
+  fourchette fixe (−5 % et −6 % sur le score), mais elle est un peu trop étroite (77 % et 75 % au lieu de 80 %).
+  La corriger maintenant serait la régler sur la période de jugement : c'est noté, pas corrigé.
 
 ## Modèle gelé
