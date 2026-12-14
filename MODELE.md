@@ -263,6 +263,26 @@ Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3
     peu. La moyenne est bien sous la médiane : dans un tiers des cas, l'un des deux décroche et le
     rééquilibrage perd nettement. Un tirage avec des variations « normales » au lieu des jours réels donne
     presque les mêmes chiffres.
+- **Piste discutée, rien de conclu : tendance et rééquilibrage sur deux étages** (14 décembre 2026). Ce n'est
+  pas un choix de modèle, juste une structure à examiner.
+  ```
+  Budget
+   ├─ étage 1, tendance : combien en crypto, combien en USDC
+   └─ étage 2, rééquilibrage : BTC/ETH à 50/50 dans la part crypto, échange au-delà d'un écart (ex. 60/40)
+  ```
+  - *Pourquoi ça peut se compléter.* La tendance protège des baisses générales, que le rééquilibrage subit ; le
+    rééquilibrage récupère un peu des sauts entre BTC et ETH, que la tendance ignore. Une règle qui suit le
+    mouvement et une règle à contre-courant gagnent rarement en même temps (Asness, Moskowitz et Pedersen,
+    « Value and Momentum Everywhere », *Journal of Finance*, 2013 ; cité de mémoire, non relu).
+  - *Ce qui se contredit.* Une tendance entre BTC et ETH (passer sur celui qui monte le plus) est l'inverse du
+    rééquilibrage : il faut choisir. Le momentum entre cryptos est documenté sur des centaines de pièces (Liu,
+    Tsyvinski et Wu, 2022), pas entre deux. Rééquilibrer entre crypto et USDC (le « démon de Shannon » d'origine,
+    plafond théorique ≈ 5,6 %/an avec la volatilité du BTC, notre calcul : σ²/8) rachète la crypto quand elle
+    baisse, alors que la tendance la vend : là aussi, choisir.
+  - *Frais.* Le rééquilibrage coûte peu (1 ou 2 échanges par an sur une petite part). La tendance coûte cher :
+    chaque sortie et chaque retour déplacent toute la part crypto, ≈ 2 % l'aller-retour.
+  - *Pas mesuré.* Le tirage de jours au hasard détruit les tendances ; mesurer l'étage 1 demande l'histoire dans
+    l'ordre ou un tirage par blocs de plusieurs mois. À faire, éventuellement, au moment de construire le modèle.
 - **Les frais.** SwissBorg : 0,99 % par échange sur un compte Standard depuis le 30 septembre 2025, moins en
   Premium ([blog SwissBorg](https://swissborg.com/blog/new-fees-standard-users)) ; un écart de prix possible,
   non confirmé. Toute stratégie qui passe beaucoup d'ordres est condamnée à ce tarif.
