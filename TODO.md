@@ -12,8 +12,9 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 - [x] [S] Remplir PITCH.md
 - [x] [XS] Renommer le dépôt en `bulletin` sur GitHub, puis initialiser le projet (STACK.md §17) — origine : pitch
-- [ ] [M] Revue de la littérature dans MODELE.md, sources lues et vérifiées — origine : pitch
-- [ ] [XS] Relever la grille de frais SwissBorg (échange, écart de prix) — origine : pitch
+- [x] [M] Revue de la littérature dans MODELE.md, sources lues et vérifiées — origine : pitch
+- [x] [XS] Relever la grille de frais SwissBorg (échange, écart de prix) — origine : pitch
+- [ ] [XS] Vérifier dans l'application SwissBorg le frais réel d'un échange et l'écart de prix (0,99 % annoncé) — origine : revue
 - [ ] [S] Charger l'historique journalier BTC et ETH depuis 2017 — origine : pitch
 - [ ] [M] Backtest des règles candidates (2017-2021 / 2022-2026, frais compris) et gel du modèle — origine : pitch
 - [ ] [S] Plan de design (couleurs, polices, mise en page) et écran de référence

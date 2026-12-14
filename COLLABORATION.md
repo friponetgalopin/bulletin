@@ -17,6 +17,17 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-14 — revue de la littérature (Fripon)
+
+- Fait : MODELE.md contient la revue (11 sources vérifiées sur leur notice ou résumé), les hypothèses et 13
+  variantes de règles candidates, rien encore mesuré.
+- Décision : prévision quotidienne séparée de la position — SwissBorg prend 0,99 % par ordre, une consigne qui
+  change chaque jour perdrait tout en frais — consigne quotidienne écartée.
+- Décision : tendance et momentum retenus, rotation BTC/ETH en dernier ; attention (Google), apprentissage
+  automatique, sentiment et on-chain écartés pour la v1 (raisons dans MODELE.md).
+- Question ouverte : les données Binance ne sont pas joignables depuis la session de travail (réseau).
+- À suivre : → TODO.md
+
 ## 2026-12-14 — Création
 
 - Projet `bulletin` initialisé depuis friponetgalopin/boilerplate v1.6.2, domaine `bulletin.ebgn.fr`.

@@ -1,7 +1,8 @@
 # MODELE — comment Bulletin prévoit
 
 Revue de la littérature, hypothèses retenues ou écartées, règles candidates, résultats et date de gel.
-Une source n'est citée ici qu'après avoir été lue ; la liste de départ ci-dessous vient de mémoire.
+Une source n'est citée qu'après vérification de sa référence et de son résultat principal (résumé ou notice) ;
+quand seul le résumé a été lu, c'est précisé.
 
 ## Méthode
 
@@ -12,23 +13,145 @@ Une source n'est citée ici qu'après avoir été lue ; la liste de départ ci-d
    (« demain = aujourd'hui ») et à « acheter au départ et garder ».
 5. Gel : la règle retenue, sa version et sa date. Toute modification = nouvelle version, score remis à zéro.
 
-## Sources à lire (de mémoire, à vérifier)
+## Revue (14 décembre 2026)
 
-- Efficience : Urquhart (2016), « The inefficiency of Bitcoin ».
-- Momentum et tendance : Moskowitz, Ooi et Pedersen (2012) ; Liu et Tsyvinski (2021) ; Liu, Tsyvinski et Wu (2022).
-- Analyse technique sur BTC : Detzel et al. (2021).
-- J+1 et apprentissage automatique : Akyildirim, Goncu et Sensoy (2021).
-- Méthodes simples contre complexes : compétitions M4 et M5 (Makridakis).
-- Pièges du backtest : Bailey, Borwein, López de Prado et Zhu (2014) ; Bailey et López de Prado (2014) ;
-  Harvey, Liu et Zhu (2016).
-- Noter une prévision : Brier (1950) ; Gneiting et Raftery (2007).
-- Praticiens : AQR et Man Group (suivi de tendance) ; Fear & Greed Index ; taux de financement.
-- Frais : grille tarifaire SwissBorg.
+### Le marché est-il prévisible ?
 
-## Revue
+- **Urquhart (2016)**, « The inefficiency of Bitcoin », *Economics Letters* 148, p. 80-82
+  ([notice](https://econpapers.repec.org/RePEc:eee:ecolet:v:148:y:2016:i:c:p:80-82)). Sur 2010-2016, les
+  rendements du bitcoin sont inefficients (tests de Ljung-Box, des runs, BDS…), mais sur la seconde moitié de
+  l'échantillon certains tests concluent à l'efficience : le marché s'en rapproche. Bariviera (2017) attribue
+  l'inefficience surtout à la première période ; Nadarajah et Chu (2017) la font disparaître par une simple
+  transformation des rendements. *Lu : résumés.*
+- Conséquence : ce qui était prévisible aux débuts l'est moins aujourd'hui. Un réglage sur 2017-2021 risque de
+  capter un marché plus naïf que celui de 2022-2026 ; c'est justement ce que le découpage teste.
 
-## Hypothèses retenues et écartées
+### Ce qui a été trouvé
 
-## Règles candidates et résultats
+- **Moskowitz, Ooi et Pedersen (2012)**, « Time series momentum », *Journal of Financial Economics* 104(2),
+  p. 228-250 ([notice](https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250)).
+  Sur 58 contrats à terme (actions, devises, matières premières, obligations), 1985-2009 : le rendement passé
+  d'un actif prédit son rendement futur ; l'effet dure environ un an puis s'inverse en partie. La stratégie à
+  12 mois est positive sur chacun des 58 contrats. Explication proposée : réaction lente puis emballement des
+  investisseurs ; les spéculateurs gagnent aux dépens des couvreurs. *Lu : résumé et notices.*
+- **Liu et Tsyvinski (2021)**, « Risks and Returns of Cryptocurrency », *Review of Financial Studies* 34(6),
+  p. 2689-2727 ([NBER w24877](https://nber.org/papers/w24877)). Fort momentum dans le temps sur BTC, ETH et XRP,
+  **plus faible pour l'ETH**. L'attention des investisseurs prédit les rendements : pour le BTC, une hausse d'un
+  écart-type des recherches Google de la semaine donne +1,84 % de rendement la semaine suivante. Aucune
+  exposition aux facteurs boursiers ou macroéconomiques usuels ; coût du minage et ratios « prix/dividende » sans
+  effet. Horizon étudié : la semaine, pas le jour. *Lu : résumé et synthèse VoxEU.*
+- **Liu, Tsyvinski et Wu (2022)**, « Common Risk Factors in Cryptocurrency », *Journal of Finance* 77(2),
+  p. 1133-1177 ([notice](https://econpapers.repec.org/RePEc:bla:jfinan:v:77:y:2022:i:2:p:1133-1177)).
+  Trois facteurs (marché, taille, momentum) expliquent les rendements des cryptos, 2014-2018. Le momentum
+  ne marche que parmi les grosses capitalisations. Porte sur le choix entre des centaines de cryptos : peu
+  transposable à un choix entre deux. *Lu : résumé et synthèse Alpha Architect.*
+- **Detzel, Liu, Strauss, Zhou et Zhu (2021)**, « Learning and predictability via technical analysis: evidence
+  from bitcoin and stocks with hard-to-value fundamentals », *Financial Management* 50(1), p. 107-137
+  ([notice](https://econpapers.repec.org/RePEc:bla:finmgt:v:50:y:2021:i:1:p:107-137)). Le rapport du prix à sa
+  moyenne mobile prédit le rendement **quotidien** du bitcoin, dans et hors échantillon. Raison donnée : quand la
+  valeur fondamentale est impossible à estimer, des investisseurs rationnels apprennent en regardant les prix
+  passés, et l'analyse technique en découle. *Lu : résumé seulement.*
+- **Akyildirim, Goncu et Sensoy (2021)**, « Prediction of cryptocurrency returns using machine learning »,
+  *Annals of Operations Research* 297, p. 3-36 ([dépôt](https://repository.bilkent.edu.tr/items/8f518a9d-24b8-4b2a-a6ea-f17847399ccd/full)).
+  Sur les 12 cryptos les plus liquides, quatre classifieurs (régression logistique, SVM, forêts aléatoires,
+  réseaux de neurones) devinent la direction du lendemain dans 55 à 65 % des cas en moyenne, avec les prix passés
+  et des indicateurs techniques. Les auteurs parlent d'une prévisibilité « limitée ». Aucun frais compté dans ce
+  chiffre. *Lu : résumé.*
+
+### Les pièges
+
+- **Harvey, Liu et Zhu (2016)**, « …and the Cross-Section of Expected Returns », *Review of Financial Studies*
+  29(1), p. 5-68 ([NBER w20592](https://nber.org/papers/w20592)). Tant de facteurs ont été essayés que le seuil
+  usuel (t > 2) ne suffit plus : un nouveau facteur doit passer t > 3. Les auteurs estiment que la plupart des
+  résultats publiés en finance sont probablement faux. *Lu : résumé.*
+- **Bailey, Borwein, López de Prado et Zhu (2017)**, « The Probability of Backtest Overfitting », *Journal of
+  Computational Finance* 20(4) ([SSRN](https://papers.ssrn.com/abstract=2326253)). Mesure la probabilité qu'un
+  backtest soit surajusté ; un simple découpage en deux est jugé peu fiable quand on a essayé beaucoup de
+  variantes. **Bailey et López de Prado (2014)**, « The Deflated Sharpe Ratio », *Journal of Portfolio
+  Management* 40(5), p. 94-107 ([SSRN](https://papers.ssrn.com/abstract=2460551)) : corrige un résultat du nombre
+  de stratégies essayées et des rendements non normaux. *Lu : résumés.*
+- **Makridakis, Spiliotis et Assimakopoulos (2018)**, « The M4 Competition: Results, findings, conclusion and way
+  forward », *International Journal of Forecasting* 34(4), p. 802-808
+  ([notice](https://econpapers.repec.org/RePEc:eee:intfor:v:34:y:2018:i:4:p:802-808)). Sur 100 000 séries :
+  12 des 17 meilleures méthodes sont des combinaisons de méthodes statistiques simples ; les 6 méthodes
+  d'apprentissage automatique pures font moins bien que la référence combinée, une seule bat la méthode naïve.
+  *Lu : résumé et synthèses.*
+
+### Noter une prévision
+
+- **Gneiting et Raftery (2007)**, « Strictly Proper Scoring Rules, Prediction, and Estimation », *Journal of the
+  American Statistical Association* 102, p. 359-378 ([rapport technique](https://apps.dtic.mil/sti/pdfs/ADA459827.pdf)).
+  Une règle de notation « propre » récompense la prévision honnête : on ne gagne rien à annoncer une confiance
+  qu'on n'a pas. Le *score d'intervalle* note une fourchette sur sa largeur et sur le fait qu'elle contienne ou
+  non la valeur réelle. *Lu : résumé ; formules à recopier depuis l'article.*
+- **Brier (1950)** : le score de Brier (écart au carré entre la probabilité annoncée et ce qui arrive, 0 ou 1)
+  est la règle propre classique pour une direction annoncée avec une confiance. *Non relu : référence connue.*
+
+### Les frais
+
+- **SwissBorg** : frais d'échange de **0,99 %** au plus pour les comptes Standard depuis le 30 septembre 2025
+  ([blog SwissBorg](https://swissborg.com/blog/new-fees-standard-users), [politique tarifaire](https://swissborg.com/legal/pricing-policy)) ;
+  moins pour les offres Premium (jetons BORG), avec un remboursement partiel selon le rang de fidélité.
+  SwissBorg dit n'ajouter aucun écart de prix ; un comparatif tiers parle de 0,5 à 1,5 % d'écart : non confirmé.
+  *Lu : résumés des pages ; montant exact à revoir sur l'application.*
+
+## Ce qu'on en retient
+
+1. **Les frais décident de tout.** À 0,99 % par ordre, un aller-retour coûte environ 2 %. Une règle qui devine
+   la direction du lendemain 55 % du temps sur des variations de 2 à 3 % gagne en espérance quelques dixièmes de
+   pourcent par jour : bien moins qu'un ordre. Donc **la prévision peut être quotidienne, la consigne ne doit
+   presque jamais changer** : « ne rien faire » sera la consigne la plus fréquente, et une règle n'est retenue
+   que si elle passe peu d'ordres.
+2. **Séparer la prévision et la position.** La prévision J+1 (direction, confiance, fourchette) est publiée et
+   notée chaque jour, sans frais. La consigne ne change que quand la position cible change.
+3. **La tendance est l'hypothèse la mieux appuyée** : documentée sur des décennies de marchés à terme
+   (Moskowitz et al.), retrouvée sur le bitcoin au jour (Detzel et al.) et à la semaine (Liu et Tsyvinski), avec
+   deux explications (réaction lente puis emballement ; apprentissage par les prix quand la valeur est
+   indéchiffrable).
+4. **Plus faible pour l'ETH** (Liu et Tsyvinski) : on s'attend à moins bien faire sur l'ETH.
+5. **Peu de règles, toutes comptées.** Chaque variante essayée est notée ici ; avec une poignée de règles et peu
+   de paramètres, le découpage 2017-2021 / 2022-2026 reste interprétable.
+6. **Pas d'apprentissage automatique** : 55-65 % de bonnes directions sans frais (Akyildirim et al.) ne suffit
+   pas à payer 0,99 % par ordre, et M4 montre que les méthodes simples font aussi bien.
+
+## Hypothèses
+
+| Hypothèse | Raison économique | Décision |
+|---|---|---|
+| Tendance : au-dessus de sa moyenne mobile, le prix continue de monter | réaction lente, apprentissage par les prix | **retenue** |
+| Momentum : un rendement passé positif sur quelques semaines annonce la suite | même raison, horizon semaine | **retenue** |
+| Rotation BTC/ETH selon le momentum relatif | facteur momentum entre cryptos | **retenue, en dernier** : prouvé sur des centaines de cryptos, pas sur deux |
+| Attention (recherches Google) | les nouveaux acheteurs arrivent avec l'attention | écartée : pas de source gratuite et stable au jour |
+| Apprentissage automatique | — | écartée : voir point 6 |
+| Sentiment, financement des contrats à terme, on-chain | — | écartées pour la v1 : données en plus, risque de surajustement |
+
+## Règles candidates (à tester, rien n'est encore mesuré)
+
+Budget fictif en USDC, positions possibles : USDC, BTC, ETH, ou un mélange. Frais de 0,99 % sur chaque ordre.
+
+- **R0 — Référence** : tout acheter le premier jour (moitié BTC, moitié ETH) et garder.
+- **R1 — Tendance** : pour chaque crypto, investi si le prix de clôture est au-dessus de sa moyenne mobile sur
+  *n* jours, sinon en USDC. Une bande de ± *b* % autour de la moyenne évite les allers-retours quand le prix
+  la frôle. Paramètres : *n* ∈ {50, 100, 200}, *b* ∈ {0, 5 %}.
+- **R2 — Momentum** : investi si le rendement des *k* dernières semaines est positif. *k* ∈ {1, 4, 12}.
+- **R3 — Rotation** : R1, mais la part investie va à la crypto au meilleur momentum sur *k* semaines.
+
+Soit 1 + 6 + 3 + 3 = 13 variantes au plus. Chacune est réglée sur 2017-2021 ; seule la meilleure de chaque
+famille passe sur 2022-2026, et une seule est gelée.
+
+**La prévision J+1** de chaque jour, pour chaque crypto :
+- direction = celle de l'état de la règle (au-dessus de la moyenne : hausse) ;
+- confiance = part des jours en hausse dans cet état, mesurée sur 2017-2021 ;
+- fourchette à 80 % = quantiles 10 % et 90 % des rendements quotidiens des 30 derniers jours.
+
+Notée par le score de Brier (direction) et le score d'intervalle (fourchette), chacun comparé au modèle naïf :
+confiance de 50 % et fourchette tirée des mêmes 30 jours, sans direction.
+
+## Données
+
+Clôtures journalières BTCUSDT et ETHUSDT de Binance, depuis le 17 août 2017 (archives publiques
+data.binance.vision). Pas encore téléchargées : l'accès réseau de la session de travail doit d'abord l'autoriser.
+
+## Résultats
 
 ## Modèle gelé
