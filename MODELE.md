@@ -245,8 +245,24 @@ Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3
     trouvent un meilleur rapport rendement/risque en rééquilibrant chaque jour ; revue peu connue, traitement des
     frais non vérifié. Un article de 2024 sur la valeur du bitcoin avec rééquilibrage
     ([notice](https://ideas.repec.org/a/eee/ecofin/v74y2024ics1062940824001852.html)) n'a pas été lu. Les chiffres
-    des blogs (« 2 à 3 % par an en rééquilibrant BTC/ETH chaque mois ») ne citent pas de source. *Piste ouverte :
-    combien de rééquilibrages par an le frais de 0,99 % laisse-t-il, non chiffré.*
+    des blogs (« 2 à 3 % par an en rééquilibrant BTC/ETH chaque mois ») ne citent pas de source. 
+  - *Combien de rééquilibrages avec 0,99 % de frais (notre simulation, 14 décembre 2026).* 4 000 trajectoires de
+    10 ans, faites de jours BTC/ETH réels tirés au hasard (même agitation, mêmes sauts, même corrélation), avec
+    la même tendance moyenne pour les deux : ça isole l'effet du rééquilibrage, ce n'est pas un test sur
+    l'histoire. Comparé à « acheter 50/50 et garder » :
+    | Rythme | Échanges par an | Gain par an, moyenne | Gain par an, cas médian | Fait mieux |
+    |---|---|---|---|---|
+    | chaque jour | 365 | −1,0 % | +0,2 % | 54 % des cas |
+    | chaque semaine | 52 | −0,1 % | +1,2 % | 64 % |
+    | chaque mois | 12 | +0,3 % | +1,5 % | 67 % |
+    | chaque trimestre | 4 | +0,4 % | +1,5 % | 68 % |
+    | écart de plus de 5 points | 5,4 | +0,3 % | +1,5 % | 68 % |
+    | écart de plus de 10 points | 1,5 | +0,4 % | +1,5 % | 68 % |
+    | écart de plus de 20 points | 0,3 | +0,4 % | +1,3 % | 64 % |
+    Au-delà d'une douzaine d'échanges par an, les frais mangent le gain. Entre 1 et 12, le résultat change
+    peu. La moyenne est bien sous la médiane : dans un tiers des cas, l'un des deux décroche et le
+    rééquilibrage perd nettement. Un tirage avec des variations « normales » au lieu des jours réels donne
+    presque les mêmes chiffres.
 - **Les frais.** SwissBorg : 0,99 % par échange sur un compte Standard depuis le 30 septembre 2025, moins en
   Premium ([blog SwissBorg](https://swissborg.com/blog/new-fees-standard-users)) ; un écart de prix possible,
   non confirmé. Toute stratégie qui passe beaucoup d'ordres est condamnée à ce tarif.
