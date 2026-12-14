@@ -16,3 +16,17 @@ Format d'une entrée :
 ```
 
 <!-- entrées -->
+
+## 2026-12-14 — cadrage du projet (Fripon)
+
+- Fait : PITCH.md rempli ; MODELE.md créé (méthode et liste de sources à vérifier).
+- Décision : prévision à J+1 du BTC et de l'ETH sous forme de direction + confiance + fourchette, pas de prix
+  au dollar près — une note n'a de sens que comparée au modèle naïf « demain = aujourd'hui » — prix ponctuel écarté.
+- Décision : budget fictif en USDC, une consigne par jour (acheter, vendre, échanger, ne rien faire), frais SwissBorg
+  comptés — « ne rien faire » doit être possible, les frais quotidiens mangeraient tout avantage.
+- Décision : règles réglées sur 2017-2021, jugées une fois sur 2022-2026, puis gelées ; ce résultat n'est pas
+  affiché sur le site (choix de Fripon) ; toute modification après gel = nouvelle version, score remis à zéro.
+- Décision : nom « Bulletin » — Météo crypto, Demain, Le Pari, Flair écartés.
+- Question ouverte : verrou par code d'accès malgré le budget fictif (Fripon, plus tard).
+- À suivre : → TODO.md
+
