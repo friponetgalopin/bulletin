@@ -17,6 +17,14 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-14 — revue élargie, retour en arrière sur le modèle (Fripon)
+
+- Fait : MODELE.md réécrit en revue complète (fonctionnement de BTC et ETH, ce qui fait bouger les prix, méthodes
+  de prévision, réactions, pièges, bilan), une trentaine de sources ; le backtest passe en annexe.
+- Décision : pas de modèle avant d'avoir discuté la revue — le backtest a été lancé trop tôt (demande de Fripon) ;
+  le code reste, rien n'est gelé. La période 2022-2026 a déjà été regardée : à prendre en compte pour juger.
+- À suivre : → TODO.md
+
 ## 2026-12-14 — backtest du modèle (Fripon)
 
 - Fait : table `prix` (symbole, jour, clôture) remplie par `uv run bulletin prix` depuis data-api.binance.vision

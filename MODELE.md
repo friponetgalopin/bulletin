@@ -1,163 +1,273 @@
-# MODELE — comment Bulletin prévoit
+# MODELE — ce qu'on sait sur la prévision des cryptos, et le modèle de Bulletin
 
-Revue de la littérature, hypothèses retenues ou écartées, règles candidates, résultats et date de gel.
-Une source n'est citée qu'après vérification de sa référence et de son résultat principal (résumé ou notice) ;
-quand seul le résumé a été lu, c'est précisé.
+**État au 14 décembre 2026 : revue de la littérature en cours, aucun modèle choisi.** Le modèle viendra après,
+une fois la revue discutée.
 
-## Méthode
+Chaque source indique ce qui en a été lu : en général la notice et le résumé, rarement le texte entier. Une
+source non relue jusqu'au bout peut être citée de travers sur les détails. Les pistes qui ne mènent à rien sont
+gardées, avec la raison.
 
-1. Revue des sources : ce qui est documenté sur la prévisibilité du BTC et de l'ETH, surtout à J+1.
-2. Hypothèses : seulement celles qui ont une raison économique (qui paie, pourquoi ça durerait).
-3. Règles candidates : peu nombreuses, peu de paramètres ; toutes notées ici, même celles qui échouent.
-4. Réglage sur 2017-2021, jugement une seule fois sur 2022-2026, frais SwissBorg compris, face au modèle naïf
-   (« demain = aujourd'hui ») et à « acheter au départ et garder ».
-5. Gel : la règle retenue, sa version et sa date. Toute modification = nouvelle version, score remis à zéro.
+Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3. Peut-on les prédire ? ·
+4. Comment réagir · 5. Les pièges · 6. Bilan · Annexe : essai de backtest fait trop tôt.
 
-## Revue (14 décembre 2026)
+## 1. Comment marchent BTC et ETH
 
-### Le marché est-il prévisible ?
+- **Bitcoin.** L'offre est fixée par le code : 21 millions au plus, et la récompense des mineurs est divisée par
+  deux environ tous les quatre ans (le « halving » ; le dernier date d'avril 2024). La sécurité repose sur la
+  preuve de travail : des mineurs dépensent de l'électricité pour valider les blocs. Le bitcoin ne verse aucun
+  revenu : sa valeur ne repose que sur ce que d'autres paieront plus tard.
+- **Ether.** Pas de plafond fixe. Depuis août 2021 (mise à jour EIP-1559), une partie des frais de chaque
+  transaction est détruite. Depuis septembre 2022 (« la Fusion »), le réseau est sécurisé par preuve d'enjeu : des
+  validateurs immobilisent des ETH, et l'émission nouvelle a baissé d'environ 88 % (de ~13 000 à ~1 700 ETH par
+  jour, [ethereum.org](https://ethereum.org/upgrades/merge/issuance/)). Selon l'activité du réseau, l'offre totale
+  baisse ou monte : la destruction ne compense l'émission qu'au-dessus d'environ 16 gwei de frais. Les chiffres
+  publiés divergent selon la période ([The Block](https://www.theblock.co/amp/post/227426/ethereum-supply-100000-ether-merge),
+  [Investing.com](https://www.investing.com/analysis/ethereum-why-has-the-supply-increased-since-the-merge-200629963)).
+  Une étude d'événement sur la Fusion conclut à une offre en baisse sur août-octobre 2022
+  ([arXiv 2210.13655](https://arxiv.org/pdf/2210.13655)). *Lu : résumés et pages officielles.*
+- **Où ça s'échange.** Sur des plateformes centralisées (Binance, Coinbase, SwissBorg…), 24 h/24, 7 j/7, avec des
+  produits à effet de levier (contrats « perpétuels ») et, depuis janvier 2024 aux États-Unis, des ETF au comptant.
 
-- **Urquhart (2016)**, « The inefficiency of Bitcoin », *Economics Letters* 148, p. 80-82
-  ([notice](https://econpapers.repec.org/RePEc:eee:ecolet:v:148:y:2016:i:c:p:80-82)). Sur 2010-2016, les
-  rendements du bitcoin sont inefficients (tests de Ljung-Box, des runs, BDS…), mais sur la seconde moitié de
-  l'échantillon certains tests concluent à l'efficience : le marché s'en rapproche. Bariviera (2017) attribue
-  l'inefficience surtout à la première période ; Nadarajah et Chu (2017) la font disparaître par une simple
-  transformation des rendements. *Lu : résumés.*
-- Conséquence : ce qui était prévisible aux débuts l'est moins aujourd'hui. Un réglage sur 2017-2021 risque de
-  capter un marché plus naïf que celui de 2022-2026 ; c'est justement ce que le découpage teste.
+## 2. Ce qui fait bouger les prix
 
-### Ce qui a été trouvé
+### Les marchés financiers et la politique monétaire
 
-- **Moskowitz, Ooi et Pedersen (2012)**, « Time series momentum », *Journal of Financial Economics* 104(2),
-  p. 228-250 ([notice](https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250)).
-  Sur 58 contrats à terme (actions, devises, matières premières, obligations), 1985-2009 : le rendement passé
-  d'un actif prédit son rendement futur ; l'effet dure environ un an puis s'inverse en partie. La stratégie à
-  12 mois est positive sur chacun des 58 contrats. Explication proposée : réaction lente puis emballement des
-  investisseurs ; les spéculateurs gagnent aux dépens des couvreurs. *Lu : résumé et notices.*
-- **Liu et Tsyvinski (2021)**, « Risks and Returns of Cryptocurrency », *Review of Financial Studies* 34(6),
-  p. 2689-2727 ([NBER w24877](https://nber.org/papers/w24877)). Fort momentum dans le temps sur BTC, ETH et XRP,
-  **plus faible pour l'ETH**. L'attention des investisseurs prédit les rendements : pour le BTC, une hausse d'un
-  écart-type des recherches Google de la semaine donne +1,84 % de rendement la semaine suivante. Aucune
-  exposition aux facteurs boursiers ou macroéconomiques usuels ; coût du minage et ratios « prix/dividende » sans
-  effet. Horizon étudié : la semaine, pas le jour. *Lu : résumé et synthèse VoxEU.*
-- **Liu, Tsyvinski et Wu (2022)**, « Common Risk Factors in Cryptocurrency », *Journal of Finance* 77(2),
-  p. 1133-1177 ([notice](https://econpapers.repec.org/RePEc:bla:jfinan:v:77:y:2022:i:2:p:1133-1177)).
-  Trois facteurs (marché, taille, momentum) expliquent les rendements des cryptos, 2014-2018. Le momentum
-  ne marche que parmi les grosses capitalisations. Porte sur le choix entre des centaines de cryptos : peu
-  transposable à un choix entre deux. *Lu : résumé et synthèse Alpha Architect.*
-- **Detzel, Liu, Strauss, Zhou et Zhu (2021)**, « Learning and predictability via technical analysis: evidence
-  from bitcoin and stocks with hard-to-value fundamentals », *Financial Management* 50(1), p. 107-137
-  ([notice](https://econpapers.repec.org/RePEc:bla:finmgt:v:50:y:2021:i:1:p:107-137)). Le rapport du prix à sa
-  moyenne mobile prédit le rendement **quotidien** du bitcoin, dans et hors échantillon. Raison donnée : quand la
-  valeur fondamentale est impossible à estimer, des investisseurs rationnels apprennent en regardant les prix
-  passés, et l'analyse technique en découle. *Lu : résumé seulement.*
-- **Akyildirim, Goncu et Sensoy (2021)**, « Prediction of cryptocurrency returns using machine learning »,
-  *Annals of Operations Research* 297, p. 3-36 ([dépôt](https://repository.bilkent.edu.tr/items/8f518a9d-24b8-4b2a-a6ea-f17847399ccd/full)).
-  Sur les 12 cryptos les plus liquides, quatre classifieurs (régression logistique, SVM, forêts aléatoires,
-  réseaux de neurones) devinent la direction du lendemain dans 55 à 65 % des cas en moyenne, avec les prix passés
-  et des indicateurs techniques. Les auteurs parlent d'une prévisibilité « limitée ». Aucun frais compté dans ce
-  chiffre. *Lu : résumé.*
+- **Les cryptos suivent de plus en plus les actions.** Le FMI mesure une corrélation entre les rendements
+  quotidiens du bitcoin et du S&P 500 de 0,01 avant 2020, de 0,36 en 2020-2021 ; la volatilité de BTC et ETH est
+  4 à 8 fois plus liée à celle des indices américains qu'en 2017-2019
+  ([FMI, blog 2022](https://www.imf.org/en/blogs/articles/2022/01/11/crypto-prices-move-more-in-sync-with-stocks-posing-new-risks),
+  [note de stabilité](https://www.imf.org/en/publications/global-financial-stability-notes/issues/2022/01/10/cryptic-connections-511776)).
+  Les liens se resserrent pendant les crises. *Lu : blog et résumé.*
+- **Les taux de la Fed : résultats contradictoires.** Une étude trouve que les hausses de taux surprises font
+  baisser BTC et ETH et que les annonces augmentent la volatilité ([arXiv 2302.10252](https://arxiv.org/pdf/2302.10252)) ;
+  la Fed de New York trouve au contraire le bitcoin insensible aux nouvelles monétaires, sur données
+  intra-journalières ([Staff Report 1052](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1052.pdf)).
+  Ce qui revient partout : les annonces augmentent la volatilité ; le sens du prix dépend de la période.
+  *Lu : résumés.*
+- **Le dollar, l'inflation, l'or** : effets faibles ou instables selon les études ; ce sont surtout des travaux de
+  thèse ou de revues mineures. *Non retenu comme preuve.*
 
-### Les pièges
+### L'argent qui entre et qui sort
 
-- **Harvey, Liu et Zhu (2016)**, « …and the Cross-Section of Expected Returns », *Review of Financial Studies*
-  29(1), p. 5-68 ([NBER w20592](https://nber.org/papers/w20592)). Tant de facteurs ont été essayés que le seuil
-  usuel (t > 2) ne suffit plus : un nouveau facteur doit passer t > 3. Les auteurs estiment que la plupart des
-  résultats publiés en finance sont probablement faux. *Lu : résumé.*
-- **Bailey, Borwein, López de Prado et Zhu (2017)**, « The Probability of Backtest Overfitting », *Journal of
-  Computational Finance* 20(4) ([SSRN](https://papers.ssrn.com/abstract=2326253)). Mesure la probabilité qu'un
-  backtest soit surajusté ; un simple découpage en deux est jugé peu fiable quand on a essayé beaucoup de
-  variantes. **Bailey et López de Prado (2014)**, « The Deflated Sharpe Ratio », *Journal of Portfolio
-  Management* 40(5), p. 94-107 ([SSRN](https://papers.ssrn.com/abstract=2460551)) : corrige un résultat du nombre
-  de stratégies essayées et des rendements non normaux. *Lu : résumés.*
-- **Makridakis, Spiliotis et Assimakopoulos (2018)**, « The M4 Competition: Results, findings, conclusion and way
-  forward », *International Journal of Forecasting* 34(4), p. 802-808
-  ([notice](https://econpapers.repec.org/RePEc:eee:intfor:v:34:y:2018:i:4:p:802-808)). Sur 100 000 séries :
-  12 des 17 meilleures méthodes sont des combinaisons de méthodes statistiques simples ; les 6 méthodes
-  d'apprentissage automatique pures font moins bien que la référence combinée, une seule bat la méthode naïve.
-  *Lu : résumé et synthèses.*
+- **ETF au comptant (depuis 2024).** Une étude trouve que les flux nets des ETF « expliquent » 95 % du niveau du
+  prix, mais aussi que la hausse du prix précède les volumes : la causalité va probablement dans les deux sens
+  (Mazur et Polyzos, *Journal of Alternative Investments*, 2025, [notice](https://zuscholars.zu.ac.ae/works/7267)).
+  Une autre trouve un effet à court terme seulement (Shalvardjiev, *Economic Studies*, 2026,
+  [notice](https://ideas.repec.org/a/bas/econst/y2026i2p175-196.html)). Les flux suivent le prix de la semaine
+  passée plus qu'ils ne prédisent le suivant. *Lu : résumés.*
+- **Stablecoins et manipulation.** Griffin et Shams (*Journal of Finance*, 2020) montrent qu'en 2017-2018 des
+  achats en Tether, venant d'une seule entité et placés juste après les baisses, sont suivis de fortes hausses :
+  moins de 1 % des heures concentrent la moitié de la hausse du bitcoin. Ils y voient de la monnaie non adossée
+  qui gonfle les prix ([notice](https://econpapers.repec.org/RePEc:bla:jfinan:v:75:y:2020:i:4:p:1913-1964)).
+  Contesté par Tether. *Lu : résumé et presse.*
+- **Faux volumes.** Sur les plateformes non régulées, plus de 70 % du volume annoncé serait fictif (Cong, Li,
+  Tang et Yang, « Crypto Wash Trading », *Management Science*, 2023,
+  [notice](https://econpapers.repec.org/RePEc:inm:ormnsc:v:69:y:2023:i:11:p:6427-6454)). Conséquence pour nous :
+  ne pas se fier aux volumes. *Lu : résumé.*
 
-### Noter une prévision
+### Le levier
 
-- **Gneiting et Raftery (2007)**, « Strictly Proper Scoring Rules, Prediction, and Estimation », *Journal of the
-  American Statistical Association* 102, p. 359-378 ([rapport technique](https://apps.dtic.mil/sti/pdfs/ADA459827.pdf)).
-  Une règle de notation « propre » récompense la prévision honnête : on ne gagne rien à annoncer une confiance
-  qu'on n'a pas. Le *score d'intervalle* note une fourchette sur sa largeur et sur le fait qu'elle contienne ou
-  non la valeur réelle. *Lu : résumé ; formules à recopier depuis l'article.*
-- **Brier (1950)** : le score de Brier (écart au carré entre la probabilité annoncée et ce qui arrive, 0 ou 1)
-  est la règle propre classique pour une direction annoncée avec une confiance. *Non relu : référence connue.*
+- Les contrats perpétuels permettent de parier avec 10, 50 ou 100 fois sa mise. Quand le prix bouge contre ces
+  paris, les plateformes vendent de force, ce qui fait encore bouger le prix : des cascades de liquidations.
+  La mécanique est étudiée ([arXiv 2603.09164](https://arxiv.org/pdf/2603.09164)) ; en revanche, que les taux de
+  financement **prédisent** les rendements ne repose que sur des blogs de praticiens et des épisodes isolés.
+  *Piste non concluante.*
 
-### Les frais
+### L'attention et le sentiment
 
-- **SwissBorg** : frais d'échange de **0,99 %** au plus pour les comptes Standard depuis le 30 septembre 2025
-  ([blog SwissBorg](https://swissborg.com/blog/new-fees-standard-users), [politique tarifaire](https://swissborg.com/legal/pricing-policy)) ;
-  moins pour les offres Premium (jetons BORG), avec un remboursement partiel selon le rang de fidélité.
-  SwissBorg dit n'ajouter aucun écart de prix ; un comparatif tiers parle de 0,5 à 1,5 % d'écart : non confirmé.
-  *Lu : résumés des pages ; montant exact à revoir sur l'application.*
+- **Recherches Google et Wikipédia.** Kristoufek (*Scientific Reports*, 2013) : corrélation de 0,88 entre le prix
+  du bitcoin et les recherches Google en 2011-2013 ; l'attention accompagne bulles et krachs dans les deux sens
+  ([article](https://www.nature.com/doifinder/10.1038/srep03415)). Liu et Tsyvinski (2021) : une hausse d'un
+  écart-type des recherches de la semaine annonce +1,84 % la semaine suivante (voir §3). *Lu : résumés.*
+- **Twitter.** Kraaijeveld et De Smedt (2020) trouvent que le sentiment sur Twitter a un pouvoir prédictif sur les
+  rendements de 9 cryptos, et signalent la présence de robots qui faussent la mesure
+  ([notice](https://ideas.repec.org:443/a/eee/intfin/v65y2020ics104244312030072x.html)). Les travaux suivants
+  rappellent qu'un indicateur de sentiment mal construit regarde souvent le futur sans le vouloir.
+  *Lu : résumés. Données difficiles à obtenir aujourd'hui.*
 
-## Ce qu'on en retient
+### Les « fondamentaux »
 
-1. **Les frais décident de tout.** À 0,99 % par ordre, un aller-retour coûte environ 2 %. Une règle qui devine
-   la direction du lendemain 55 % du temps sur des variations de 2 à 3 % gagne en espérance quelques dixièmes de
-   pourcent par jour : bien moins qu'un ordre. Donc **la prévision peut être quotidienne, la consigne ne doit
-   presque jamais changer** : « ne rien faire » sera la consigne la plus fréquente, et une règle n'est retenue
-   que si elle passe peu d'ordres.
-2. **Séparer la prévision et la position.** La prévision J+1 (direction, confiance, fourchette) est publiée et
-   notée chaque jour, sans frais. La consigne ne change que quand la position cible change.
-3. **La tendance est l'hypothèse la mieux appuyée** : documentée sur des décennies de marchés à terme
-   (Moskowitz et al.), retrouvée sur le bitcoin au jour (Detzel et al.) et à la semaine (Liu et Tsyvinski), avec
-   deux explications (réaction lente puis emballement ; apprentissage par les prix quand la valeur est
-   indéchiffrable).
-4. **Plus faible pour l'ETH** (Liu et Tsyvinski) : on s'attend à moins bien faire sur l'ETH.
-5. **Peu de règles, toutes comptées.** Chaque variante essayée est notée ici ; avec une poignée de règles et peu
-   de paramètres, le découpage 2017-2021 / 2022-2026 reste interprétable.
-6. **Pas d'apprentissage automatique** : 55-65 % de bonnes directions sans frais (Akyildirim et al.) ne suffit
-   pas à payer 0,99 % par ordre, et M4 montre que les méthodes simples font aussi bien.
+- **Coût de production.** Hayes (2015, 2019) : le prix tournerait autour du coût marginal du minage
+  ([notice](https://econpapers.repec.org/RePEc:taf:apeclt:v:26:y:2019:i:7:p:554-560)). Kristoufek (2020) et
+  Fantazzini et Kolodin (2020) trouvent que le coût ne suit pas le prix, c'est plutôt l'inverse : quand le prix
+  monte, plus de mineurs arrivent. *Contesté.*
+- **Halving.** Une étude par contrôle synthétique attribue au halving de 2024 environ un cinquième de la hausse
+  sur 17 mois, et ne trouve aucun effet pour celui de 2020 ([arXiv 2511.05512](https://arxiv.org/abs/2511.05512),
+  prépublication). Une étude d'événement voit des rendements et une volatilité anormaux autour des halvings, plus
+  faibles à chaque cycle ([MDPI 2025](https://www.mdpi.com/1911-8074/18/5/242)). Avec 4 halvings, impossible de
+  conclure. *Non concluant.*
+- **Données « on-chain ».** Le MVRV compare le prix au prix moyen auquel chaque bitcoin a bougé pour la dernière
+  fois (donc, en gros, si les détenteurs sont en gain). Grobys, Näsman et Sandretto (*Research in International
+  Business and Finance*, 2026) trouvent que des signaux MVRV et NUPL achetés « contre la foule » battent
+  l'achat-conservation sur trois cycles ([mémoire lié](https://osuva.uwasa.fi/handle/11111/4562)). Trois cycles,
+  c'est très peu, et les données sont payantes. *Prometteur, à confirmer.*
 
-## Hypothèses
+## 3. Peut-on prédire les prix ?
 
-| Hypothèse | Raison économique | Décision |
+### Le marché est-il efficient ?
+
+- Urquhart (2016) : le bitcoin était inefficient à ses débuts, et le devient de moins en moins
+  ([notice](https://econpapers.repec.org/RePEc:eee:ecolet:v:148:y:2016:i:c:p:80-82)). L'exposant de Hurst (qui
+  mesure si une hausse a tendance à être suivie d'une hausse) s'est rapproché de 0,5, la valeur du hasard pur,
+  après 2013-2014, à mesure que la liquidité augmentait ; la volatilité, elle, garde une longue mémoire
+  (Takaishi et Adachi, [arXiv 1902.09253](https://arxiv.org/pdf/1902.09253v1.pdf) ; Bariviera,
+  [arXiv 1709.08090](https://arxiv.org/pdf/1709.08090)). *Lu : résumés.*
+- À retenir : **le prix est presque imprévisible au jour le jour ; l'agitation, elle, est prévisible.**
+
+### Les séries temporelles classiques
+
+- **Volatilité (GARCH).** Les périodes agitées se suivent : c'est le résultat le plus solide de toute la
+  littérature, retrouvé sur le bitcoin dans toutes les études vues. Le sens de l'effet « mauvaise nouvelle =
+  plus de volatilité », classique sur les actions, est inversé ou absent selon les études
+  ([arXiv 2010.07402](https://arxiv.org/pdf/2010.07402), [UKM 2023](https://ukm.my/jqma/wp-content/uploads/2023/07/Paper6.pdf)).
+  Utile pour une **fourchette**, pas pour une direction. *Lu : résumés.*
+- **Prix (ARIMA et cie)** : n'apportent presque rien sur des rendements proches du hasard ; non creusé.
+
+### Tendance et momentum
+
+- **Sur tous les marchés.** Moskowitz, Ooi et Pedersen (*Journal of Financial Economics*, 2012) : sur 58 marchés à
+  terme, 1985-2009, un actif qui a monté sur 12 mois continue en moyenne de monter, et la stratégie gagne sur
+  chacun des 58 ([notice](https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250)).
+  Explication : on réagit lentement aux nouvelles, puis on s'emballe. *Lu : résumé.*
+- **Sur les cryptos.** Liu et Tsyvinski (*Review of Financial Studies*, 2021) : fort momentum à l'échelle de la
+  semaine sur BTC, plus faible sur ETH ([NBER w24877](https://nber.org/papers/w24877)). Liu, Tsyvinski et Wu
+  (*Journal of Finance*, 2022) : le momentum existe parmi les grosses cryptos, pas les petites
+  ([notice](https://econpapers.repec.org/RePEc:bla:jfinan:v:77:y:2022:i:2:p:1133-1177)). Detzel et al.
+  (*Financial Management*, 2021) : l'écart entre le prix et sa moyenne mobile prédit le rendement quotidien du
+  bitcoin, y compris hors échantillon ([notice](https://econpapers.repec.org/RePEc:bla:finmgt:v:50:y:2021:i:1:p:107-137)).
+  *Lu : résumés.*
+
+### Les méthodes des traders boursiers appliquées aux cryptos
+
+- **Sur les actions, l'histoire.** Brock, Lakonishok et LeBaron (1992) trouvent que des règles de moyennes
+  mobiles battaient le marché sur 90 ans d'indice Dow Jones. Sullivan, Timmermann et White (*Journal of Finance*,
+  1999) reprennent près de 8 000 variantes en corrigeant du fait d'en avoir essayé autant : le résultat tient
+  sur la période d'origine, **mais pas sur 1987-1996** ([notice](https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:5:p:1647-1691)).
+  Leçon : une règle qui marchait cesse souvent de marcher une fois connue. *Lu : résumé.*
+- **Sur les cryptos.** Hudson et Urquhart (*Annals of Operations Research*, 2021) testent 14 919 règles
+  techniques : beaucoup restent significatives même corrigées des essais multiples, avec moins de grosses chutes
+  que l'achat-conservation — **mais hors échantillon, plus aucune prévisibilité pour le bitcoin**, alors qu'il en
+  reste sur d'autres cryptos ([article](https://link.springer.com/article/10.1007/s10479-019-03357-1)).
+  *Lu : résumé.*
+- **Fibonacci, vagues d'Elliott, supports et résistances.** Presque aucune étude sérieuse ; celles qui existent
+  ne trouvent pas que les niveaux de Fibonacci soient plus souvent respectés que n'importe quels autres, et les
+  vagues d'Elliott ne sont pas testables tant leur comptage est libre ([thèse City University](https://openaccess.city.ac.uk/id/eprint/18945/1/441530.pdf)).
+  *Écarté.*
+- **Effets de calendrier** (lundi, week-end) : instables, apparaissent et disparaissent selon les périodes
+  ([UNED](https://portalcientifico.uned.es/documentos/653bfc548e0df037b36df52b?lang=eu)). *Écarté.*
+
+### Les modèles de « valeur juste »
+
+- **Stock-to-flow** (prix expliqué par la rareté, PlanB, 2019) : ses prévisions de 2021-2022 ont échoué, et les
+  tests statistiques ne trouvent pas la relation de long terme qu'il suppose ; la rareté du bitcoin étant
+  connue d'avance, elle ne peut pas expliquer seule les variations ([revue Amdax, partie III](https://medium.com/burgercrypto-com/reviewing-modelling-bitcoins-value-with-scarcity-part-iii-the-fall-of-cointegration-ec5a8267098a)).
+  *Écarté.*
+- **Loi de puissance** (le prix suit une droite en fonction du temps sur un graphique log-log, Santostasi) :
+  s'ajuste bien au passé, mais une loi log-normale s'ajuste aussi bien, et un test de distribution rejette la loi
+  de puissance ([arXiv 2605.21316](https://arxiv.org/html/2605.21316), prépublication). Donne une tendance de
+  très long terme, avec une marge d'erreur énorme. *Pas utile à J+1.*
+- **Loi de Metcalfe** (valeur proportionnelle au carré du nombre d'utilisateurs) combinée à LPPLS : voir
+  ci-dessous.
+
+### La géométrie et la physique des bulles
+
+- **LPPLS** (Sornette) : une bulle se repère à une hausse qui accélère, avec des oscillations de plus en plus
+  rapprochées, jusqu'à un point de rupture. Des travaux de l'ETH Zurich datent les bulles du bitcoin de 2012 à
+  2018 et donnent des alertes avant certains krachs, mais la date exacte reste incertaine et l'indicateur
+  quotidien rate certaines bulles ([arXiv 1803.05663](https://arxiv.org/pdf/1803.05663),
+  [arXiv 1905.09647](https://arxiv.org/pdf/1905.09647)). *Intéressant comme alerte, pas comme prévision.*
+- **Topologie des données** (homologie persistante) : Gidea et al. (*Physica A*, 2020) détectent des signaux
+  d'alerte avant le krach de fin 2017 sur BTC, ETH, LTC et XRP ([arXiv 1809.00695](https://arxiv.org/pdf/1809.00695)).
+  Une étude de 2023 relie ces signaux à LPPLS. Fausses alertes fréquentes, un seul krach testé. *Non concluant.*
+- **Fractales** (exposants de Hurst multifractals) : voir l'efficience plus haut ; décrit le marché, ne le
+  prédit pas.
+
+### L'apprentissage automatique
+
+- Akyildirim, Goncu et Sensoy (*Annals of Operations Research*, 2021) : 55 à 65 % de bonnes directions du
+  lendemain sur 12 cryptos, sans frais ([dépôt](https://repository.bilkent.edu.tr/items/8f518a9d-24b8-4b2a-a6ea-f17847399ccd/full)).
+- Les réseaux LSTM : beaucoup d'études publiées, souvent avec un seul découpage entraînement/test, le meilleur
+  modèle choisi parmi plusieurs sur ce même test, et parfois des données du futur glissées par erreur ; un LSTM
+  de 2018 souvent cité ne trouvait que 52 % de bonnes directions ([arXiv 2606.00071](https://arxiv.org/pdf/2606.00071),
+  [arXiv 2407.17930](https://arxiv.org/pdf/2407.17930)). *Lu : résumés.*
+- **Modèles de fondation** (Chronos, TimesFM, entraînés sur des millions de séries) : sur les rendements
+  quotidiens d'actions de 94 pays, ils font **moins bien** que des modèles simples à arbres (R² hors échantillon
+  de −1,4 % et −2,8 %, directions à peine au-dessus de 50 %) ; ceux entraînés sur des données financières font
+  mieux ([arXiv 2511.18578](https://arxiv.org/html/2511.18578v1)). Rien de solide sur les cryptos. *Lu : résumé.*
+- Compétition M4 (Makridakis et al., 2018) : sur 100 000 séries, les combinaisons de méthodes statistiques
+  simples battent les méthodes d'apprentissage pures ([notice](https://econpapers.repec.org/RePEc:eee:intfor:v:34:y:2018:i:4:p:802-808)).
+
+## 4. Comment réagir aux prix
+
+- **Nos biais.** La théorie des perspectives (Kahneman et Tversky, 1979) : une perte pèse environ deux fois plus
+  qu'un gain du même montant. D'où l'« effet de disposition » : on vend trop tôt ce qui monte et on garde ce
+  qui baisse. Il est mesuré chez les détenteurs de bitcoin, plus fort depuis 2017 (Schatzmann et Haslhofer,
+  *Digital Finance*, 2023, [arXiv 2010.12415](https://arxiv.org/abs/2010.12415)). *Lu : résumé.*
+- **Ce qui arrive aux particuliers.** La BRI : sur août 2015-décembre 2022, la majorité des utilisateurs
+  d'applications crypto ont perdu de l'argent sur leur bitcoin, dans presque tous les pays ; ils achètent surtout
+  après les hausses ([Bulletin 69](https://www.bis.org/publ/bisbull69.htm)). *Lu : résumé.*
+- **Tout d'un coup ou petit à petit ?** Vanguard : sur les marchés d'actions 1976-2022, investir d'un coup bat
+  l'investissement étalé environ deux fois sur trois, parce que le marché monte plus souvent qu'il ne baisse ;
+  l'étalement réduit en échange le regret d'avoir acheté au sommet ([étude](https://corporate.vanguard.com/content/dam/corp/research/pdf/lump_sum_vs_cost_averaging.pdf)).
+  Non testé sur les cryptos.
+- **Combien miser.** Le critère de Kelly donne la mise qui maximise la croissance à long terme ; en mise pleine,
+  la probabilité de perdre un jour la moitié de son capital est de 50 % (Thorp, cité dans
+  [PMC9955835](https://pmc.ncbi.nlm.nih.gov/articles/PMC9955835)). En pratique on mise une fraction de Kelly. Rien
+  de solide spécifique aux cryptos.
+- **Réduire quand ça s'agite.** Moreira et Muir (*Journal of Finance*, 2017) : baisser sa position quand la
+  volatilité monte améliorait le rendement par unité de risque sur les actions ([NBER w22208](https://www.nber.org/papers/22208)) ;
+  des travaux plus récents trouvent que l'avantage disparaît souvent une fois les frais comptés. Aucune étude
+  sérieuse sur les cryptos. *Piste à garder : c'est la volatilité, prévisible, qui est utilisée.*
+- **Les frais.** SwissBorg : 0,99 % par échange sur un compte Standard depuis le 30 septembre 2025, moins en
+  Premium ([blog SwissBorg](https://swissborg.com/blog/new-fees-standard-users)) ; un écart de prix possible,
+  non confirmé. Toute stratégie qui passe beaucoup d'ordres est condamnée à ce tarif.
+
+## 5. Les pièges
+
+- **Essayer trop de choses.** À force de tester des règles, l'une finit par marcher par hasard. Harvey, Liu et Zhu
+  (*Review of Financial Studies*, 2016) : un nouveau facteur doit passer un seuil de significativité bien plus
+  haut que d'habitude (t > 3 au lieu de 2), et la plupart des résultats publiés seraient faux
+  ([NBER w20592](https://nber.org/papers/w20592)). Bailey, Borwein, López de Prado et Zhu (2017) mesurent la
+  probabilité qu'un backtest soit surajusté ([SSRN](https://papers.ssrn.com/abstract=2326253)) ; Bailey et López
+  de Prado (2014) corrigent un résultat du nombre d'essais ([SSRN](https://papers.ssrn.com/abstract=2460551)).
+- **Regarder le futur sans le vouloir** : indicateur calculé avec le prix de clôture du jour même, sentiment
+  mesuré après coup, données corrigées a posteriori.
+- **Peu de cycles.** Les cryptos n'ont que 3 ou 4 grands cycles : toute conclusion sur « le cycle » repose sur
+  presque rien.
+- **Le marché change.** Ce qui marchait en 2017 (Tether, faible liquidité, peu de professionnels) ne marche
+  plus forcément depuis les ETF de 2024.
+- **Noter honnêtement une prévision.** Brier (1950) pour une direction annoncée avec une probabilité ; Gneiting
+  et Raftery (*JASA*, 2007) pour une fourchette, notée sur sa largeur et sur le fait qu'elle contienne ou non la
+  vraie valeur ([rapport](https://apps.dtic.mil/sti/pdfs/ADA459827.pdf)).
+
+## 6. Bilan
+
+| | Ce que dit la littérature | Pour Bulletin à J+1 |
 |---|---|---|
-| Tendance : au-dessus de sa moyenne mobile, le prix continue de monter | réaction lente, apprentissage par les prix | **retenue** |
-| Momentum : un rendement passé positif sur quelques semaines annonce la suite | même raison, horizon semaine | **retenue** |
-| Rotation BTC/ETH selon le momentum relatif | facteur momentum entre cryptos | **retenue, en dernier** : prouvé sur des centaines de cryptos, pas sur deux |
-| Attention (recherches Google) | les nouveaux acheteurs arrivent avec l'attention | écartée : pas de source gratuite et stable au jour |
-| Apprentissage automatique | — | écartée : voir point 6 |
-| Sentiment, financement des contrats à terme, on-chain | — | écartées pour la v1 : données en plus, risque de surajustement |
+| **Marche** | La volatilité se prévoit (les périodes agitées se suivent) | Une fourchette qui s'élargit quand ça s'agite |
+| **Marche un peu** | Tendance et momentum, sur des semaines ; plus faible sur ETH ; s'affaiblit avec le temps | Une direction légèrement au-dessus du hasard, au mieux |
+| **Marche un peu** | Attention (Google) et on-chain (MVRV), sur peu de cycles | Données difficiles ou payantes |
+| **Incertain** | Taux de la Fed, ETF, halving, levier | Effets réels mais instables, souvent causés par le prix lui-même |
+| **Alerte, pas prévision** | LPPLS, topologie : repérer qu'une bulle est fragile | Pas de date fiable |
+| **Ne marche pas** | Fibonacci, Elliott, calendrier, stock-to-flow | — |
+| **Décevant** | Apprentissage automatique et modèles de fondation : 50-60 % de bonnes directions, sans frais | Ne paie pas 0,99 % par ordre |
+| **Contre nous** | Frais, biais des particuliers, faux volumes | Peu d'ordres ; ne pas utiliser les volumes |
 
-## Règles candidates
+À trancher ensemble avant tout modèle : ce qu'on affiche comme prévision (direction ou seulement fourchette),
+et quelles données on accepte d'utiliser.
 
-Budget fictif en USDC, positions possibles : USDC, BTC, ETH, ou un mélange. Frais de 0,99 % sur chaque ordre.
+## Annexe : essai de backtest fait trop tôt (14 décembre 2026)
 
-- **R0 — Référence** : tout acheter le premier jour (moitié BTC, moitié ETH) et garder.
-- **R1 — Tendance** : pour chaque crypto, investi si le prix de clôture est au-dessus de sa moyenne mobile sur
-  *n* jours, sinon en USDC. Une bande de ± *b* % autour de la moyenne évite les allers-retours quand le prix
-  la frôle. Paramètres : *n* ∈ {50, 100, 200}, *b* ∈ {0, 5 %}.
-- **R2 — Momentum** : investi si le rendement des *k* dernières semaines est positif. *k* ∈ {1, 4, 12}.
-- **R3 — Rotation** : tout le budget dans la crypto au meilleur rendement sur *k* semaines, si ce rendement est
-  positif ; sinon tout en USDC. *k* ∈ {1, 4, 12}.
+Fait avant que la revue soit discutée : ce n'est pas un choix de modèle. Le code est dans `app/modele.py` et
+`app/backtest.py`. **Conséquence à retenir : la période 2022-2026 a déjà été regardée.** Pour juger le futur
+modèle, il faudra tenir compte de ce regard (le dire, ou juger aussi sur des jours à venir).
 
-Soit 1 + 6 + 3 + 3 = 13 variantes au plus. Chacune est mesurée sur 2017-2021 (à partir du 4 mars 2018, quand la
-moyenne sur 200 jours existe). Critère : la valeur finale du budget. La meilleure de chaque famille passe sur
-2022-2026, mais **celle qu'on gèle est choisie sur 2017-2021** : la choisir sur 2022-2026 reviendrait à régler
-dessus. Le jugement est lancé une seule fois, et noté tel quel ci-dessous.
+Règles essayées : R0 acheter moitié BTC, moitié ETH et garder ; R1 tendance (investi au-dessus de la moyenne
+mobile sur 50, 100 ou 200 jours, avec ou sans bande de ±5 %) ; R2 momentum (investi si le rendement sur 1, 4 ou
+12 semaines est positif) ; R3 rotation (tout dans la crypto qui a le plus monté sur 1, 4 ou 12 semaines, si
+elle a monté). Réglage sur 2017-2021, jugement sur 2022-2026, frais de 0,99 % par ordre.
 
-**La prévision J+1** de chaque jour, pour chaque crypto :
-- direction = celle de l'état de la règle (au-dessus de la moyenne : hausse) ;
-- confiance = part des jours en hausse dans cet état, mesurée sur 2017-2021 ;
-- fourchette à 80 % = quantiles 10 % et 90 % des rendements quotidiens des 30 derniers jours.
-
-Notée par le score de Brier (direction) et le score d'intervalle (fourchette), chacun comparé à un modèle naïf :
-pour la direction, la part des jours en hausse sur 2017-2021, quel que soit l'état ; pour la fourchette, les
-quantiles 10 % et 90 % de tous les rendements de 2017-2021, sans tenir compte de la volatilité récente.
-
-## Données
-
-Clôtures journalières BTCUSDT et ETHUSDT de Binance (archives publiques, data-api.binance.vision), du
-17 août 2017 au 13 décembre 2026 : 3 406 jours pour chacune, aucun jour manquant. Commande : `uv run bulletin prix`.
-Les prix sont en USDT, assimilé à l'USDC du budget fictif.
-
-## Résultats (14 décembre 2026, `uv run bulletin backtest`)
+### Résultats (14 décembre 2026, `uv run bulletin backtest`)
 
 Budget de départ = 1, frais de 0,99 % par ordre. « Pire » : la plus forte baisse depuis un sommet. « Frais » :
 total payé, en part du budget de départ (il peut dépasser 100 % quand le budget a grossi).
@@ -212,4 +322,3 @@ prix, 47 723 → 47 601 $, et l'ETH perd 61 %, 3 766 → 1 470 $)
   fourchette fixe (−5 % et −6 % sur le score), mais elle est un peu trop étroite (77 % et 75 % au lieu de 80 %).
   La corriger maintenant serait la régler sur la période de jugement : c'est noté, pas corrigé.
 
-## Modèle gelé
