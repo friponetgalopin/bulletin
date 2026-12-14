@@ -218,6 +218,35 @@ Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3
   volatilité monte améliorait le rendement par unité de risque sur les actions ([NBER w22208](https://www.nber.org/papers/22208)) ;
   des travaux plus récents trouvent que l'avantage disparaît souvent une fois les frais comptés. Aucune étude
   sérieuse sur les cryptos. *Piste à garder : c'est la volatilité, prévisible, qui est utilisée.*
+- **Rééquilibrer entre BTC et ETH.** On garde des parts fixes (par exemple 50/50) et on revend un peu de celui
+  qui a monté pour racheter celui qui a baissé. Sans rien prévoir, on vend haut et on achète bas.
+  - *La théorie.* Fernholz et Shay (1982) puis Booth et Fama (*Financial Analysts Journal*, 1992,
+    [notice](https://rpc.cfainstitute.org/research/financial-analysts-journal/1992/faj-v48-n3-26)) : un panier
+    rééquilibré croît plus vite que la moyenne de ses éléments, d'environ ½ × (moyenne des variances − variance
+    du panier). C'est le « rendement de diversification », appelé aussi « pompage de volatilité » ; Shannon l'aurait
+    présenté dans les années 1960 (non vérifié). Cover (*Mathematical Finance*, 1991,
+    [article](https://isl.stanford.edu/~cover/papers/universal_portfolios.pdf)) en tire une méthode qui fait à
+    long terme presque aussi bien que le meilleur rééquilibrage choisi après coup. *Lu : notices et résumés.*
+  - *D'où vient le gain.* Willenbrock (*FAJ*, 2011, [arXiv 1109.1256](https://arxiv.org/abs/1109.1256)) : du
+    rééquilibrage lui-même, qui vend ce qui a pris du poids. Cuthbertson, Hayley, Motson et Nitzsche (2016,
+    [texte](https://openaccess.city.ac.uk/id/eprint/13733/1/What%20Does%20Rebalancing%20Really%20Achieve%204-Feb-2016.pdf)) :
+    le surplus de croissance s'explique entièrement par la volatilité plus faible du panier, ce n'est pas un gain
+    gratuit. Chambers et Zdanowicz (2014, [texte](https://www.hec.ca/finance/Fichier/Chambers2014.pdf)) : ce
+    n'est pas une source fiable de rendement en plus. *Lu : résumés.*
+  - *Le revers.* Rééquilibrer, c'est parier que l'écart entre les deux se résorbe : l'inverse du momentum. Quand
+    l'un décroche durablement, on rachète sans cesse le perdant. Sur nos prix, l'ETH valait 0,0705 BTC le
+    17 août 2017 et 0,0309 BTC le 13 décembre 2026 : il a perdu 56 % face au BTC.
+  - *Ce que ça donne sur BTC et ETH (notre calcul, prix Binance quotidiens août 2017-décembre 2026).* Volatilité
+    annuelle 67 % (BTC), 87 % (ETH), 73 % pour un panier 50/50 ; corrélation quotidienne 0,80. Plafond théorique
+    du gain : environ 3,4 % par an, avant frais et en rééquilibrant en continu. Il est faible parce que les deux
+    bougent ensemble : les 199 jours où le BTC a perdu plus de 5 %, l'ETH a baissé 192 fois (−9 % en moyenne).
+  - *Sur les cryptos.* Pas d'étude sérieuse trouvée. Sornmayura et al. (*Journal of Financial Business
+    Review*, 2024, [texte](https://www.gatrenterprise.com/GATRJournals/JFBR/pdf_files/JFBR-Vol-8(4)/1.Sutta%20Sornmayura.pdf))
+    trouvent un meilleur rapport rendement/risque en rééquilibrant chaque jour ; revue peu connue, traitement des
+    frais non vérifié. Un article de 2024 sur la valeur du bitcoin avec rééquilibrage
+    ([notice](https://ideas.repec.org/a/eee/ecofin/v74y2024ics1062940824001852.html)) n'a pas été lu. Les chiffres
+    des blogs (« 2 à 3 % par an en rééquilibrant BTC/ETH chaque mois ») ne citent pas de source. *Piste ouverte :
+    combien de rééquilibrages par an le frais de 0,99 % laisse-t-il, non chiffré.*
 - **Les frais.** SwissBorg : 0,99 % par échange sur un compte Standard depuis le 30 septembre 2025, moins en
   Premium ([blog SwissBorg](https://swissborg.com/blog/new-fees-standard-users)) ; un écart de prix possible,
   non confirmé. Toute stratégie qui passe beaucoup d'ordres est condamnée à ce tarif.
@@ -246,6 +275,7 @@ Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3
 |---|---|---|
 | **Marche** | La volatilité se prévoit (les périodes agitées se suivent) | Une fourchette qui s'élargit quand ça s'agite |
 | **Marche un peu** | Tendance et momentum, sur des semaines ; plus faible sur ETH ; s'affaiblit avec le temps | Une direction légèrement au-dessus du hasard, au mieux |
+| **Marche un peu** | Rééquilibrage BTC/ETH : petit gain sans prévoir le sens (≈ 3,4 %/an au plus, avant frais), perdant si l'un décroche | Une consigne « échanger » rare, déclenchée par un écart de parts |
 | **Marche un peu** | Attention (Google) et on-chain (MVRV), sur peu de cycles | Données difficiles ou payantes |
 | **Incertain** | Taux de la Fed, ETF, halving, levier | Effets réels mais instables, souvent causés par le prix lui-même |
 | **Alerte, pas prévision** | LPPLS, topologie : repérer qu'une bulle est fragile | Pas de date fiable |
