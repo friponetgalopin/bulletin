@@ -17,6 +17,11 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-14 — Création
+
+- Projet `bulletin` initialisé depuis friponetgalopin/boilerplate v1.6.2, domaine `bulletin.ebgn.fr`.
+
+
 ## 2026-12-14 — cadrage du projet (Fripon)
 
 - Fait : PITCH.md rempli ; MODELE.md créé (méthode et liste de sources à vérifier).

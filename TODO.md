@@ -11,12 +11,16 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 ## Prototype en cours (jusqu'au critère « Fini quand » de PITCH.md)
 
 - [x] [S] Remplir PITCH.md
-- [ ] [XS] Renommer le dépôt en `bulletin` sur GitHub, puis initialiser le projet (STACK.md §17) — origine : pitch
+- [x] [XS] Renommer le dépôt en `bulletin` sur GitHub, puis initialiser le projet (STACK.md §17) — origine : pitch
 - [ ] [M] Revue de la littérature dans MODELE.md, sources lues et vérifiées — origine : pitch
 - [ ] [XS] Relever la grille de frais SwissBorg (échange, écart de prix) — origine : pitch
 - [ ] [S] Charger l'historique journalier BTC et ETH depuis 2017 — origine : pitch
 - [ ] [M] Backtest des règles candidates (2017-2021 / 2022-2026, frais compris) et gel du modèle — origine : pitch
 - [ ] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
+- [ ] [S] Écran du jour : direction, confiance et fourchette BTC/ETH, consigne sur le budget fictif — origine : pitch
+- [ ] [S] Tâche quotidienne : prix du jour, note de la prévision de la veille, prévision du lendemain — origine : pitch
+- [ ] [S] Courbe du budget fictif face à « acheter au départ et garder » — origine : pitch
+- [ ] [XS] Mettre en ligne sur bulletin.ebgn.fr au plus tard le 4ᵉ jour (3 jours d'affilée pour « Fini quand »)
 
 ## Améliorations
 
