@@ -40,6 +40,7 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [x] [M] En-tête du journal : le pavé violet (N2), titre en blanc et numéro en gros — origine : Fripon
 - [x] [S] « Le score » en tableau d'affichage (S1) avec la forme des 14 derniers numéros — origine : Fripon
 - [x] [S] « Hier » en barres « pari » contre « réel » depuis la veille (maquette H9), avec tampon Gagné / Perdu — origine : Fripon
+- [ ] [S] Pied de page du journal — origine : Fripon
 - [ ] [M] Brèves « Le saviez-vous ? » écrites à la main (une quarantaine, vérifiées) — origine : Fripon
 - [ ] [M] Indicateurs publics en brèves : indice « peur et cupidité », compte à rebours du halving (source extérieure, sans précipitation) — origine : Fripon
 - [ ] [L] Actualité : titres d'un ou deux flux RSS, à discuter (risque de faux lien de cause) — origine : Fripon
