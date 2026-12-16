@@ -153,8 +153,6 @@
     display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--color-ink);
     font-style: italic; font-size: var(--step--1); min-height: var(--tap);
   }
-  .aide { width: 2rem; height: 2rem; border: 1px solid var(--color-ink); border-radius: 50%; background: none; font: 600 var(--step--1) var(--font-texte); cursor: pointer; position: relative; }
-  .aide::after { content: ""; position: absolute; inset: -6px; }  /* cible tactile de 44 px */
 
   .une { margin-top: var(--space-4); }
   .surtitre { font: var(--step-1) var(--font-titre); text-transform: uppercase; color: var(--color-accent); }
@@ -236,13 +234,8 @@
   .retard { margin-top: var(--space-3); background: var(--color-surface); padding: var(--space-2) var(--space-3); font-style: italic; }
   .vide { margin-top: var(--space-5); font-size: var(--step-1); font-style: italic; text-align: center; }
 
-  .bienvenue {
-    margin: auto; max-width: min(90vw, 24rem); padding: var(--space-4); border: 2px solid var(--color-ink);
-    background: var(--color-paper); color: var(--color-ink);
-  }
-  .bienvenue > * + * { margin-top: var(--space-3); }
-  .bienvenue h2 { font-size: var(--step-2); text-transform: uppercase; }
-  .bienvenue::backdrop { background: rgb(17 17 17 / 0.2); backdrop-filter: blur(6px); }
+  .regle-jeu { margin-top: var(--space-6); border-top: 4px double var(--color-ink); padding-top: var(--space-2); font-size: var(--step--1); font-style: italic; }
+  .regle-jeu h2 { font-size: var(--step-0); text-transform: uppercase; font-style: normal; }
 
   .empty { padding: var(--space-5); text-align: center; color: var(--color-mute); border: 1px dashed var(--color-line); }
 }

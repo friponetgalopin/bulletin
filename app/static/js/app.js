@@ -29,29 +29,6 @@ document.addEventListener("alpine:init", () => {
       this.choix = event.currentTarget.dataset.crypto;
     },
   }));
-
-  // Le bouton « ? » rouvre la fenêtre du jeu.
-  Alpine.data("aide", () => ({
-    ouvrir() {
-      window.dispatchEvent(new CustomEvent("ouvrir-aide"));
-    },
-  }));
-
-  // Fenêtre du jeu : montrée à la première visite seulement, puis par le « ? ».
-  Alpine.data("bienvenue", () => ({
-    premiereVisite() {
-      if (!localStorage.getItem("bienvenue-vue")) {
-        localStorage.setItem("bienvenue-vue", "1");
-        this.$el.showModal();
-      }
-    },
-    montrer() {
-      this.$el.showModal();
-    },
-    clicFond(event) {
-      if (event.target === this.$el) this.$el.close(); // clic sur le flou, hors de la fenêtre
-    },
-  }));
 });
 
 // Erreurs HTMX → toast (le serveur renvoie un texte court pour les requêtes HTMX en erreur).

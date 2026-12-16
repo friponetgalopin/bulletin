@@ -12,7 +12,6 @@
     </div>
     <p class="filet">
       <span>{% if n %}{{ n.jour|jour_fr|capitalize }}{% endif %}</span>
-      <button class="aide" type="button" x-data="aide" x-on:click="ouvrir" aria-label="Comment on joue">?</button>
     </p>
   </header>
 
@@ -166,11 +165,10 @@
   {% endif %}
   {% endif %}
 
-  <dialog class="bienvenue" x-data="bienvenue" x-init="premiereVisite" x-on:ouvrir-aide.window="montrer" x-on:click="clicFond">
-    <h2>Le jeu</h2>
-    <p>Chaque nuit, Bulletin parie la clôture du bitcoin et de l'ether. Le lendemain, il gagne s'il tombe plus
-      près que celui qui dit « rien ne bouge ».</p>
-    <form method="dialog"><button class="btn btn-primary" type="submit">C'est parti</button></form>
-  </dialog>
+  <aside class="regle-jeu" aria-labelledby="r-jeu">
+    <h2 id="r-jeu">La règle du jeu</h2>
+    <p>Chaque nuit, Bulletin parie la clôture du bitcoin et de l'ether. Le lendemain, il gagne s'il tombe plus près
+      que « rien ne bouge », qui parie le prix de la veille. Il place aussi un budget fictif de 1 000 € en suivant ses paris.</p>
+  </aside>
 </main>
 {% endblock %}
