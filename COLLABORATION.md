@@ -17,6 +17,16 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — la banque de titres s'étoffe (Fripon)
+
+- Fait : 12 à 15 titres par prono (baisse, hausse, stable, forte baisse, forte hausse, désaccord), et 14 situations
+  rares qui passent avant le prono : premier numéro, numéro rond (tous les 50), seuil rond du bitcoin franchi (par
+  pas de 5 000 $), série de 3 numéros ou plus à 2/2 ou à 0/2, plus haut ou plus bas du mois, score à égalité, lendemain
+  d'un 2/2 ou d'un 0/2, tempête, très calme, dimanche. Les plus banales ne sortent qu'un jour sur deux ou trois.
+- Données : rien de nouveau en base. La tâche `jour` calcule ce contexte (app/paris.py, `_contexte`) et enregistre
+  le titre choisi dans `editions`, comme avant.
+- Décidé : tous les titres proposés sont gardés, choisis par Fripon. Toujours aucun texte généré par IA.
+
 ## 2026-12-16 — le journal en code (Fripon)
 
 - Fait : la page d'accueil est un numéro du journal ; `/numero/AAAA-MM-JJ` rouvre un ancien numéro (404 sinon).

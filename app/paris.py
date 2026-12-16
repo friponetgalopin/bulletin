@@ -24,19 +24,51 @@ def parier_du_jour(conn: sqlite3.Connection, jour: date) -> int:
     if deja >= set(prix.SYMBOLES):
         return 0
     valeurs = regle.parier(connus)
+    contexte = _contexte(conn, jour, connus, valeurs)
     with db.transaction(conn):
         cur = conn.executemany(
             "INSERT OR IGNORE INTO paris(symbole, jour, valeur, veille, version) VALUES (?, ?, ?, ?, ?)",
             [(s, jour.isoformat(), float(valeurs[s]), connus[s][-1], regle.VERSION) for s in prix.SYMBOLES],
         )
         recents = [r["titre"] for r in conn.execute("SELECT titre FROM editions ORDER BY jour DESC LIMIT 60")]
-        variations = {s: float(valeurs[s]) / connus[s][-1] - 1 for s in prix.SYMBOLES}
         conn.execute(
             "INSERT OR IGNORE INTO editions(jour, titre) VALUES (?, ?)",
-            (jour.isoformat(), titres.choisir(jour.isoformat(), variations, recents)),
+            (jour.isoformat(), titres.choisir(jour.isoformat(), contexte, recents)),
         )
     log.info("paris : %d paris ajoutés pour le %s", cur.rowcount, jour)
     return cur.rowcount
+
+
+def _contexte(conn: sqlite3.Connection, jour: date, connus: dict, valeurs: dict) -> dict:
+    """Ce que la banque de titres regarde pour choisir la une (voir titres.rares)."""
+    from app import journal  # journal importe ce module
+
+    btc = connus["BTC"]
+    numero = conn.execute("SELECT COUNT(*) FROM editions WHERE jour < ?", (jour.isoformat(),)).fetchone()[0] + 1
+    notes = [b for b in bulletins(conn, 100_000) if b["jour"] < jour.isoformat() and b["resultat"]]
+    passes = [b["resultat"] for b in notes]
+    serie = 0  # > 0 : numéros d'affilée à 2/2 ; < 0 : à 0/2
+    for r in passes:
+        sens = {2: 1, 0: -1}.get(r["gagnes"]) if r["joues"] == 2 else None
+        if sens is None or (serie and (serie > 0) != (sens > 0)):
+            break
+        serie += sens
+    gagnes, joues = sum(r["gagnes"] for r in passes), sum(r["joues"] for r in passes)
+    mois = btc[-30:]
+    m = journal.meteo(btc)
+    return {
+        "variations": {s: float(valeurs[s]) / connus[s][-1] - 1 for s in prix.SYMBOLES},
+        "numero": numero,
+        "seuil": titres.seuil(btc[-1], float(valeurs["BTC"])),
+        "serie": serie,
+        "record": ("haut" if btc[-1] >= max(mois) else "bas" if btc[-1] <= min(mois) else None)
+        if len(btc) >= 30
+        else None,
+        "score_egal": joues > 0 and gagnes * 2 == joues,
+        "veille": passes[0] if notes and notes[0]["jour"] == (jour - timedelta(days=1)).isoformat() else None,
+        "meteo": m["niveau"] if m else None,
+        "dimanche": jour.weekday() == 6,
+    }
 
 
 def bulletins(conn: sqlite3.Connection, jours: int = 30) -> list[dict]:

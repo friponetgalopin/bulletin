@@ -1,22 +1,46 @@
 from app import journal, titres
 
+BAISSE = {"variations": {"BTC": -0.01, "ETH": -0.01}, "numero": 7}
 
-def test_situation_suit_le_bitcoin_sauf_desaccord():
-    assert titres.situation({"BTC": -0.014, "ETH": -0.01}) == "baisse"
-    assert titres.situation({"BTC": 0.05, "ETH": 0.0}) == "forte_hausse"
-    assert titres.situation({"BTC": 0.001, "ETH": 0.02}) == "stable"
-    assert titres.situation({"BTC": 0.01, "ETH": -0.01}) == "divergent"
+
+def test_prono_suit_le_bitcoin_sauf_desaccord():
+    assert titres.prono({"BTC": -0.014, "ETH": -0.01}) == "baisse"
+    assert titres.prono({"BTC": 0.05, "ETH": 0.0}) == "forte_hausse"
+    assert titres.prono({"BTC": 0.001, "ETH": 0.02}) == "stable"
+    assert titres.prono({"BTC": 0.01, "ETH": -0.01}) == "divergent"
+
+
+def test_seuil_rond():
+    assert titres.seuil(45200, 44800) == ("seuil_baisse", 45000)
+    assert titres.seuil(49900, 50100) == ("seuil_hausse", 50000)
+    assert titres.seuil(44100, 43900) is None
+
+
+def test_les_situations_rares_passent_avant_le_prono():
+    assert titres.situation("2026-12-16", {**BAISSE, "numero": 1}) == "premier"
+    assert titres.situation("2026-12-16", {**BAISSE, "seuil": ("seuil_baisse", 45000)}) == "seuil_baisse"
+    assert titres.situation("2026-12-16", {**BAISSE, "serie": -3}) == "serie_perdante"
+    assert titres.situation("2026-12-16", {**BAISSE, "serie": 2}) == "baisse"
+    # un jour sur trois seulement : sur 60 jours, ni toujours ni jamais
+    jours = [f"2027-01-{d:02d}" for d in range(1, 31)] + [f"2027-03-{d:02d}" for d in range(1, 31)]
+    vus = [titres.situation(j, {**BAISSE, "dimanche": True}) for j in jours]
+    assert 0 < vus.count("dimanche") < 60
+
+
+def test_titre_avec_chiffres():
+    c = {**BAISSE, "seuil": ("seuil_baisse", 45000)}
+    assert "45 000" in titres.choisir("2026-12-16", c, [])
+    assert titres.choisir("2026-12-16", {**BAISSE, "numero": 100}, []).count("100") == 1
 
 
 def test_le_titre_utilise_il_y_a_le_plus_longtemps():
     b = titres.TITRES["baisse"]
-    baisse = {"BTC": -0.01, "ETH": -0.01}
-    assert titres.choisir("2026-12-16", baisse, b[:-1]) == b[-1]  # jamais utilisé
-    assert titres.choisir("2026-12-16", baisse, [b[1], b[2], b[3], b[4], b[0]]) == b[0]
+    assert titres.choisir("2026-12-16", BAISSE, b[:-1]) == b[-1]  # jamais utilisé
+    assert titres.choisir("2026-12-16", BAISSE, b[1:] + b[:1]) == b[0]
 
 
 def test_chapeau():
-    assert titres.chapeau(44306, 43705) == "Bulletin voit le bitcoin perdre 600\u00a0$ d'ici minuit."
+    assert titres.chapeau(44306, 43705) == "Bulletin voit le bitcoin perdre 600 $ d'ici minuit."
     assert titres.chapeau(100, 100.2).startswith("Bulletin voit le bitcoin finir")
 
 
