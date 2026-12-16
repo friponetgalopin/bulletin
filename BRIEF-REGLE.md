@@ -114,7 +114,7 @@ l'autre agent. Ne pousse jamais sur `main` (un push sur `main` met le site en li
 
 ```python
 def parier(closes) -> {"BTC": float, "ETH": float}          # inchangé ; lève ValueError sous 366 clôtures
-def voix(closes, symbole) -> list[int]                        # les 5 votes ±1, pour afficher « 4 voix sur 5 »
+def voix(closes, symbole) -> list[int]                        # les 6 votes ±1, pour afficher « 4 voix sur 6 »
 def consigne(closes, avoirs, taux=1.0) -> list[dict]
     # avoirs = {"caisse": euros, "BTC": quantité, "ETH": quantité}
     # taux   = euros pour un dollar le jour de la dernière clôture (les clôtures restent en dollars)
@@ -124,7 +124,8 @@ def appliquer(avoirs, ordres, prix, frais=0.0) -> avoirs      # prix en euros ; 
 ```
 
 `app/note.py` — `noter(pari, veille, reel)` → `ecart_pct`, `ecart_naif_pct` en fraction (0.0124 = 1,24 %),
-`gagne` True | False | None (égalité au centime) ; `bilan(notes)` → `{"gagnes", "joues"}`, égalités exclues.
+`gagne` True | False | None (égalité au centime : c'est le cas de chaque pari à 3 contre 3, égal à la veille,
+environ 1 jour sur 7 par crypto) ; `bilan(notes)` → `{"gagnes", "joues"}`, égalités exclues.
 
 Ce qu'il te faut côté données : le taux euro-dollar de chaque jour (décision de Fripon : budget en vrais euros).
 Le budget sans frais et le budget avec frais se calculent avec le même `appliquer()` (deux « articles », à voir

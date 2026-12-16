@@ -1,7 +1,8 @@
-"""Règle de Bulletin, version 1 : un vote de 5 voix, à poids égal, pour chaque crypto (MODELE.md §7).
+"""Règle de Bulletin, version 1 : un vote de 6 voix, à poids égal, pour chaque crypto (MODELE.md §7).
 
 Chaque voix dit hausse (+1) ou baisse (−1). Le pari décale la dernière clôture de (moyenne des votes) × σ, où σ
-est l'écart type des variations quotidiennes des 30 derniers jours. La consigne place dans chaque crypto la part
+est l'écart type des variations quotidiennes des 30 derniers jours ; à 3 contre 3, le pari est la dernière clôture
+(« ça ne bougera pas »). La consigne place dans chaque crypto la part
 de sa moitié du budget égale à la part des voix pour la hausse. Rien n'a été réglé sur le passé.
 """
 
@@ -28,14 +29,15 @@ def volatilite(c: list[float]) -> float:
 
 
 def voix(closes: dict[str, list[float]], symbole: str) -> list[int]:
-    """Les 5 votes, dans l'ordre : semaine (celle du BTC, aussi pour l'ETH), 30 jours, moyenne 50 j, moyenne 200 j,
-    365 jours."""
+    """Les 6 votes, dans l'ordre : semaine (celle du BTC, aussi pour l'ETH), 30 jours, 90 jours, moyenne 50 j,
+    moyenne 200 j, 365 jours."""
     c = closes[symbole]
     if min(len(closes["BTC"]), len(c)) < HISTORIQUE_MIN:
         raise ValueError(f"il faut au moins {HISTORIQUE_MIN} clôtures")
     return [
         _signe(_variation(closes["BTC"], 7)),  # momentum à la semaine : fort sur BTC, faible sur ETH (Liu-Tsyvinski)
         _signe(_variation(c, 30)),
+        _signe(_variation(c, 90)),  # tendance de 1 à 12 mois (Moskowitz, Ooi et Pedersen)
         _signe(c[-1] - fmean(c[-50:])),
         _signe(c[-1] - fmean(c[-200:])),
         _signe(_variation(c, 365)),
@@ -56,7 +58,7 @@ def consigne(closes: dict[str, list[float]], avoirs: dict[str, float], taux: flo
     ordres = []
     for s in prix:
         detenu = avoirs[s] * prix[s]
-        ecart = round(moitie * (sum(voix(closes, s)) + 5) / 10 - detenu, 2)  # cible : voix pour la hausse ÷ 5
+        ecart = round(moitie * (sum(voix(closes, s)) + 6) / 12 - detenu, 2)  # cible : voix pour la hausse ÷ 6
         if ecart >= ORDRE_MIN:
             ordres.append({"action": "acheter", "crypto": s, "montant": ecart})
         elif ecart <= -ORDRE_MIN:
