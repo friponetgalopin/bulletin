@@ -17,6 +17,19 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — règle du pari v1 gelée (Fripon, agent de la règle)
+
+- Fait : `app/regle.py` : `parier(closes)`, `VERSION = "1"`, `GELEE_LE = "2026-12-16"`, plus `voix()` et
+  `volatilite()` (utiles pour afficher le vote, « 4 voix sur 5 pour la hausse »). Fonctions pures, Python standard.
+  Lit les clôtures qu'on lui passe, n'écrit rien. Il lui faut au moins 366 clôtures, sinon `ValueError`.
+  `tests/test_regle.py`. MODELE.md §7.
+- Décision : vote de 5 voix à poids égal (semaine, 30 j, moyenne 50 j, moyenne 200 j, 365 j ; l'ETH prend la
+  semaine du BTC), pari = clôture × (1 + moyenne des votes × σ 30 jours) — une valeur vivante, qui suit
+  l'agitation — écartés : pari minuscule (jeu mort), frein à bulle, 6ᵉ voix pour l'ETH.
+- Décision : mesure faite une fois après le gel (MODELE.md §7) : environ 35 % de paris gagnés, sens à 50-53 %.
+  Rien retouché.
+- Question ouverte : barème (`app/note.py`) et consigne (`regle.consigne`) pas encore écrits (Fripon).
+
 ## 2026-12-16 — deux agents, et la tâche du pari (Fripon)
 
 - Décision : un autre agent écrit la règle et le barème (`app/regle.py`, `app/note.py`), d'après BRIEF-REGLE.md

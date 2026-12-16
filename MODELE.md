@@ -321,3 +321,56 @@ Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3
 
 À trancher ensemble avant tout modèle : ce qu'on affiche comme prévision (direction ou seulement fourchette),
 et quelles données on accepte d'utiliser.
+
+## 7. La règle de Bulletin
+
+**Version 1, gelée le 16 décembre 2026** (`app/regle.py`). Le barème de note et la consigne restent à décider.
+
+### Le pari : un vote de 5 voix
+
+Chaque jour, pour chaque crypto, 5 voix votent hausse (+1) ou baisse (−1), à poids égal :
+
+| Voix | BTC | ETH | Source (§3) |
+|---|---|---|---|
+| semaine | variation du BTC sur 7 jours | **la même, celle du BTC** | Liu et Tsyvinski, 2021 |
+| mois | variation sur 30 jours | variation sur 30 jours | même famille, horizon intermédiaire |
+| tendance | clôture face à sa moyenne sur 50 jours | idem | Detzel et al., 2021 |
+| grande tendance | clôture face à sa moyenne sur 200 jours | idem | Brock, Lakonishok et LeBaron, 1992 |
+| année | variation sur 365 jours | idem | Moskowitz, Ooi et Pedersen, 2012 |
+
+```
+pari = dernière clôture × (1 + moyenne des 5 votes × σ)
+σ    = écart type des variations quotidiennes des 30 derniers jours
+```
+
+Avec σ = 3,5 %, un vote de 5 contre 0 parie ±3,5 %, 4 contre 1 ±2,1 % et 3 contre 2 ±0,7 %. Avec 5 voix, le vote
+n'est jamais nul : le pari n'est jamais « rien ne bouge ». Une voix exactement à zéro compte comme baisse.
+
+- *Pourquoi un vote.* Les combinaisons de méthodes simples à poids égaux battent les méthodes sophistiquées
+  (M4, §3). Poids et horizons sont fixés d'avance : rien n'a été réglé sur le passé.
+- *Pourquoi l'ETH vote avec la semaine du BTC.* Le momentum à la semaine est fort sur le BTC, faible sur l'ETH
+  (Liu et Tsyvinski) ; les deux bougent ensemble (corrélation quotidienne 0,80, §4). Aucune source ne dit que le
+  BTC annonce l'ETH : c'est un choix de jeu.
+- *Pourquoi une taille en σ.* L'agitation est la seule chose prévisible (§3). Le pari ose quand le marché
+  s'agite, reste mesuré quand il est calme. La taille « 1σ » est un choix de difficulté (Fripon, 16 décembre) :
+  un pari gagne s'il part dans le bon sens et que le prix bouge de plus de la moitié du décalage ; un pari plus
+  gros gagne moins souvent.
+- *Écarté.* Un pari minuscule (0,1 %) qui serait presque toujours « rien ne bouge » ; un frein quand le prix
+  dépasse le double de sa moyenne sur 200 jours (seuil sans source) ; une 6ᵉ voix pour l'ETH (nombre pair).
+
+### Mesure unique, 16 décembre 2026 (indicative)
+
+Faite une fois, après le gel, sans rien retoucher. Écart en % de la vraie clôture ; « gagné » = plus près que la
+veille. Du 18 août 2018 (il faut 366 jours d'historique) au 31 décembre 2025, puis du 1ᵉʳ janvier au
+15 décembre 2026. 2022-2026 avait déjà été regardée avec d'autres règles (archive du 14 décembre).
+
+| | Paris | Gagnés | Bon sens | Écart moyen | Rien ne bouge | Décalage moyen |
+|---|---|---|---|---|---|---|
+| BTC 2018-2025 | 2 693 | 933 (34,6 %) | 50,5 % | 2,84 % | 2,20 % | 1,85 % |
+| BTC 2026 | 349 | 121 (34,7 %) | 50,4 % | 2,14 % | 1,73 % | 1,34 % |
+| ETH 2018-2025 | 2 693 | 992 (36,8 %) | 51,5 % | 3,81 % | 3,01 % | 2,42 % |
+| ETH 2026 | 349 | 124 (35,5 %) | 52,7 % | 2,78 % | 2,18 % | 1,86 % |
+
+Le sens du vote ne vaut pas mieux qu'une pièce, comme la revue l'annonçait : le pari gagne environ 1 fois sur 3
+et s'écarte en moyenne plus que « rien ne bouge ». C'est un jeu : le score en direct, compté depuis le gel, dira
+le reste.
