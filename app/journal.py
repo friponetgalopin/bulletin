@@ -98,6 +98,7 @@ def numero(conn: sqlite3.Connection, jour: str | None = None) -> dict | None:
         "notes": notes,
         "depuis": editions[0]["jour"],
         "meteo": meteo(btc),
+        "forme": [tous[e["jour"]]["resultat"] for e in reversed(precedents[-14:]) if tous[e["jour"]]["resultat"]],
         "anciens": [{**e, "resultat": tous[e["jour"]]["resultat"]} for e in reversed(precedents[-4:])],
         "suivant": editions[rang + 1]["jour"] if rang + 1 < len(editions) else None,
     }

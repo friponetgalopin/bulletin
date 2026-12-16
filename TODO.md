@@ -37,8 +37,9 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [ ] [XS] Retirer l'édition d'essai après la revue : route /essai, commande `essai`, timer « essai », fichier data/essai.sqlite3 sur le VPS — origine : Fripon
 - [x] [S] Courbe du budget fictif face à « acheter au départ et garder » (rubrique « Les courbes ») — origine : pitch
 - [x] [S] Revue du 16/12 : violet d'encre à la place du rouge, prono en bandeau de cotes avec flèches, rubrique « Les courbes » (prix sur 30 jours avec les paris, budget contre « garder »), placement en colonnes avec l'ordre du jour encadré, brèves tirées des chiffres — origine : Fripon
-- [ ] [M] En-tête du journal : nouvelles propositions (les trois premières n'ont pas convaincu) — origine : Fripon
-- [ ] [S] « Hier » et « Le score » plus beaux, plus journalistiques — origine : Fripon
+- [x] [M] En-tête du journal : le pavé violet (N2), titre en blanc et numéro en gros — origine : Fripon
+- [x] [S] « Le score » en tableau d'affichage (S1) avec la forme des 14 derniers numéros — origine : Fripon
+- [ ] [S] « Hier » entre la règle graduée et le compte rendu (maquettes H4 / H4 bis à trancher) — origine : Fripon
 - [ ] [M] Brèves « Le saviez-vous ? » écrites à la main (une quarantaine, vérifiées) — origine : Fripon
 - [ ] [M] Indicateurs publics en brèves : indice « peur et cupidité », compte à rebours du halving (source extérieure, sans précipitation) — origine : Fripon
 - [ ] [L] Actualité : titres d'un ou deux flux RSS, à discuter (risque de faux lien de cause) — origine : Fripon

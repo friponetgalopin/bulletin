@@ -6,9 +6,11 @@
 {% block body %}
 <main class="journal">
   <header class="manchette">
-    <h1><a href="{{ base }}/">Bulletin</a></h1>
+    <div class="pave">
+      <h1><a href="{{ base }}/">Bulletin</a></h1>
+      {% if n %}<p class="numero"><span>numéro</span> {{ n.numero }}</p>{% endif %}
+    </div>
     <p class="filet">
-      <span>{% if n %}N° {{ n.numero }}{% endif %}</span>
       <span>{% if n %}{{ n.jour|jour_fr|capitalize }}{% endif %}</span>
       <button class="aide" type="button" x-data="aide" x-on:click="ouvrir" aria-label="Comment on joue">?</button>
     </p>
@@ -59,8 +61,17 @@
   {% if bilan %}
   <section class="rubrique" aria-labelledby="r-score">
     <h2 id="r-score">Le score</h2>
-    <p class="score"><strong>{{ bilan.gagnes }} – {{ bilan.joues - bilan.gagnes }}</strong>
-      <span>Bulletin contre « rien ne bouge », depuis le {{ n.depuis|jour_fr }}.</span></p>
+    <div class="tableau">
+      <p><span>Bulletin</span> <strong>{{ bilan.gagnes }}</strong></p>
+      <p><span>Rien ne bouge</span> <strong>{{ bilan.joues - bilan.gagnes }}</strong></p>
+    </div>
+    {% if n.forme %}
+    <p class="forme-titre">La forme, du plus récent au plus ancien</p>
+    <ol class="forme">
+      {% for r in n.forme %}<li class="f{{ (2 * r.gagnes / r.joues)|round|int }}"><span class="visually-hidden">{{ score(r) }}</span></li>{% endfor %}
+    </ol>
+    {% endif %}
+    <p class="depuis">Depuis le {{ n.depuis|jour_fr }}.</p>
   </section>
   {% endif %}
 

@@ -231,3 +231,8 @@ Format d'une entrée :
 - Question ouverte : verrou par code d'accès malgré le budget fictif (Fripon, plus tard).
 - À suivre : → TODO.md
 
+## 16/12 — En-tête et score (Claude, avec Fripon)
+
+- En-tête : le pavé violet (maquette N2), préféré à la manchette d'époque (N1), au titre avec cote (N3) et au tampon (N4).
+- Score : tableau d'affichage Bulletin / Rien ne bouge et « la forme » des 14 derniers numéros (case pleine 2 sur 2, demi-case 1 sur 2, vide 0 sur 2). Pas de phrase de commentaire, refusée par Fripon. `journal.numero` renvoie `forme`, calculée à l'affichage à partir des paris notés, rien de nouveau en base.
+- « Hier » : en attente du choix entre deux variantes mêlant la règle graduée et le compte rendu.
