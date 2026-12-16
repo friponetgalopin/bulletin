@@ -326,25 +326,27 @@ et quelles données on accepte d'utiliser.
 
 **Version 1, gelée le 16 décembre 2026** : pari et consigne dans `app/regle.py`, barème dans `app/note.py`.
 
-### Le pari : un vote de 5 voix
+### Le pari : un vote de 6 voix
 
-Chaque jour, pour chaque crypto, 5 voix votent hausse (+1) ou baisse (−1), à poids égal :
+Chaque jour, pour chaque crypto, 6 voix votent hausse (+1) ou baisse (−1), à poids égal :
 
 | Voix | BTC | ETH | Source (§3) |
 |---|---|---|---|
 | semaine | variation du BTC sur 7 jours | **la même, celle du BTC** | Liu et Tsyvinski, 2021 |
 | mois | variation sur 30 jours | variation sur 30 jours | même famille, horizon intermédiaire |
+| trimestre | variation sur 90 jours | idem | Moskowitz, Ooi et Pedersen, 2012 (1 à 12 mois) |
 | tendance | clôture face à sa moyenne sur 50 jours | idem | Detzel et al., 2021 |
 | grande tendance | clôture face à sa moyenne sur 200 jours | idem | Brock, Lakonishok et LeBaron, 1992 |
 | année | variation sur 365 jours | idem | Moskowitz, Ooi et Pedersen, 2012 |
 
 ```
-pari = dernière clôture × (1 + moyenne des 5 votes × σ)
+pari = dernière clôture × (1 + moyenne des 6 votes × σ)
 σ    = écart type des variations quotidiennes des 30 derniers jours
 ```
 
-Avec σ = 3,5 %, un vote de 5 contre 0 parie ±3,5 %, 4 contre 1 ±2,1 % et 3 contre 2 ±0,7 %. Avec 5 voix, le vote
-n'est jamais nul : le pari n'est jamais « rien ne bouge ». Une voix exactement à zéro compte comme baisse.
+Avec σ = 3,5 %, un vote de 6 contre 0 parie ±3,5 %, 5 contre 1 ±2,3 %, 4 contre 2 ±1,2 %. À 3 contre 3, le pari
+est la clôture de la veille : « ça ne bougera pas » (environ 1 jour sur 7 par crypto, 14 % sur 2018-2025, 16 à 18 %
+en 2026). Une voix exactement à zéro compte comme baisse.
 
 - *Pourquoi un vote.* Les combinaisons de méthodes simples à poids égaux battent les méthodes sophistiquées
   (M4, §3). Poids et horizons sont fixés d'avance : rien n'a été réglé sur le passé.
@@ -355,8 +357,13 @@ n'est jamais nul : le pari n'est jamais « rien ne bouge ». Une voix exactement
   s'agite, reste mesuré quand il est calme. La taille « 1σ » est un choix de difficulté (Fripon, 16 décembre) :
   un pari gagne s'il part dans le bon sens et que le prix bouge de plus de la moitié du décalage ; un pari plus
   gros gagne moins souvent.
+- *Pourquoi 6 voix.* Fripon veut que le site puisse parier « ça ne bougera pas » quand le vote est partagé. La
+  6ᵉ voix (90 jours, les deux cryptos) a été choisie sur sa source et parce qu'elle comble le trou entre 30 et 200
+  jours ; seule la fréquence des 3 contre 3 a été comptée, pas ce que chaque candidate aurait gagné. Écartées : la
+  semaine de l'ETH pour le BTC (aucune source ne dit que l'ETH annonce le BTC), la variation de la veille (aucune
+  source sur un momentum d'un jour).
 - *Écarté.* Un pari minuscule (0,1 %) qui serait presque toujours « rien ne bouge » ; un frein quand le prix
-  dépasse le double de sa moyenne sur 200 jours (seuil sans source) ; une 6ᵉ voix pour l'ETH (nombre pair).
+  dépasse le double de sa moyenne sur 200 jours (seuil sans source).
 
 ### Le barème
 
@@ -364,7 +371,7 @@ Chaque pari est noté seul (2 par jour, BTC et ETH) :
 
 - **écart** : |pari − vraie clôture| ÷ vraie clôture ; même calcul pour « rien ne bouge » avec la veille ;
 - **gagné** si le pari est plus près que la veille, **perdu** s'il est plus loin, **égalité** si les deux écarts sont
-  égaux au centime de dollar (quasi impossible : la règle ne parie jamais la veille) ;
+  égaux au centime de dollar : c'est le cas de tout pari « ça ne bougera pas » (3 contre 3), qui n'est donc pas joué ;
 - **bilan** : paris gagnés sur paris joués ; une égalité ne compte ni dans l'un ni dans l'autre.
 
 Un pari gagne s'il part dans le bon sens et que le prix bouge de plus de la moitié du décalage.
@@ -378,8 +385,8 @@ Un pari gagne s'il part dans le bon sens et que le prix bouge de plus de la moit
 ### La consigne : la part investie suit le vote
 
 Budget fictif de 1 000 €, partagé en deux moitiés, une par crypto. Chaque jour, la part de chaque moitié placée en
-crypto vaut le nombre de voix pour la hausse ÷ 5 (5 contre 0 : 100 % ; 3 contre 2 pour la hausse : 60 % ; 4 contre 1
-pour la baisse : 20 %). La consigne achète ou vend ce qu'il faut pour revenir à cette part, au prix de la dernière
+crypto vaut le nombre de voix pour la hausse ÷ 6 (6 contre 0 : 100 % ; 4 contre 2 pour la hausse : 67 % ; 3 contre 3 :
+50 % ; 5 contre 1 pour la baisse : 17 %). La consigne achète ou vend ce qu'il faut pour revenir à cette part, au prix de la dernière
 clôture ; sous 1 €, elle ne dit rien. Le vote est calculé en dollars, le budget converti en euros au taux du jour.
 
 - *Pourquoi.* Fripon veut voir ce que la règle donnerait concrètement, avec des ordres presque chaque jour : le
@@ -394,21 +401,22 @@ Indicatif, en dollars (le taux euro n'est pas encore chargé), départ 1 000, ri
 
 | Période | Sans frais | Avec 0,99 % | Acheter 50/50 et garder | Jours avec un ordre |
 |---|---|---|---|---|
-| 18 août 2018 → 31 décembre 2025 | 23 230 | 3 677 | 11 335 | 2 487 sur 2 693 |
-| 1ᵉʳ janvier → 15 décembre 2026 | 1 076 | 859 | 485 | 239 sur 349 |
+| 18 août 2018 → 31 décembre 2025 | 21 887 | 4 088 | 11 335 | 2 503 sur 2 693 |
+| 1ᵉʳ janvier → 15 décembre 2026 | 996 | 814 | 485 | 244 sur 349 |
 
 ### Mesure unique, 16 décembre 2026 (indicative)
 
-Faite une fois, après le gel, sans rien retoucher. Écart en % de la vraie clôture ; « gagné » = plus près que la
+Faite une fois, après le gel, sans rien retoucher ; refaite une fois après le passage à 6 voix (avant toute mise en
+ligne). Écart en % de la vraie clôture ; « gagné » = plus près que la
 veille. Du 18 août 2018 (il faut 366 jours d'historique) au 31 décembre 2025, puis du 1ᵉʳ janvier au
 15 décembre 2026. 2022-2026 avait déjà été regardée avec d'autres règles (archive du 14 décembre).
 
-| | Paris | Gagnés | Bon sens | Écart moyen | Rien ne bouge | Décalage moyen |
+| | Paris | Égalités (3 contre 3) | Gagnés sur joués | Écart moyen | Rien ne bouge | Décalage moyen |
 |---|---|---|---|---|---|---|
-| BTC 2018-2025 | 2 693 | 933 (34,6 %) | 50,5 % | 2,84 % | 2,20 % | 1,85 % |
-| BTC 2026 | 349 | 121 (34,7 %) | 50,4 % | 2,14 % | 1,73 % | 1,34 % |
-| ETH 2018-2025 | 2 693 | 992 (36,8 %) | 51,5 % | 3,81 % | 3,01 % | 2,42 % |
-| ETH 2026 | 349 | 124 (35,5 %) | 52,7 % | 2,78 % | 2,18 % | 1,86 % |
+| BTC 2018-2025 | 2 693 | 382 | 764 sur 2 311 (33,1 %) | 2,84 % | 2,20 % | 1,83 % |
+| BTC 2026 | 349 | 62 | 96 sur 287 (33,4 %) | 2,16 % | 1,73 % | 1,32 % |
+| ETH 2018-2025 | 2 693 | 382 | 818 sur 2 311 (35,4 %) | 3,80 % | 3,01 % | 2,36 % |
+| ETH 2026 | 349 | 57 | 96 sur 292 (32,9 %) | 2,77 % | 2,18 % | 1,73 % |
 
 Le sens du vote ne vaut pas mieux qu'une pièce, comme la revue l'annonçait : le pari gagne environ 1 fois sur 3
 et s'écarte en moyenne plus que « rien ne bouge ». C'est un jeu : le score en direct, compté depuis le gel, dira

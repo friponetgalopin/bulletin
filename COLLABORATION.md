@@ -112,6 +112,15 @@ Format d'une entrée :
 - Décision : couleurs papier #f4f6f8, encre #1b2230, bleu formulaire #2f5da8, tampon #6b3fa0, graphite
   #5e6672 ; JetBrains Mono ajoutée (vendor.toml, OFL) pour des chiffres alignés comme sur un ticket, Inter pour
   le texte. Les écarts reçus de `note.noter` sont des fractions (précisé dans BRIEF-REGLE.md).
+## 2026-12-16 — 6 voix : le site peut parier « ça ne bougera pas » (Fripon, agent de la règle)
+
+- Fait : `regle.voix()` renvoie 6 votes (ajout de la variation sur 90 jours) ; à 3 contre 3, `parier()` renvoie la
+  clôture de la veille et la note est une égalité ; la consigne vise voix pour la hausse ÷ 6 (50 % à égalité).
+  Toujours version « 1 » : rien n'était en ligne. Mesure refaite une fois (MODELE.md §7).
+- Décision : 6ᵉ voix = 90 jours pour les deux cryptos, choisie sur sa source (Moskowitz, 1 à 12 mois), pas sur ce
+  qu'elle aurait gagné — écartées : semaine de l'ETH pour le BTC, variation de la veille (sans source).
+- À savoir pour l'écran : environ 1 pari sur 7 par crypto est « ça ne bougera pas » et sort en égalité, hors du
+  compte des paris joués ; il tombe dans la catégorie « stable » de `app/titres.py`.
 
 ## 2026-12-16 — consigne et budget en euros (Fripon, agent de la règle)
 
