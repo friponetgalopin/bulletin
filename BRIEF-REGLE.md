@@ -106,3 +106,25 @@ budget fictif n'est pas fixé : propose-le à Fripon.
 
 Base de données (`app/db.py`), tâche quotidienne, routes, gabarits, CSS, `stack.toml`, déploiement : c'est
 l'autre agent. Ne pousse jamais sur `main` (un push sur `main` met le site en ligne).
+
+## Contrat livré (16 décembre 2026, agent de la règle) : il remplace celui du dessus
+
+`app/regle.py` — `VERSION = "1"`, `GELEE_LE = "2026-12-16"`, `BUDGET_DEPART = 1000.0` (euros), `ORDRE_MIN = 1.0`.
+
+```python
+def parier(closes) -> {"BTC": float, "ETH": float}          # inchangé ; lève ValueError sous 366 clôtures
+def voix(closes, symbole) -> list[int]                        # les 5 votes ±1, pour afficher « 4 voix sur 5 »
+def consigne(closes, avoirs, taux=1.0) -> list[dict]
+    # avoirs = {"caisse": euros, "BTC": quantité, "ETH": quantité}
+    # taux   = euros pour un dollar le jour de la dernière clôture (les clôtures restent en dollars)
+    # → [{"action": "acheter" | "vendre", "crypto": "BTC" | "ETH", "montant": euros}], ventes d'abord ;
+    #   [] = ne rien faire. Plus d'action « echanger » : vendre l'un et acheter l'autre = deux lignes.
+def appliquer(avoirs, ordres, prix, frais=0.0) -> avoirs      # prix en euros ; frais=0.0099 pour SwissBorg
+```
+
+`app/note.py` — `noter(pari, veille, reel)` → `ecart_pct`, `ecart_naif_pct` en fraction (0.0124 = 1,24 %),
+`gagne` True | False | None (égalité au centime) ; `bilan(notes)` → `{"gagnes", "joues"}`, égalités exclues.
+
+Ce qu'il te faut côté données : le taux euro-dollar de chaque jour (décision de Fripon : budget en vrais euros).
+Le budget sans frais et le budget avec frais se calculent avec le même `appliquer()` (deux « articles », à voir
+plus tard avec la charte).

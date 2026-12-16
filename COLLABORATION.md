@@ -17,6 +17,24 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — consigne et budget en euros (Fripon, agent de la règle)
+
+- Fait : `regle.consigne(closes, avoirs, taux)` et `regle.appliquer(avoirs, ordres, prix, frais)`, fonctions
+  pures ; contrat livré à la fin de BRIEF-REGLE.md (il change : liste d'ordres, clés `caisse` et `montant`, plus
+  d'« échanger »). MODELE.md §7. Tests dans `tests/test_regle.py`.
+- Décision : la part de chaque moitié du budget investie en crypto = voix pour la hausse ÷ 5, remise à niveau chaque
+  jour (ordres presque quotidiens) — Fripon veut voir ce que ça donne, pas l'appliquer — écartés : rééquilibrage
+  seul, tout ou rien, seuil à 4 contre 1.
+- Décision : pas de frais par défaut, 0,99 % en option dans `appliquer()` ; deux « articles » avec et sans frais à
+  voir plus tard avec la charte (Fripon).
+- Décision : budget de 1 000 € en vrais euros, convertis au taux euro-dollar du jour ; vote et pari restent en
+  dollars — des USDC affichés comme des euros seraient faux.
+- Question ouverte : PITCH.md dit « frais compris » pour la courbe, à mettre à jour (Fripon).
+- À suivre : charger le taux euro-dollar quotidien et stocker les avoirs jour après jour (autre agent) ;
+  `tests/test_paris.py` remplace `app.regle` seulement dans `sys.modules`, ce qui ne suffit plus quand la vraie
+  règle est déjà importée — `tests/test_regle.py` la retire après usage, à rendre plus solide côté fixture
+  (autre agent). → TODO.md
+
 ## 2026-12-16 — barème de note (Fripon, agent de la règle)
 
 - Fait : `app/note.py` : `noter(pari, veille, reel)` → `ecart_pct`, `ecart_naif_pct` (en fraction : 0.0124 = 1,24 %,

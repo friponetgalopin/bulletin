@@ -324,7 +324,7 @@ et quelles données on accepte d'utiliser.
 
 ## 7. La règle de Bulletin
 
-**Version 1, gelée le 16 décembre 2026** (`app/regle.py`, barème dans `app/note.py`). La consigne reste à décider.
+**Version 1, gelée le 16 décembre 2026** : pari et consigne dans `app/regle.py`, barème dans `app/note.py`.
 
 ### Le pari : un vote de 5 voix
 
@@ -374,6 +374,28 @@ Un pari gagne s'il part dans le bon sens et que le prix bouge de plus de la moit
   suit la consigne, pas le pari, et ne juge que le sens, jamais la valeur. Indicatif (2018-2025) : un budget qui
   suivrait chaque jour le sens du vote passerait environ 30 ordres par an et finirait à 1,94 contre 13,31 en
   gardant pour le BTC, à 5,80 contre 9,36 pour l'ETH.
+
+### La consigne : la part investie suit le vote
+
+Budget fictif de 1 000 €, partagé en deux moitiés, une par crypto. Chaque jour, la part de chaque moitié placée en
+crypto vaut le nombre de voix pour la hausse ÷ 5 (5 contre 0 : 100 % ; 3 contre 2 pour la hausse : 60 % ; 4 contre 1
+pour la baisse : 20 %). La consigne achète ou vend ce qu'il faut pour revenir à cette part, au prix de la dernière
+clôture ; sous 1 €, elle ne dit rien. Le vote est calculé en dollars, le budget converti en euros au taux du jour.
+
+- *Pourquoi.* Fripon veut voir ce que la règle donnerait concrètement, avec des ordres presque chaque jour : le
+  budget suit donc le même vote que le pari, et plus le vote est net, plus il est investi.
+- *Frais.* Pas de frais par défaut (le but est de voir, pas d'appliquer) ; `appliquer(..., frais=0.0099)` donne
+  la version SwissBorg. Avec un ordre par jour, les frais pèsent lourd (tableau ci-dessous).
+- *Écarté.* Rééquilibrer 50/50 sans jamais sortir (1,5 échange par an, ne suit pas le vote) ; tout ou rien selon le
+  sens du vote (environ 30 ordres par an seulement) ; n'agir qu'à 4 contre 1 ou plus (6 changements par an et par
+  crypto) ; l'action « échanger » ; des USDC affichés comme des euros (faux de l'écart euro-dollar).
+
+Indicatif, en dollars (le taux euro n'est pas encore chargé), départ 1 000, rien réglé dessus :
+
+| Période | Sans frais | Avec 0,99 % | Acheter 50/50 et garder | Jours avec un ordre |
+|---|---|---|---|---|
+| 18 août 2018 → 31 décembre 2025 | 23 230 | 3 677 | 11 335 | 2 487 sur 2 693 |
+| 1ᵉʳ janvier → 15 décembre 2026 | 1 076 | 859 | 485 | 239 sur 349 |
 
 ### Mesure unique, 16 décembre 2026 (indicative)
 

@@ -20,7 +20,10 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [x] [XS] Décider quoi afficher comme prévision : une valeur pariée, notée face à « rien ne bouge » — origine : Fripon
 - [ ] [S] Choisir la règle qui fixe la valeur pariée, à partir de MODELE.md, puis la geler (v1 gelée le 16 décembre, pas encore en ligne) — origine : Fripon
 - [ ] [S] Choisir le barème de note et écrire `app/note.py` (fait le 16 décembre, pas encore en ligne) — origine : BRIEF-REGLE
-- [ ] [S] Choisir la règle de consigne et écrire `regle.consigne` — origine : BRIEF-REGLE
+- [ ] [S] Choisir la règle de consigne et écrire `regle.consigne` (fait le 16 décembre, pas encore en ligne) — origine : BRIEF-REGLE
+- [ ] [S] Charger le taux euro-dollar quotidien pour le budget en euros — origine : Fripon, 16 décembre
+- [ ] [XS] Mettre à jour PITCH.md : courbe du budget sans frais, frais en option — origine : Fripon, 16 décembre
+- [ ] [XS] Fixture de `tests/test_paris.py` : remplacer aussi l'attribut `app.regle` — origine : agent de la règle
 - [ ] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
 - [ ] [S] Écran du jour : valeur pariée BTC/ETH, note d'hier, paris gagnés, consigne sur le budget fictif — origine : pitch
 - [ ] [S] Tâche quotidienne `uv run bulletin jour` : prix du jour et pari du jour (fait, attend `app/regle.py`) ; la note se calcule à l'affichage — origine : pitch
