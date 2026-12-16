@@ -21,8 +21,10 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [ ] [S] Choisir la règle qui fixe la valeur pariée et la consigne, à partir de MODELE.md, puis la geler — origine : Fripon
 - [x] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
 - [x] [S] Écran du jour : valeur pariée BTC/ETH, note d'hier, paris gagnés — origine : pitch
+- [ ] [M] Refaire l'écran en journal (maquette validée le 16/12) : une avec titre tiré d'une banque de phrases, verdict d'hier avec petit graphique, score face à « rien ne bouge », météo de l'agitation, anciens numéros — origine : Fripon
+- [ ] [S] Banque de titres et de phrases courtes, au ton parlé, sans IA dans l'appli — origine : Fripon
 - [ ] [S] Écran du jour : consigne sur le budget fictif, une fois la règle de consigne choisie — origine : pitch
-- [ ] [XS] Icône du site au motif du bulletin (encore celle du modèle de départ)
+- [ ] [XS] Icône du site au motif du journal (encore celle du modèle de départ)
 - [ ] [S] Tâche quotidienne `uv run bulletin jour` : prix du jour et pari du jour (fait, attend `app/regle.py`) ; la note se calcule à l'affichage — origine : pitch
 - [ ] [S] Consigne quotidienne et budget fictif dans la tâche, une fois la règle de consigne choisie — origine : pitch
 - [ ] [S] Courbe du budget fictif face à « acheter au départ et garder » — origine : pitch
@@ -32,3 +34,8 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 
 ## Pistes long terme
+
+- [ ] [L] Championnat : Fripon et Eliott parient aussi chaque jour, classement avec Bulletin et « rien ne bouge » (verrou, joueurs, formulaire) — origine : Fripon
+- [ ] [M] Édition du dimanche : bilan de la semaine, meilleur et pire pari — origine : Fripon
+- [ ] [S] Rubrique « Pourquoi ce pari » : ce que la règle a vu, en deux lignes — origine : Fripon
+- [ ] [S] Records : plus gros écart, pari le plus juste, plus longue série — origine : Fripon

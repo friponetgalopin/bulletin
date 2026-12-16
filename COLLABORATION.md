@@ -17,6 +17,16 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — l'écran devient un journal (Fripon)
+
+- Décision : le premier écran « bulletin de jeu » est rejeté. Sur quatre chartes (météo, journal, duel, courbe),
+  Fripon retient le journal de pronostics : noir, blanc, rouge #d7261e, gris papier #f3f3f1 ; Anton pour les
+  titres, Source Serif 4 pour le texte. Rubriques : une (titre et prono), hier (verdict + petit graphique),
+  score face à « rien ne bouge », météo de l'agitation, placement (si la consigne est prête), anciens numéros.
+- Décision : pas d'IA dans l'appli ; les titres viennent d'une banque de phrases écrites à la main, courtes et
+  au ton parlé (le premier jet faisait « texte d'IA »). Championnat, édition du dimanche, « Pourquoi ce pari »
+  et records passent en pistes long terme.
+
 ## 2026-12-16 — écran du jour (Fripon)
 
 - Fait : page d'accueil en « bulletin de jeu » : le bulletin du jour (clôture d'hier, valeur pariée, variation),
