@@ -1,8 +1,11 @@
 {
   "alpine-csp": "46b260fb1e42b624772c6b61ed9017a33d8f89ed730524f67c52bb27373daf34",
+  "anton": "e4abca74750e06a71aad283edda9f8505db917d78c2f1dcebe19d34381a0d87f",
+  "anton-licence": "ef6f5790e65a8b6704b6ab005c0bdbc964a141deddbdaa729cfb45cbebfcc62c",
   "htmx": "1a99d59b9d3dc7f39a1d08f9cd8a9ed28fd6a5d1c41e3c039c1346ab30590c5f",
   "inter": "d0dfc3bb12c226192803ad8a7a215a7245d8ababd354732f9c2366165c791a56",
   "inter-licence": "c782b2c718b97c7dde0c0b63511e9f65c1a2202dbc0b0635ddc38c0e4c10d250",
-  "jetbrains-mono": "fd8b3ffc98fa7ef8db15c79d42a7b924435ff38bfe2a16a5b0de2aa520abdf61",
-  "jetbrains-mono-licence": "079f7166c6628f3da8394060cbb8c591f6db0b8e5d404b932e313b831b0bbe97"
+  "source-serif": "d5b116974ba0e2acf23398517aafaee7c758df713530fba336af2fd84bc9af25",
+  "source-serif-italique": "ed074cf4a8406d070729403e9a7f443d67095558e2c0d5e869c3f2eb7eff5ede",
+  "source-serif-licence": "5996497747c394522a89089ca842e6a3f5d1d2fe7c69c4e2f4c2dd98d189fce0"
 }

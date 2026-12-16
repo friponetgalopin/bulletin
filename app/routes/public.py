@@ -1,42 +1,38 @@
 """Pages publiques. Un fichier par zone (public.py, admin.py…), trois sortes de routes :
 page complète, fragment HTMX (/partials/…), action de formulaire (POST → 303 ou re-rendu avec erreur)."""
 
+import re
 import sqlite3
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 
-from app import config, db, paris
+from app import config, db, journal
 from app.web import render
 
 router = APIRouter()
 
 
 @router.get("/")
-def home(request: Request, conn: sqlite3.Connection = Depends(db.get_db)):
-    tous = paris.bulletins(conn)
-    aujourdhui = datetime.now(UTC).date().isoformat()
-    du_jour = tous[0] if tous and tous[0]["jour"] == aujourdhui else None
-    hier = next((b for b in tous if b["resultat"] is not None), None)
-    notes = [ligne["note"] for b in tous for ligne in b["lignes"] if ligne["note"]]
-    cases = {
-        s: [next((ligne for ligne in b["lignes"] if ligne["symbole"] == s), None) for b in reversed(tous)]
-        for s in ("BTC", "ETH")
-    }
-    return render(
-        request,
-        "index.html",
-        du_jour=du_jour,
-        hier=hier,
-        bilan=_bilan(notes),
-        cases=cases,
-        matin=datetime.now(config.TZ).hour < 9,
-    )
+def une(request: Request, conn: sqlite3.Connection = Depends(db.get_db)):
+    return _page(request, conn, None)
 
 
-def _bilan(notes: list[dict]) -> dict | None:
-    if not notes:
-        return None
-    from app import note  # écrite par l'agent de la règle, contrat dans BRIEF-REGLE.md
+@router.get("/numero/{jour}")
+def ancien_numero(jour: str, request: Request, conn: sqlite3.Connection = Depends(db.get_db)):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", jour):
+        raise HTTPException(404)
+    return _page(request, conn, jour)
 
-    return note.bilan(notes)
+
+def _page(request: Request, conn: sqlite3.Connection, jour: str | None):
+    n = journal.numero(conn, jour)
+    if n is None and jour is not None:
+        raise HTTPException(404)
+    bilan = None
+    if n and n["notes"]:
+        from app import note  # écrite par l'agent de la règle, contrat dans BRIEF-REGLE.md
+
+        bilan = note.bilan(n["notes"])
+    en_retard = jour is None and n is not None and n["jour"] < datetime.now(UTC).date().isoformat()
+    return render(request, "index.html", n=n, bilan=bilan, en_retard=en_retard, matin=datetime.now(config.TZ).hour < 9)

@@ -32,6 +32,7 @@ def test_pari_du_jour_puis_rien_au_second_passage(conn, regle):
     assert paris.parier_du_jour(conn, date(2026, 12, 16)) == 0
     btc = conn.execute("SELECT * FROM paris WHERE symbole = 'BTC'").fetchone()
     assert (btc["jour"], btc["veille"], btc["valeur"], btc["version"]) == ("2026-12-16", 101.0, 101.0 * 1.01, "test")
+    assert conn.execute("SELECT titre FROM editions WHERE jour = '2026-12-16'").fetchone()["titre"]
 
 
 def test_la_regle_ne_voit_pas_le_futur(conn, regle):

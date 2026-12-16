@@ -1,85 +1,105 @@
 {% extends "base.html" %}
-{% macro tableau(b, note) -%}
-<table class="ticket-lignes">
-  <thead>
-    <tr>
-      <th scope="col"><span class="visually-hidden">Crypto</span></th>
-      {% if note %}
-      <th scope="col">pari</th><th scope="col">réel</th><th scope="col">écart</th><th scope="col">sans bouger</th>
-      {% else %}
-      <th scope="col">hier soir</th><th scope="col">pari</th><th scope="col">soit</th>
-      {% endif %}
-    </tr>
-  </thead>
-  <tbody>
-    {% for l in b.lignes %}
-    <tr>
-      <th scope="row">{{ l.symbole }}</th>
-      {% if note %}
-      <td>{{ l.valeur|prix_fr }}</td><td>{{ l.reel|prix_fr }}</td>
-      <td>{{ l.note.ecart_pct|pct_fr }}</td><td>{{ l.note.ecart_naif_pct|pct_fr }}</td>
-      {% else %}
-      <td>{{ l.veille|prix_fr }}</td><td class="pari">{{ l.valeur|prix_fr }}</td>
-      <td>{{ (l.valeur / l.veille - 1)|pct_fr(True) }}</td>
-      {% endif %}
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-{%- endmacro %}
+{% set noms = {"BTC": "Bitcoin", "ETH": "Ether"} %}
+{% macro score(r) -%}{{ r.gagnes }}/{{ r.joues }}{%- endmacro %}
 
 {% block body %}
-<main class="page bulletin stack-l">
-  <header class="cluster spread">
-    <p class="marque">Bulletin</p>
-    <button class="aide" type="button" x-data="aide" x-on:click="ouvrir" aria-label="Comment on joue">?</button>
+<main class="journal">
+  <header class="manchette">
+    <h1><a href="/">Bulletin</a></h1>
+    <p class="filet">
+      <span>{% if n %}N° {{ n.numero }}{% endif %}</span>
+      <span>{% if n %}{{ n.jour|jour_fr|capitalize }}{% endif %}</span>
+      <button class="aide" type="button" x-data="aide" x-on:click="ouvrir" aria-label="Comment on joue">?</button>
+    </p>
   </header>
 
-  {% if du_jour %}
-  <article class="ticket" aria-labelledby="t-jour">
-    <h1 id="t-jour" class="ticket-titre">Bulletin du {{ du_jour.jour|jour_fr }}</h1>
-    {{ tableau(du_jour, False) }}
-    <p class="ticket-pied">Noté demain matin, après la clôture de minuit.</p>
-  </article>
-  {% elif hier or bilan %}
-  <p class="empty">
-    {% if matin %}Le bulletin du jour arrive vers 2 h 30, après la clôture de minuit.
-    {% else %}Pas de bulletin aujourd'hui : les prix de la nuit ne sont pas arrivés.{% endif %}
-  </p>
+  {% if not n %}
+  <p class="vide">Premier numéro demain matin, après la clôture de minuit.</p>
   {% else %}
-  <p class="empty">Premier bulletin demain matin, après la clôture de cette nuit.</p>
+
+  {% if en_retard %}
+  <p class="retard">
+    {% if matin %}Le numéro du jour sort vers 2 h 30, après la clôture de minuit. En attendant, celui d'hier.
+    {% else %}Pas de numéro aujourd'hui : les prix de la nuit ne sont pas arrivés. Voici le dernier.{% endif %}
+  </p>
   {% endif %}
 
-  {% if hier %}
-  {% set r = hier.resultat %}
-  <article class="ticket ticket-note" aria-labelledby="t-hier">
-    <h2 id="t-hier" class="ticket-titre">Bulletin du {{ hier.jour|jour_fr }}</h2>
-    {{ tableau(hier, True) }}
-    <p class="tampon" x-data="tampon" data-jour="{{ hier.jour }}">
-      {% if r.joues == 0 %}Égalité{% elif r.gagnes == r.joues %}Gagné{% elif r.gagnes == 0 %}Perdu
-      {% else %}{{ r.gagnes }} sur {{ r.joues }}{% endif %}
-    </p>
-  </article>
+  <section class="une" aria-labelledby="titre">
+    <p class="surtitre">Le prono</p>
+    <h2 id="titre" class="titre">{{ n.titre }}</h2>
+    <p class="chapeau">{{ n.chapeau }}</p>
+    <dl class="pronos">
+      {% for l in n.du_jour.lignes %}
+      <div>
+        <dt>{{ noms[l.symbole] }}</dt>
+        <dd class="prono">{{ l.valeur|prix_fr }}</dd>
+        <dd class="variation">{{ (l.valeur / l.veille - 1)|pct_fr(True) }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  {% if n.hier %}
+  <section class="rubrique" aria-labelledby="r-hier">
+    <h2 id="r-hier">Hier</h2>
+    <div class="verdict">
+      <p class="gros">{{ score(n.hier.resultat) }}</p>
+      <ul>
+        {% for l in n.hier.lignes if l.note %}
+        <li><strong>{{ noms[l.symbole] }} : {% if l.note.gagne %}gagné{% elif l.note.gagne == false %}perdu{% else %}égalité{% endif %}.</strong>
+          Visé {{ l.valeur|prix_fr }}, fini à {{ l.reel|prix_fr }}.</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% if n.courbe %}{% set c = n.courbe %}
+    <figure class="courbe">
+      <svg viewBox="0 0 {{ c.largeur }} {{ c.hauteur }}" role="img" aria-label="Le bitcoin sur quinze jours et le pari d'hier">
+        <polyline points="{{ c.points }}" class="trace"/>
+        <line x1="{{ c.pari[0] }}" y1="{{ c.pari[1] }}" x2="{{ c.reel[0] }}" y2="{{ c.reel[1] }}" class="ecart"/>
+        <circle cx="{{ c.pari[0] }}" cy="{{ c.pari[1] }}" r="4.5" class="pari"/>
+        <circle cx="{{ c.reel[0] }}" cy="{{ c.reel[1] }}" r="3" class="reel"/>
+      </svg>
+      <figcaption>Le bitcoin sur quinze jours. En rouge, le pari d'hier.</figcaption>
+    </figure>
+    {% endif %}
+  </section>
   {% endif %}
 
   {% if bilan %}
-  <section class="compte stack-s" aria-labelledby="t-compte">
-    <h2 id="t-compte" class="compte-titre">{{ bilan.gagnes }} paris gagnés sur {{ bilan.joues }}</h2>
-    <div class="grille" aria-hidden="true">
-      {% for symbole, lignes in cases.items() %}
-      <p class="grille-ligne"><span>{{ symbole }}</span>
-        {% for l in lignes %}<i class="case{% if l and l.note %}{% if l.note.gagne %} gagne{% elif l.note.gagne == false %} perdu{% else %} egal{% endif %}{% endif %}"></i>{% endfor %}
-      </p>
-      {% endfor %}
-    </div>
-    <p class="small muted">Case pleine : gagné. Case barrée : perdu. Case vide : pas encore noté.</p>
+  <section class="rubrique" aria-labelledby="r-score">
+    <h2 id="r-score">Le score</h2>
+    <p class="score"><strong>{{ bilan.gagnes }} – {{ bilan.joues - bilan.gagnes }}</strong>
+      <span>Bulletin contre « rien ne bouge », depuis le {{ n.depuis|jour_fr }}.</span></p>
   </section>
+  {% endif %}
+
+  {% if n.meteo %}{% set m = n.meteo %}
+  <section class="rubrique" aria-labelledby="r-meteo">
+    <h2 id="r-meteo">La météo</h2>
+    <p class="barometre" aria-hidden="true">{% for i in range(1, 6) %}<i class="{% if i < m.niveau %}plein{% elif i == m.niveau %}actuel{% endif %}"></i>{% endfor %}</p>
+    <p class="legende" aria-hidden="true"><span>calme</span><span>tempête</span></p>
+    <p>{{ m.mot }} : le bitcoin bouge de {{ m.semaine|pct_fr }} par jour cette semaine, contre {{ m.an|pct_fr }} d'habitude.</p>
+  </section>
+  {% endif %}
+
+  {% if n.anciens %}
+  <section class="rubrique" aria-labelledby="r-anciens">
+    <h2 id="r-anciens">Les anciens numéros</h2>
+    <ol class="anciens">
+      {% for e in n.anciens %}
+      <li><a href="/numero/{{ e.jour }}"><b>N° {{ n.numero - loop.index }}</b> {{ e.titre }}
+        {% if e.resultat %}<span>{{ score(e.resultat) }}</span>{% endif %}</a></li>
+      {% endfor %}
+    </ol>
+    {% if n.suivant %}<p class="suivant"><a href="/numero/{{ n.suivant }}">Numéro suivant</a></p>{% endif %}
+  </section>
+  {% endif %}
   {% endif %}
 
   <dialog class="bienvenue" x-data="bienvenue" x-init="premiereVisite" x-on:ouvrir-aide.window="montrer" x-on:click="clicFond">
     <h2>Le jeu</h2>
-    <p>Chaque jour, Bulletin parie le prix de clôture du BTC et de l'ETH. Le lendemain, il gagne s'il tombe plus
-      près du vrai prix que le pari « rien ne bouge ».</p>
+    <p>Chaque nuit, Bulletin parie la clôture du bitcoin et de l'ether. Le lendemain, il gagne s'il tombe plus
+      près que celui qui dit « rien ne bouge ».</p>
     <form method="dialog"><button class="btn btn-primary" type="submit">C'est parti</button></form>
   </dialog>
 </main>

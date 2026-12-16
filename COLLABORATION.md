@@ -17,6 +17,16 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — le journal en code (Fripon)
+
+- Fait : la page d'accueil est un numéro du journal ; `/numero/AAAA-MM-JJ` rouvre un ancien numéro (404 sinon).
+  Nouvelle table `editions` (jour, titre) : la tâche `jour` y écrit le titre du numéro au moment du pari, tiré
+  de `app/titres.py` selon le prono (baisse, forte baisse, stable, hausse, forte hausse, désaccord BTC/ETH), en
+  reprenant le titre utilisé il y a le plus longtemps. `app/journal.py` assemble un numéro en lecture seule
+  (`editions`, `paris`, `prix`) : verdict d'hier, courbe SVG du bitcoin sur 15 jours, score, météo (variation
+  moyenne des 7 derniers jours face à l'année, 5 niveaux), 4 anciens numéros. Polices Anton et Source Serif 4
+  figées dans vendor.toml ; JetBrains Mono retirée.
+
 ## 2026-12-16 — l'écran devient un journal (Fripon)
 
 - Décision : le premier écran « bulletin de jeu » est rejeté. Sur quatre chartes (météo, journal, duel, courbe),

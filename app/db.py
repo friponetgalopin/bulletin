@@ -31,6 +31,12 @@ CREATE TABLE IF NOT EXISTS paris (
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (symbole, jour)
 );
+
+-- Un numéro du journal par jour de pari : son titre est choisi une fois, le jour même (app/titres.py).
+CREATE TABLE IF NOT EXISTS editions (
+    jour  TEXT PRIMARY KEY,         -- AAAA-MM-JJ (UTC), le même que dans `paris`
+    titre TEXT NOT NULL
+);
 """
 
 

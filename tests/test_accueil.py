@@ -19,13 +19,13 @@ def note(monkeypatch):
     monkeypatch.setitem(sys.modules, "app.note", SimpleNamespace(noter=noter, bilan=bilan))
 
 
-def test_premiere_visite_sans_pari(client, note):
+def test_premiere_visite_sans_numero(client, note):
     r = client.get("/")
     assert r.status_code == 200
-    assert "Premier bulletin demain matin" in r.text
+    assert "Premier numéro demain matin" in r.text
 
 
-def test_bulletin_du_jour_et_bulletin_note(client, conn, note):
+def test_numero_du_jour_et_verdict_d_hier(client, conn, note):
     auj = datetime.now(UTC).date()
     hier, avant = (auj - timedelta(days=1)).isoformat(), (auj - timedelta(days=2)).isoformat()
     for s, base in (("BTC", 100.0), ("ETH", 10.0)):
@@ -33,7 +33,12 @@ def test_bulletin_du_jour_et_bulletin_note(client, conn, note):
         conn.execute("INSERT INTO prix VALUES (?, ?, ?)", (s, hier, base * 1.02))
         conn.execute("INSERT INTO paris VALUES (?, ?, ?, ?, 'test', datetime('now'))", (s, hier, base * 1.01, base))
         conn.execute("INSERT INTO paris VALUES (?, ?, ?, ?, 'test', datetime('now'))", (s, auj.isoformat(), 1, 1))
+    conn.execute("INSERT INTO editions VALUES (?, 'Ça repart')", (hier,))
+    conn.execute("INSERT INTO editions VALUES (?, 'Calme plat')", (auj.isoformat(),))
     r = client.get("/")
-    assert "Noté demain matin" in r.text
-    assert "Gagné" in r.text  # pari à +1 %, réel à +2 % : plus près que « rien ne bouge »
-    assert "2 paris gagnés sur 2" in r.text
+    assert "N° 2" in r.text and "Calme plat" in r.text
+    assert "Bitcoin : gagné." in r.text  # pari à +1 %, réel à +2 % : plus près que « rien ne bouge »
+    assert "2 – 0" in r.text
+    assert client.get(f"/numero/{hier}").status_code == 200
+    assert client.get("/numero/2001-01-01").status_code == 404
+    assert client.get("/numero/pas-une-date").status_code == 404

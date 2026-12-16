@@ -38,17 +38,6 @@ document.addEventListener("alpine:init", () => {
       if (event.target === this.$el) this.$el.close(); // clic sur le flou, hors de la fenêtre
     },
   }));
-
-  // Tampon d'hier : il s'imprime à la première vue de chaque bulletin, ensuite il est simplement là.
-  Alpine.data("tampon", () => ({
-    init() {
-      const jour = this.$el.dataset.jour;
-      if (localStorage.getItem("tampon-vu") !== jour) {
-        localStorage.setItem("tampon-vu", jour);
-        this.$el.classList.add("frappe");
-      }
-    },
-  }));
 });
 
 // Erreurs HTMX → toast (le serveur renvoie un texte court pour les requêtes HTMX en erreur).

@@ -4,7 +4,7 @@ import logging
 import sqlite3
 from datetime import date, timedelta
 
-from app import db, prix
+from app import db, prix, titres
 
 log = logging.getLogger(__name__)
 
@@ -28,6 +28,12 @@ def parier_du_jour(conn: sqlite3.Connection, jour: date) -> int:
         cur = conn.executemany(
             "INSERT OR IGNORE INTO paris(symbole, jour, valeur, veille, version) VALUES (?, ?, ?, ?, ?)",
             [(s, jour.isoformat(), float(valeurs[s]), connus[s][-1], regle.VERSION) for s in prix.SYMBOLES],
+        )
+        recents = [r["titre"] for r in conn.execute("SELECT titre FROM editions ORDER BY jour DESC LIMIT 60")]
+        variations = {s: float(valeurs[s]) / connus[s][-1] - 1 for s in prix.SYMBOLES}
+        conn.execute(
+            "INSERT OR IGNORE INTO editions(jour, titre) VALUES (?, ?)",
+            (jour.isoformat(), titres.choisir(jour.isoformat(), variations, recents)),
         )
     log.info("paris : %d paris ajoutés pour le %s", cur.rowcount, jour)
     return cur.rowcount

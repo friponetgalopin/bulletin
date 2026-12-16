@@ -32,17 +32,40 @@ sha256 = "d26710dd38e7217484a1d47ee76c024977ec550548876f26d06ed1844af09a14"
 extract = "package/LICENSE"
 to = "app/static/fonts/OFL.txt"
 
-[jetbrains-mono]
-# Chiffres du bulletin : chasse fixe, les prix s'alignent en colonne comme sur un ticket imprimé.
-version = "5.3.1"
-url = "https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.3.1.tgz"
-sha256 = "a442a795416f8cc3f9e85505f6651a10776c0963cba949ec3dfceefb66f2ccae"
-extract = "package/files/jetbrains-mono-latin-wght-normal.woff2"
-to = "app/static/fonts/jetbrains-mono.woff2"
 
-[jetbrains-mono-licence]
+[anton]
+# Titres du journal.
 version = "5.3.1"
-url = "https://registry.npmjs.org/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-5.3.1.tgz"
-sha256 = "a442a795416f8cc3f9e85505f6651a10776c0963cba949ec3dfceefb66f2ccae"
+url = "https://registry.npmjs.org/@fontsource/anton/-/anton-5.3.1.tgz"
+sha256 = "ace4b74a72ace154f9e6a661ccfce76d218770b062542da609ad87fc76f5c087"
+extract = "package/files/anton-latin-400-normal.woff2"
+to = "app/static/fonts/anton.woff2"
+
+[anton-licence]
+version = "5.3.1"
+url = "https://registry.npmjs.org/@fontsource/anton/-/anton-5.3.1.tgz"
+sha256 = "ace4b74a72ace154f9e6a661ccfce76d218770b062542da609ad87fc76f5c087"
 extract = "package/LICENSE"
-to = "app/static/fonts/OFL-jetbrains-mono.txt"
+to = "app/static/fonts/OFL-anton.txt"
+
+[source-serif]
+# Texte du journal.
+version = "5.3.2"
+url = "https://registry.npmjs.org/@fontsource-variable/source-serif-4/-/source-serif-4-5.3.2.tgz"
+sha256 = "6b6db345f62d6ea1fa123f170825cf59c1cfb581f385968cd0fe288de1cb3c65"
+extract = "package/files/source-serif-4-latin-wght-normal.woff2"
+to = "app/static/fonts/source-serif.woff2"
+
+[source-serif-italique]
+version = "5.3.2"
+url = "https://registry.npmjs.org/@fontsource-variable/source-serif-4/-/source-serif-4-5.3.2.tgz"
+sha256 = "6b6db345f62d6ea1fa123f170825cf59c1cfb581f385968cd0fe288de1cb3c65"
+extract = "package/files/source-serif-4-latin-wght-italic.woff2"
+to = "app/static/fonts/source-serif-italique.woff2"
+
+[source-serif-licence]
+version = "5.3.2"
+url = "https://registry.npmjs.org/@fontsource-variable/source-serif-4/-/source-serif-4-5.3.2.tgz"
+sha256 = "6b6db345f62d6ea1fa123f170825cf59c1cfb581f385968cd0fe288de1cb3c65"
+extract = "package/LICENSE"
+to = "app/static/fonts/OFL-source-serif.txt"
