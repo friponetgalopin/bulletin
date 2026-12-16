@@ -19,6 +19,18 @@ CREATE TABLE IF NOT EXISTS prix (
     cloture REAL NOT NULL,
     PRIMARY KEY (symbole, jour)
 );
+
+-- Pari du site sur la clôture d'un jour, fait ce jour-là à partir des seuls jours terminés.
+-- La note se calcule à l'affichage, avec la clôture réelle de `prix` (app/note.py).
+CREATE TABLE IF NOT EXISTS paris (
+    symbole    TEXT NOT NULL,       -- BTC ou ETH
+    jour       TEXT NOT NULL,       -- AAAA-MM-JJ (UTC) dont la clôture est pariée
+    valeur     REAL NOT NULL,       -- clôture pariée, en USDT
+    veille     REAL NOT NULL,       -- clôture de la veille : le pari « rien ne bouge »
+    version    TEXT NOT NULL,       -- version de la règle (app/regle.py)
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (symbole, jour)
+);
 """
 
 

@@ -21,7 +21,8 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [ ] [S] Choisir la règle qui fixe la valeur pariée et la consigne, à partir de MODELE.md, puis la geler — origine : Fripon
 - [ ] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
 - [ ] [S] Écran du jour : valeur pariée BTC/ETH, note d'hier, paris gagnés, consigne sur le budget fictif — origine : pitch
-- [ ] [S] Tâche quotidienne : prix du jour, note du pari de la veille (écart, face à « rien ne bouge »), pari du lendemain — origine : pitch
+- [ ] [S] Tâche quotidienne `uv run bulletin jour` : prix du jour et pari du jour (fait, attend `app/regle.py`) ; la note se calcule à l'affichage — origine : pitch
+- [ ] [S] Consigne quotidienne et budget fictif dans la tâche, une fois la règle de consigne choisie — origine : pitch
 - [ ] [S] Courbe du budget fictif face à « acheter au départ et garder » — origine : pitch
 - [ ] [XS] Mettre en ligne sur bulletin.ebgn.fr — origine : pitch
 

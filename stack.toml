@@ -10,3 +10,10 @@ public = false                 # outil pour nous deux : robots Disallow + noinde
 # name = "rappel"                     # [a-z0-9-]
 # on = "Mon..Fri *-*-* 11:30:00"      # syntaxe OnCalendar de systemd, fuseau Europe/Paris
 # run = "notify first"                # → uv run bulletin notify first
+
+# Clôture Binance à 00:00 UTC, soit 1 h (hiver) ou 2 h (été) à Paris : 2 h 30 passe dans les deux cas.
+# 8 h 30 rattrape une panne de Binance ; la tâche est idempotente.
+[[timer]]
+name = "jour"
+on = "*-*-* 02,08:30:00"
+run = "jour"

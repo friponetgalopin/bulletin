@@ -17,6 +17,16 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — deux agents, et la tâche du pari (Fripon)
+
+- Décision : un autre agent écrit la règle et le barème (`app/regle.py`, `app/note.py`), d'après BRIEF-REGLE.md
+  qui fixe le contrat entre les deux ; cet agent-ci fait tout le reste.
+- Fait : table `paris` (symbole, jour, valeur pariée, clôture de la veille, version de la règle) ;
+  `uv run bulletin jour` complète `prix` depuis Binance puis, si la clôture de la veille est connue, appelle
+  `regle.parier()` avec les seuls jours terminés et enregistre le pari du jour. Idempotent. Timer `jour` à
+  2 h 30 et 8 h 30 (Paris) dans stack.toml. La note n'est pas stockée : elle se calcule à l'affichage.
+- À suivre : la tâche échoue tant que `app/regle.py` n'existe pas (rien n'est en ligne).
+
 ## 2026-12-16 — un pari plutôt qu'une fourchette (Fripon)
 
 - Fait : PITCH.md et TODO.md mis à jour.
