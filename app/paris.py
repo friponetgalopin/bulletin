@@ -31,3 +31,29 @@ def parier_du_jour(conn: sqlite3.Connection, jour: date) -> int:
         )
     log.info("paris : %d paris ajoutés pour le %s", cur.rowcount, jour)
     return cur.rowcount
+
+
+def bulletins(conn: sqlite3.Connection, jours: int = 30) -> list[dict]:
+    """Les `jours` derniers bulletins, du plus récent au plus ancien, notés quand la clôture réelle est connue.
+
+    Chaque bulletin : {"jour", "lignes": [{"symbole", "valeur", "veille", "reel", "note"}], "resultat"}
+    où "note" vient de note.noter() et "resultat" de note.bilan() sur les paris notés du jour (None sinon).
+    """
+    rows = conn.execute(
+        "SELECT p.jour, p.symbole, p.valeur, p.veille, x.cloture AS reel FROM paris p"
+        " LEFT JOIN prix x ON x.symbole = p.symbole AND x.jour = p.jour"
+        " WHERE p.jour IN (SELECT DISTINCT jour FROM paris ORDER BY jour DESC LIMIT ?)"
+        " ORDER BY p.jour DESC, p.symbole",
+        (jours,),
+    ).fetchall()
+    if any(r["reel"] is not None for r in rows):
+        from app import note  # écrite par l'agent de la règle, contrat dans BRIEF-REGLE.md
+    par_jour: dict[str, dict] = {}
+    for r in rows:
+        b = par_jour.setdefault(r["jour"], {"jour": r["jour"], "lignes": []})
+        n = None if r["reel"] is None else note.noter(r["valeur"], r["veille"], r["reel"])
+        b["lignes"].append({**dict(r), "note": n})
+    for b in par_jour.values():
+        notes = [ligne["note"] for ligne in b["lignes"] if ligne["note"]]
+        b["resultat"] = note.bilan(notes) if notes else None
+    return list(par_jour.values())

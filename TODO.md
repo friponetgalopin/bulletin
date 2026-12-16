@@ -19,8 +19,10 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [x] [M] Backtest des règles candidates (2017-2021 / 2022-2026, frais compris) — origine : pitch
 - [x] [XS] Décider quoi afficher comme prévision : une valeur pariée, notée face à « rien ne bouge » — origine : Fripon
 - [ ] [S] Choisir la règle qui fixe la valeur pariée et la consigne, à partir de MODELE.md, puis la geler — origine : Fripon
-- [ ] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
-- [ ] [S] Écran du jour : valeur pariée BTC/ETH, note d'hier, paris gagnés, consigne sur le budget fictif — origine : pitch
+- [x] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
+- [x] [S] Écran du jour : valeur pariée BTC/ETH, note d'hier, paris gagnés — origine : pitch
+- [ ] [S] Écran du jour : consigne sur le budget fictif, une fois la règle de consigne choisie — origine : pitch
+- [ ] [XS] Icône du site au motif du bulletin (encore celle du modèle de départ)
 - [ ] [S] Tâche quotidienne `uv run bulletin jour` : prix du jour et pari du jour (fait, attend `app/regle.py`) ; la note se calcule à l'affichage — origine : pitch
 - [ ] [S] Consigne quotidienne et budget fictif dans la tâche, une fois la règle de consigne choisie — origine : pitch
 - [ ] [S] Courbe du budget fictif face à « acheter au départ et garder » — origine : pitch

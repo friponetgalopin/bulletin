@@ -17,6 +17,18 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — écran du jour (Fripon)
+
+- Fait : page d'accueil en « bulletin de jeu » : le bulletin du jour (clôture d'hier, valeur pariée, variation),
+  le bulletin d'hier noté avec un tampon (Gagné, Perdu, « 1 sur 2 », Égalité) qui s'imprime à la première vue,
+  le compte des paris gagnés et une grille d'une case par jour et par crypto. Fenêtre du jeu à la première
+  visite, rouvrable par « ? ». Lecture seule : `paris` jointe à `prix`, notes calculées à l'affichage par
+  `note.noter` et `note.bilan` (importés seulement s'il y a des paris à noter, pour que la page vide marche
+  sans eux).
+- Décision : couleurs papier #f4f6f8, encre #1b2230, bleu formulaire #2f5da8, tampon #6b3fa0, graphite
+  #5e6672 ; JetBrains Mono ajoutée (vendor.toml, OFL) pour des chiffres alignés comme sur un ticket, Inter pour
+  le texte. Les écarts reçus de `note.noter` sont des fractions (précisé dans BRIEF-REGLE.md).
+
 ## 2026-12-16 — deux agents, et la tâche du pari (Fripon)
 
 - Décision : un autre agent écrit la règle et le barème (`app/regle.py`, `app/note.py`), d'après BRIEF-REGLE.md

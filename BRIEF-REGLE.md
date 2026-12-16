@@ -86,8 +86,12 @@ def noter(pari: float, veille: float, reel: float) -> dict:
     "gagne": True | False | None}  (None = égalité, si tu la prévois)."""
 
 def bilan(notes: list[dict]) -> dict:
-    """Résumé affiché sur le site, par exemple {"gagnes": 14, "joues": 30}."""
+    """Résumé affiché sur le site, au moins {"gagnes": 14, "joues": 30}."""
 ```
+
+Déjà utilisé par l'écran (app/paris.py, gabarit index.html) : les écarts sont des **fractions** (0.006 pour
+0,6 %), `gagne` vaut True, False ou None, et `bilan` renvoie au moins `gagnes` et `joues`. `bilan` est appelé sur
+les paris d'un jour (pour le tampon du bulletin) et sur tous les paris (pour le compte affiché).
 
 Si ce contrat ne convient pas (une consigne qui a besoin d'autre chose, un bilan plus riche), change-le, mais
 écris le nouveau contrat ici et dans COLLABORATION.md pour que l'autre agent suive. Le montant de départ du

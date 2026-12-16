@@ -38,7 +38,43 @@ def date_fr(value: date | datetime | str) -> str:
     return f"{JOURS[d.weekday()].capitalize()} {d.day} {MOIS[d.month - 1]}"
 
 
+MOIS_LONGS = [
+    "janvier",
+    "février",
+    "mars",
+    "avril",
+    "mai",
+    "juin",
+    "juillet",
+    "août",
+    "septembre",
+    "octobre",
+    "novembre",
+    "décembre",
+]
+
+
+def jour_fr(value: str) -> str:
+    """« 2026-12-16 » → « mercredi 16 décembre »."""
+    d = date.fromisoformat(value)
+    return f"{JOURS[d.weekday()]} {d.day} {MOIS_LONGS[d.month - 1]}"
+
+
+def prix_fr(value: float) -> str:
+    """47601.21 → « 47 601 » : arrondi au dollar, espace fine insécable entre les milliers."""
+    return f"{round(value):,}".replace(",", "\u202f")
+
+
+def pct_fr(value: float, signe: bool = False) -> str:
+    """0.0063 → « 0,6 % » ; avec signe : « +0,6 % » ou « −0,6 % »."""
+    texte = f"{abs(value) * 100:.1f}".replace(".", ",") + "\u00a0%"
+    return ("+" if value >= 0 else "\u2212") + texte if signe else texte
+
+
 templates.env.globals.update(static=static, config=config)
+templates.env.filters["prix_fr"] = prix_fr
+templates.env.filters["jour_fr"] = jour_fr
+templates.env.filters["pct_fr"] = pct_fr
 templates.env.filters["date_fr"] = date_fr
 
 

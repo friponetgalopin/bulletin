@@ -1,12 +1,86 @@
 {% extends "base.html" %}
+{% macro tableau(b, note) -%}
+<table class="ticket-lignes">
+  <thead>
+    <tr>
+      <th scope="col"><span class="visually-hidden">Crypto</span></th>
+      {% if note %}
+      <th scope="col">pari</th><th scope="col">réel</th><th scope="col">écart</th><th scope="col">sans bouger</th>
+      {% else %}
+      <th scope="col">hier soir</th><th scope="col">pari</th><th scope="col">soit</th>
+      {% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for l in b.lignes %}
+    <tr>
+      <th scope="row">{{ l.symbole }}</th>
+      {% if note %}
+      <td>{{ l.valeur|prix_fr }}</td><td>{{ l.reel|prix_fr }}</td>
+      <td>{{ l.note.ecart_pct|pct_fr }}</td><td>{{ l.note.ecart_naif_pct|pct_fr }}</td>
+      {% else %}
+      <td>{{ l.veille|prix_fr }}</td><td class="pari">{{ l.valeur|prix_fr }}</td>
+      <td>{{ (l.valeur / l.veille - 1)|pct_fr(True) }}</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
+
 {% block body %}
-<main class="page stack-l">
+<main class="page bulletin stack-l">
   <header class="cluster spread">
-    <p class="strong">{{ config.TITLE }}</p>
+    <p class="marque">Bulletin</p>
+    <button class="aide" type="button" x-data="aide" x-on:click="ouvrir" aria-label="Comment on joue">?</button>
   </header>
-  <section class="stack-s">
-    <h1>{{ config.TITLE }}</h1>
-    <p class="muted">Projet créé avec la stack ebgn. Remplace cette page par le premier écran de la fiche projet.</p>
+
+  {% if du_jour %}
+  <article class="ticket" aria-labelledby="t-jour">
+    <h1 id="t-jour" class="ticket-titre">Bulletin du {{ du_jour.jour|jour_fr }}</h1>
+    {{ tableau(du_jour, False) }}
+    <p class="ticket-pied">Noté demain matin, après la clôture de minuit.</p>
+  </article>
+  {% elif hier or bilan %}
+  <p class="empty">
+    {% if matin %}Le bulletin du jour arrive vers 2 h 30, après la clôture de minuit.
+    {% else %}Pas de bulletin aujourd'hui : les prix de la nuit ne sont pas arrivés.{% endif %}
+  </p>
+  {% else %}
+  <p class="empty">Premier bulletin demain matin, après la clôture de cette nuit.</p>
+  {% endif %}
+
+  {% if hier %}
+  {% set r = hier.resultat %}
+  <article class="ticket ticket-note" aria-labelledby="t-hier">
+    <h2 id="t-hier" class="ticket-titre">Bulletin du {{ hier.jour|jour_fr }}</h2>
+    {{ tableau(hier, True) }}
+    <p class="tampon" x-data="tampon" data-jour="{{ hier.jour }}">
+      {% if r.joues == 0 %}Égalité{% elif r.gagnes == r.joues %}Gagné{% elif r.gagnes == 0 %}Perdu
+      {% else %}{{ r.gagnes }} sur {{ r.joues }}{% endif %}
+    </p>
+  </article>
+  {% endif %}
+
+  {% if bilan %}
+  <section class="compte stack-s" aria-labelledby="t-compte">
+    <h2 id="t-compte" class="compte-titre">{{ bilan.gagnes }} paris gagnés sur {{ bilan.joues }}</h2>
+    <div class="grille" aria-hidden="true">
+      {% for symbole, lignes in cases.items() %}
+      <p class="grille-ligne"><span>{{ symbole }}</span>
+        {% for l in lignes %}<i class="case{% if l and l.note %}{% if l.note.gagne %} gagne{% elif l.note.gagne == false %} perdu{% else %} egal{% endif %}{% endif %}"></i>{% endfor %}
+      </p>
+      {% endfor %}
+    </div>
+    <p class="small muted">Case pleine : gagné. Case barrée : perdu. Case vide : pas encore noté.</p>
   </section>
+  {% endif %}
+
+  <dialog class="bienvenue" x-data="bienvenue" x-init="premiereVisite" x-on:ouvrir-aide.window="montrer" x-on:click="clicFond">
+    <h2>Le jeu</h2>
+    <p>Chaque jour, Bulletin parie le prix de clôture du BTC et de l'ETH. Le lendemain, il gagne s'il tombe plus
+      près du vrai prix que le pari « rien ne bouge ».</p>
+    <form method="dialog"><button class="btn btn-primary" type="submit">C'est parti</button></form>
+  </dialog>
 </main>
 {% endblock %}

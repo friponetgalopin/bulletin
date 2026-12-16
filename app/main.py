@@ -112,8 +112,8 @@ def manifest():
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#fbfbf9",
-        "theme_color": "#fbfbf9",
+        "background_color": "#f4f6f8",
+        "theme_color": "#f4f6f8",
         "icons": icons,
     }
     return JSONResponse(data, media_type="application/manifest+json")
