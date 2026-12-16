@@ -326,6 +326,9 @@ et quelles données on accepte d'utiliser.
 
 **Version 1, gelée le 16 décembre 2026** : pari et consigne dans `app/regle.py`, barème dans `app/note.py`.
 
+En base, la règle à 6 voix porte la version « 2 » : le N° 1 du 16 décembre 2026 était déjà en ligne, parié avec 5 voix
+(version « 1 »). Son pari reste tel quel ; seul le commentaire du vote est recompté avec 6 voix à l'affichage.
+
 ### Le pari : un vote de 6 voix
 
 Chaque jour, pour chaque crypto, 6 voix votent hausse (+1) ou baisse (−1), à poids égal :

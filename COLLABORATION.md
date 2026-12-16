@@ -247,3 +247,12 @@ Format d'une entrée :
 - « Hier » : en attente du choix entre deux variantes mêlant la règle graduée et le compte rendu.
 - Le « ? » et la fenêtre de première visite sont retirés à la demande de Fripon : la règle du jeu est maintenant un court encadré « La règle du jeu » en bas de chaque numéro. Plus de `localStorage`.
 - « Hier » : maquette H9 retenue (deux barres en pourcentage depuis la veille, « pari » en violet et « réel » en noir, tampon Gagné / Perdu). H9 bis, qui ajoutait l'écart et une phrase, a été refusé. Les montants « Visé … fini à … » restent pour les lecteurs d'écran seulement. Fripon a relevé qu'un pari peut être perdu avec le bon sens (l'ether hier : −3,8 % parié, −0,2 % réel) : le barème juge la distance, pas le sens, et on le garde.
+
+## 16/12 — règle à 6 voix en ligne (Claude, avec Fripon)
+
+- Fusion de la branche de l'agent de la règle. `regle.VERSION` passe à « 2 » : le N° 1 avait été parié avec 5 voix.
+  Le N° 2 de la nuit du 17 décembre est le premier à 6 voix.
+- Écran : un pari « ça ne bougera pas » s'affiche « reste à … ce soir » avec « = 0,0 % » ; « Hier » montre le
+  tampon « Égalité » ; le score d'hier vaut « 1/1 » s'il y a une égalité, « nul » s'il y en a deux ; la forme
+  marque ce cas d'une case grise. « x voix sur 6 ». Les barres de « Hier » ont une échelle d'au moins ±1 %, pour
+  qu'un mouvement de 0,2 % ne remplisse pas le dessin. `pct_fr` n'écrit plus de signe devant 0,0 %.

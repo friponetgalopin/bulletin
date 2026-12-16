@@ -85,6 +85,7 @@ def numero(conn: sqlite3.Connection, jour: str | None = None) -> dict | None:
         else "",
         "placement": placement(conn, jour, regle.BUDGET_DEPART),
         "voix": {s: sum(v > 0 for v in regle.voix(connus, s)) for s in prix.SYMBOLES}
+        | {"sur": len(regle.voix(connus, "BTC"))}
         if len(connus["BTC"]) >= regle.HISTORIQUE_MIN
         else None,
         "courbes": {

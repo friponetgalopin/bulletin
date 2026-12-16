@@ -220,6 +220,7 @@
   .forme { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; padding: 0; margin-top: var(--space-1); }
   .forme li { width: 1.25rem; height: 1.25rem; border: 2px solid var(--color-accent); }
   .forme .f2 { background: var(--color-accent); }
+  .forme .nul { border-color: var(--color-mute); }  /* deux égalités : aucun pari joué */
   /* demi-case : un pari sur deux gagné */
   .forme .f1 { background: linear-gradient(135deg, transparent 50%, var(--color-accent) 50%); }
   .placement { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: center; }

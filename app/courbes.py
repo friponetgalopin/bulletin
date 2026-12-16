@@ -53,7 +53,7 @@ def hier(pari: float, reel: float) -> dict:
 
     L'axe horizontal est la veille ; chaque barre monte ou descend selon le signe, à la même échelle.
     """
-    k = 70 / (max(abs(pari), abs(reel)) * 1.25 or 1)
+    k = 70 / (max(abs(pari), abs(reel), 0.01) * 1.25)  # au moins ±1 % : un mouvement minuscule reste petit
     axe = round(26 + max(0, pari, reel) * k, 1)
 
     def barre(v: float) -> dict:

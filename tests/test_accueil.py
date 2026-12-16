@@ -64,3 +64,22 @@ def test_numero_du_jour_et_verdict_d_hier(client, conn, note):
 
 def test_pas_d_edition_d_essai_sans_sa_base(client):
     assert client.get("/essai").status_code == 404
+
+
+def test_paris_ca_ne_bougera_pas(client, conn, note):
+    """À 3 contre 3, le pari est la veille : « = » dans le prono, égalité hier, case « nul » dans la forme."""
+    auj = datetime.now(UTC).date()
+    hier, avant = (auj - timedelta(days=1)).isoformat(), (auj - timedelta(days=2)).isoformat()
+    for s, base in (("BTC", 100.0), ("ETH", 10.0)):
+        conn.execute("INSERT INTO prix VALUES (?, ?, ?)", (s, avant, base))
+        conn.execute("INSERT INTO prix VALUES (?, ?, ?)", (s, hier, base * 1.02))
+        conn.execute("INSERT INTO paris VALUES (?, ?, ?, ?, 'test', datetime('now'))", (s, hier, base, base))
+        conn.execute("INSERT INTO paris VALUES (?, ?, ?, ?, 'test', datetime('now'))", (s, auj.isoformat(), 102, 102))
+    for j in (hier, auj.isoformat()):
+        conn.execute("INSERT INTO editions VALUES (?, 'Rien à signaler', 0.8)", (j,))
+        conn.execute("INSERT INTO budget VALUES (?, 1000, 0, 0, '[]')", (j,))
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "reste à <strong>" in r.text and '<span aria-hidden="true">=</span>' in r.text
+    assert 'tampon">Égalité' in r.text and "Hier <span>nul</span>" in r.text
+    assert 'class="nul"' in r.text

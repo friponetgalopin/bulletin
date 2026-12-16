@@ -73,7 +73,9 @@ def euros(value: float) -> str:
 def pct_fr(value: float, signe: bool = False) -> str:
     """0.0063 → « 0,6 % » ; avec signe : « +0,6 % » ou « −0,6 % »."""
     texte = f"{abs(value) * 100:.1f}".replace(".", ",") + "\u00a0%"
-    return ("+" if value >= 0 else "\u2212") + texte if signe else texte
+    if not signe or texte.startswith("0,0"):  # « 0,0 % » n'a pas de sens
+        return texte
+    return ("+" if value > 0 else "\u2212") + texte
 
 
 templates.env.globals.update(static=static, config=config)

@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% set noms = {"BTC": "Bitcoin", "ETH": "Ether"} %}
 {% set de = {"BTC": "de bitcoin", "ETH": "d'ether"} %}
-{% macro score(r) -%}{{ r.gagnes }}/{{ r.joues }}{%- endmacro %}
+{# un pari « ça ne bougera pas » est une égalité, hors des paris joués : 1/1, ou « nul » si les deux le sont #}
+{% macro score(r) -%}{% if r.joues %}{{ r.gagnes }}/{{ r.joues }}{% else %}nul{% endif %}{%- endmacro %}
 
 {% block body %}
 <main class="journal">
@@ -31,12 +32,13 @@
     <h2 id="titre" class="titre">{{ n.titre }}</h2>
     <p class="chapeau">{{ n.chapeau }}</p>
     <dl class="cotes">
-      {% for l in n.du_jour.lignes %}{% set v = l.valeur / l.veille - 1 %}
+      {% for l in n.du_jour.lignes %}{% set v = l.valeur / l.veille - 1 %}{% set fixe = (v * 1000)|round|int == 0 %}
       <div>
         <dt>{{ noms[l.symbole] }}</dt>
-        <dd class="trajet">de {{ (l.veille * n.taux)|euros }} à <strong>{{ (l.valeur * n.taux)|euros }}</strong> ce soir</dd>
-        <dd class="cote"><span aria-hidden="true">{{ "▲" if v >= 0 else "▼" }}</span>
-          <span class="visually-hidden">{{ "en hausse de" if v >= 0 else "en baisse de" }}</span> {{ v|pct_fr }}</dd>
+        <dd class="trajet">{% if fixe %}reste à <strong>{{ (l.veille * n.taux)|euros }}</strong> ce soir
+          {%- else %}de {{ (l.veille * n.taux)|euros }} à <strong>{{ (l.valeur * n.taux)|euros }}</strong> ce soir{% endif %}</dd>
+        <dd class="cote"><span aria-hidden="true">{{ "=" if fixe else "▲" if v > 0 else "▼" }}</span>
+          <span class="visually-hidden">{{ "stable" if fixe else "en hausse de" if v > 0 else "en baisse de" }}</span> {{ v|pct_fr }}</dd>
       </div>
       {% endfor %}
     </dl>
@@ -77,7 +79,7 @@
     {% if n.forme %}
     <p class="forme-titre">La forme, du plus récent au plus ancien</p>
     <ol class="forme">
-      {% for r in n.forme %}<li class="f{{ (2 * r.gagnes / r.joues)|round|int }}"><span class="visually-hidden">{{ score(r) }}</span></li>{% endfor %}
+      {% for r in n.forme %}<li class="{{ 'f' ~ (2 * r.gagnes / r.joues)|round|int if r.joues else 'nul' }}"><span class="visually-hidden">{{ score(r) }}</span></li>{% endfor %}
     </ol>
     {% endif %}
     <p class="depuis">Depuis le {{ n.depuis|jour_fr }}.</p>
@@ -134,8 +136,8 @@
       <p>Parti de {{ p.depart|euros }}, le budget fictif en vaut {{ p.valeur|euros }} ce matin. Acheté moitié-moitié
         au premier jour puis gardé, il en vaudrait {{ p.garde|euros }}.
       {% if n.voix %}{% set vb, ve = n.voix.BTC, n.voix.ETH %}
-        Pour le bitcoin, {% if vb %}{{ vb }} voix sur 5 penchent{% else %}aucune des 5 voix ne penche{% endif %} à la hausse ;
-        pour l'ether, {% if ve %}{{ ve }} sur 5{% else %}aucune{% endif %}. Plus le vote est net, plus le budget est placé.
+        Pour le bitcoin, {% if vb %}{{ vb }} voix sur {{ n.voix.sur }} penchent{% else %}aucune des {{ n.voix.sur }} voix ne penche{% endif %} à la hausse ;
+        pour l'ether, {% if ve %}{{ ve }} sur {{ n.voix.sur }}{% else %}aucune{% endif %}. Plus le vote est net, plus le budget est placé.
       {% endif %}
       {% if p.places.BTC < 1 and p.places.ETH < 1 %}Tout reste en caisse, {{ p.caisse|euros }}.
       {% else %}Il est placé ainsi : {{ p.places.BTC|euros }} en bitcoin, {{ p.places.ETH|euros }} en ether, {{ p.caisse|euros }} en caisse.{% endif %}

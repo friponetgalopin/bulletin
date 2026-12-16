@@ -1,4 +1,4 @@
-"""Règle de Bulletin, version 1 : un vote de 6 voix, à poids égal, pour chaque crypto (MODELE.md §7).
+"""Règle de Bulletin, version 2 : un vote de 6 voix, à poids égal, pour chaque crypto (MODELE.md §7).
 
 Chaque voix dit hausse (+1) ou baisse (−1). Le pari décale la dernière clôture de (moyenne des votes) × σ, où σ
 est l'écart type des variations quotidiennes des 30 derniers jours ; à 3 contre 3, le pari est la dernière clôture
@@ -8,7 +8,7 @@ de sa moitié du budget égale à la part des voix pour la hausse. Rien n'a ét�
 
 from statistics import fmean, stdev
 
-VERSION = "1"
+VERSION = "2"  # « 1 » : 5 voix, seul le N° 1 du 16 décembre 2026 a été parié avec
 GELEE_LE = "2026-12-16"
 BUDGET_DEPART = 1000.0  # euros, en caisse au départ
 ORDRE_MIN = 1.0  # euro : en dessous, pas d'ordre
