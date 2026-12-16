@@ -17,6 +17,14 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — icône du journal (Fripon)
+
+- Fait : un B noir et gras, souligné d'un filet rouge, sur fond blanc (`app/static/icons/icon.svg`, dessiné en
+  tracés pour ne pas dépendre d'une police) ; PNG régénérés par `ICON_BG="#ffffff" uv run icons` (le fond par
+  défaut du modèle, `#fbfbf9`, laissait un carré crème visible sur l'icône masquée). Lisible à 16 px.
+- Décision : on garde la clôture de minuit UTC plutôt qu'une moyenne de la journée : une moyenne rendrait la hausse
+  du lendemain artificiellement prévisible (Working, 1960) et ne se vérifie pas d'un coup d'œil.
+
 ## 2026-12-16 — tout en euros, et le budget fictif tourne (Fripon)
 
 - Fait : tous les montants du site sont en euros (prix pariés, verdict, chapeau, budget). Nouvelle rubrique « Le

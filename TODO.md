@@ -30,7 +30,7 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [x] [M] Refaire l'écran en journal (maquette validée le 16/12) : une avec titre tiré d'une banque de phrases, verdict d'hier avec petit graphique, score face à « rien ne bouge », météo de l'agitation, anciens numéros — origine : Fripon
 - [x] [S] Étoffer la banque de titres (app/titres.py) : une dizaine par situation, au ton parlé, à relire par Fripon — origine : Fripon
 - [x] [S] Écran du jour : consigne sur le budget fictif — origine : pitch
-- [ ] [XS] Icône du site au motif du journal (encore celle du modèle de départ)
+- [x] [XS] Icône du site au motif du journal (encore celle du modèle de départ)
 - [ ] [S] Tâche quotidienne `uv run bulletin jour` : prix du jour et pari du jour (fait, attend `app/regle.py`) ; la note se calcule à l'affichage — origine : pitch
 - [x] [S] Consigne quotidienne et budget fictif dans la tâche, une fois la règle de consigne choisie — origine : pitch
 - [ ] [S] Courbe du budget fictif face à « acheter au départ et garder » — origine : pitch
