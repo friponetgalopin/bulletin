@@ -46,3 +46,28 @@ def budget(valeurs: list[float], garde: list[float]) -> dict | None:
         "fin_bulletin": (x(len(valeurs) - 1), y(valeurs[-1])),
         "fin_garde": (x(len(garde) - 1), y(garde[-1])),
     }
+
+
+def hier(pari: float, reel: float) -> dict:
+    """Barres « pari » et « réel » de la rubrique « Hier » : variations depuis la veille (0.012 = +1,2 %).
+
+    L'axe horizontal est la veille ; chaque barre monte ou descend selon le signe, à la même échelle.
+    """
+    k = 70 / (max(abs(pari), abs(reel)) * 1.25 or 1)
+    axe = round(26 + max(0, pari, reel) * k, 1)
+
+    def barre(v: float) -> dict:
+        bout = axe - v * k  # extrémité de la barre
+        return {
+            "y": round(min(axe, bout), 1),
+            "h": round(max(abs(v) * k, 2), 1),
+            "texte": round(bout - 6 if v > 0 else bout + 16, 1),  # valeur au bout de la barre
+            "nom": round(axe + 18 if v > 0 else axe - 8, 1),  # « pari » ou « réel » de l'autre côté de l'axe
+        }
+
+    return {
+        "axe": axe,
+        "hauteur": round(axe + max(0, -pari, -reel) * k + 26, 1),
+        "pari": barre(pari),
+        "reel": barre(reel),
+    }

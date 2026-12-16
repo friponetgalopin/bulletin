@@ -44,16 +44,26 @@
 
   {% if n.hier %}
   <section class="rubrique" aria-labelledby="r-hier">
-    <h2 id="r-hier">Hier</h2>
-    <div class="verdict">
-      <p class="gros">{{ score(n.hier.resultat) }}</p>
-      <ul>
-        {% for l in n.hier.lignes if l.note %}
-        <li><strong>{{ noms[l.symbole] }} : {% if l.note.gagne %}gagné{% elif l.note.gagne == false %}perdu{% else %}égalité{% endif %}.</strong>
-          Visé {{ (l.valeur * n.hier.taux)|euros }}, fini à {{ (l.reel * n.hier.taux)|euros }}.</li>
-        {% endfor %}
-      </ul>
+    <h2 id="r-hier" class="tete">Hier <span>{{ score(n.hier.resultat) }}</span></h2>
+    {% for l in n.hier.lignes if l.note %}{% set b = n.barres[l.symbole] %}
+    {% set p, r = l.valeur / l.veille - 1, l.reel / l.veille - 1 %}
+    <div class="duel">
+      <p class="duel-tete"><b>{{ noms[l.symbole] }}</b>
+        <span class="tampon{% if l.note.gagne %} gagne{% endif %}">{% if l.note.gagne %}Gagné{% elif l.note.gagne == false %}Perdu{% else %}Égalité{% endif %}</span></p>
+      <svg class="barres" viewBox="0 0 360 {{ b.hauteur }}" aria-hidden="true">
+        <line class="veille" x1="60" x2="300" y1="{{ b.axe }}" y2="{{ b.axe }}"/>
+        <text class="nom-axe" x="56" y="{{ b.axe + 4 }}" text-anchor="end">veille</text>
+        <rect class="b-pari" x="112" y="{{ b.pari.y }}" width="56" height="{{ b.pari.h }}"/>
+        <text class="v-pari" x="140" y="{{ b.pari.texte }}">{{ p|pct_fr(true) }}</text>
+        <text class="n-pari" x="140" y="{{ b.pari.nom }}">pari</text>
+        <rect class="b-reel" x="192" y="{{ b.reel.y }}" width="56" height="{{ b.reel.h }}"/>
+        <text class="v-reel" x="220" y="{{ b.reel.texte }}">{{ r|pct_fr(true) }}</text>
+        <text class="n-reel" x="220" y="{{ b.reel.nom }}">réel</text>
+      </svg>
+      <p class="visually-hidden">Pari {{ p|pct_fr(true) }}, réel {{ r|pct_fr(true) }}.
+        Visé {{ (l.valeur * n.hier.taux)|euros }}, fini à {{ (l.reel * n.hier.taux)|euros }}.</p>
     </div>
+    {% endfor %}
   </section>
   {% endif %}
 

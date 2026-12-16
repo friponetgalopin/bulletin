@@ -95,6 +95,13 @@ def numero(conn: sqlite3.Connection, jour: str | None = None) -> dict | None:
         "breves": breves.du_jour(jour, jours, closes, eur),
         "du_jour": du_jour,
         "hier": hier,
+        "barres": {
+            ligne["symbole"]: courbes.hier(ligne["valeur"] / ligne["veille"] - 1, ligne["reel"] / ligne["veille"] - 1)
+            for ligne in hier["lignes"]
+            if ligne["note"]
+        }
+        if hier
+        else None,
         "notes": notes,
         "depuis": editions[0]["jour"],
         "meteo": meteo(btc),

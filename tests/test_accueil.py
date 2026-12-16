@@ -46,7 +46,8 @@ def test_numero_du_jour_et_verdict_d_hier(client, conn, note):
     )
     r = client.get("/")
     assert "<span>numéro</span> 2" in r.text and "Calme plat" in r.text
-    assert "Bitcoin : gagné." in r.text  # pari à +1 %, réel à +2 % : plus près que « rien ne bouge »
+    assert "<b>Bitcoin</b>" in r.text and 'tampon gagne">Gagné' in r.text  # pari +1 %, réel +2 % : plus près
+    assert "+1,0\u00a0%" in r.text and "+2,0\u00a0%" in r.text
     assert (
         "<span>Bulletin</span> <strong>2</strong>" in r.text
         and "<span>Rien ne bouge</span> <strong>0</strong>" in r.text
