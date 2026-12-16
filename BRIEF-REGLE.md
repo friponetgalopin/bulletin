@@ -21,7 +21,11 @@ décrit ce qu'on attend de toi et la frontière entre vous deux.
 - Français, tutoiement, direct. Des chiffres précis plutôt que des approximations. Dire quand on ne sait pas ;
   ne jamais inventer une source ou un chiffre ; signaler ce qui est cité de mémoire.
 - Conclusion de la revue retenue par Fripon : prédire les cryptos pour gagner de l'argent ne marche pas,
-  Bulletin est **un jeu**. La règle doit être simple, lisible et honnête, pas optimisée.
+  Bulletin est **un jeu**. La règle peut être aussi travaillée que la revue le justifie. Ce qui est exclu, c'est
+  de régler ses paramètres sur le passé jusqu'à ce qu'elle gagne (surajustement, MODELE.md §5). Le score en
+  direct, compté à partir du gel, reste honnête quoi qu'il arrive.
+- Tension à discuter avec Fripon : plus le pari est optimisé pour un barème d'écart, plus il se rapproche de
+  « rien ne bouge » (le prix du lendemain est presque imprévisible), donc moins le jeu est intéressant.
 
 ## Ta mission, dans l'ordre
 
