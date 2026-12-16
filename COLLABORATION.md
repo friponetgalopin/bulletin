@@ -29,6 +29,10 @@ Format d'une entrée :
   voir plus tard avec la charte (Fripon).
 - Décision : budget de 1 000 € en vrais euros, convertis au taux euro-dollar du jour ; vote et pari restent en
   dollars — des USDC affichés comme des euros seraient faux.
+- Décision : revient sur deux décisions du 14 décembre, « consigne quotidienne écartée » et « frais SwissBorg
+  comptés » — raison nouvelle : le budget est là pour voir ce que donnerait la règle, pas pour être appliqué.
+- Fait : vérifié le 16 décembre, Binance publie EUR/USDT depuis le 3 janvier 2020 (clôture 1,1157 $ pour 1 €) ;
+  pas de taux avant, ce qui ne gêne que les simulations sur 2018-2019.
 - Question ouverte : PITCH.md dit « frais compris » pour la courbe, à mettre à jour (Fripon).
 - À suivre : charger le taux euro-dollar quotidien et stocker les avoirs jour après jour (autre agent) ;
   `tests/test_paris.py` remplace `app.regle` seulement dans `sys.modules`, ce qui ne suffit plus quand la vraie

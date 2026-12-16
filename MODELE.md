@@ -1,7 +1,6 @@
 # MODELE — ce qu'on sait sur la prévision des cryptos, et le modèle de Bulletin
 
-**État au 14 décembre 2026 : revue de la littérature en cours, aucun modèle choisi.** Le modèle viendra après,
-une fois la revue discutée.
+**État au 16 décembre 2026 : revue faite ; règle version 1 (pari, barème, consigne) gelée, voir §7.**
 
 Chaque source indique ce qui en a été lu : en général la notice et le résumé, rarement le texte entier. Une
 source non relue jusqu'au bout peut être citée de travers sur les détails. Les pistes qui ne mènent à rien sont
@@ -319,7 +318,8 @@ Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3
 | **Décevant** | Apprentissage automatique et modèles de fondation : 50-60 % de bonnes directions, sans frais | Ne paie pas 0,99 % par ordre |
 | **Contre nous** | Frais, biais des particuliers, faux volumes | Peu d'ordres ; ne pas utiliser les volumes |
 
-À trancher ensemble avant tout modèle : ce qu'on affiche comme prévision (direction ou seulement fourchette),
+Tranché le 16 décembre (§7) : une valeur pariée, sans fourchette ; seules les clôtures BTC et ETH sont utilisées.
+Question d'origine : ce qu'on affiche comme prévision (direction ou seulement fourchette),
 et quelles données on accepte d'utiliser.
 
 ## 7. La règle de Bulletin

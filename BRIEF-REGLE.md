@@ -49,7 +49,8 @@ décrit ce qu'on attend de toi et la frontière entre vous deux.
   le jour J, le dernier prix connu est la clôture de J−1, et le pari porte sur la clôture de J (connue le
   lendemain). La règle ne voit **que** les jours terminés.
 - **Frais.** SwissBorg, compte Standard : 0,99 % du montant échangé par ordre (MODELE.md §4). Fripon les juge
-  secondaires puisque le budget est fictif, mais ils restent comptés dans la simulation du budget.
+  secondaires puisque le budget est fictif. **Changé le 16 décembre** : le budget est simulé sans frais par
+  défaut, les frais sont une option de `appliquer()` (voir « Contrat livré » en bas).
 - **Méthode.** La période 2022-2026 a déjà été regardée (backtest archivé dans
   `archives/backtest-2026-12-14.md`, code au commit `91e686b`). Ne règle pas de paramètre en cherchant ce qui
   aurait le mieux marché : la revue doit justifier les choix. Si tu mesures quelque chose sur le passé, dis
