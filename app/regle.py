@@ -1,13 +1,16 @@
-"""Règle du pari de Bulletin, version 1 : un vote de 5 voix, à poids égal, pour chaque crypto (MODELE.md §7).
+"""Règle de Bulletin, version 1 : un vote de 5 voix, à poids égal, pour chaque crypto (MODELE.md §7).
 
 Chaque voix dit hausse (+1) ou baisse (−1). Le pari décale la dernière clôture de (moyenne des votes) × σ, où σ
-est l'écart type des variations quotidiennes des 30 derniers jours. Rien n'a été réglé sur le passé.
+est l'écart type des variations quotidiennes des 30 derniers jours. La consigne place dans chaque crypto la part
+de sa moitié du budget égale à la part des voix pour la hausse. Rien n'a été réglé sur le passé.
 """
 
 from statistics import fmean, stdev
 
 VERSION = "1"
 GELEE_LE = "2026-12-16"
+BUDGET_DEPART = 1000.0  # USDC
+ORDRE_MIN = 1.0  # USDC : en dessous, pas d'ordre
 HISTORIQUE_MIN = 366  # la voix la plus longue compare au prix d'il y a 365 jours
 
 
@@ -42,3 +45,35 @@ def voix(closes: dict[str, list[float]], symbole: str) -> list[int]:
 def parier(closes: dict[str, list[float]]) -> dict[str, float]:
     """Clôtures des jours terminés, de la plus ancienne à la plus récente → valeur pariée pour la prochaine clôture."""
     return {s: closes[s][-1] * (1 + fmean(voix(closes, s)) * volatilite(closes[s])) for s in ("BTC", "ETH")}
+
+
+def consigne(closes: dict[str, list[float]], avoirs: dict[str, float]) -> list[dict]:
+    """avoirs = {"USDC": ..., "BTC": ..., "ETH": ...} (quantités). Renvoie les ordres du jour, ventes d'abord, au
+    plus un par crypto : [{"action": "acheter" | "vendre", "crypto": "BTC", "montant_usdc": 42.1}] ; [] = rien."""
+    prix = {s: closes[s][-1] for s in ("BTC", "ETH")}
+    moitie = (avoirs["USDC"] + sum(avoirs[s] * prix[s] for s in prix)) / 2
+    ordres = []
+    for s in prix:
+        detenu = avoirs[s] * prix[s]
+        ecart = round(moitie * (sum(voix(closes, s)) + 5) / 10 - detenu, 2)  # cible : voix pour la hausse ÷ 5
+        if ecart >= ORDRE_MIN:
+            ordres.append({"action": "acheter", "crypto": s, "montant_usdc": ecart})
+        elif ecart <= -ORDRE_MIN:
+            ordres.append({"action": "vendre", "crypto": s, "montant_usdc": min(-ecart, round(detenu, 2))})
+    return sorted(ordres, key=lambda o: o["action"] == "acheter")
+
+
+def appliquer(avoirs: dict[str, float], ordres: list[dict], prix: dict[str, float], frais: float = 0.0) -> dict:
+    """Avoirs après les ordres, aux prix donnés. frais = part prélevée sur ce qu'on reçoit (0.0099 chez SwissBorg)."""
+    a = dict(avoirs)
+    for o in ordres:
+        s = o["crypto"]
+        if o["action"] == "vendre":
+            quantite = min(o["montant_usdc"] / prix[s], a[s])  # jamais plus que ce qu'on a
+            a[s] -= quantite
+            a["USDC"] += quantite * prix[s] * (1 - frais)
+        else:
+            montant = min(o["montant_usdc"], a["USDC"])
+            a["USDC"] -= montant
+            a[s] += montant / prix[s] * (1 - frais)
+    return a
