@@ -1,7 +1,6 @@
 # MODELE — ce qu'on sait sur la prévision des cryptos, et le modèle de Bulletin
 
-**État au 14 décembre 2026 : revue de la littérature en cours, aucun modèle choisi.** Le modèle viendra après,
-une fois la revue discutée.
+**État au 16 décembre 2026 : revue faite ; règle version 1 (pari, barème, consigne) gelée, voir §7.**
 
 Chaque source indique ce qui en a été lu : en général la notice et le résumé, rarement le texte entier. Une
 source non relue jusqu'au bout peut être citée de travers sur les détails. Les pistes qui ne mènent à rien sont
@@ -319,5 +318,98 @@ Sommaire : 1. Comment marchent BTC et ETH · 2. Ce qui fait bouger les prix · 3
 | **Décevant** | Apprentissage automatique et modèles de fondation : 50-60 % de bonnes directions, sans frais | Ne paie pas 0,99 % par ordre |
 | **Contre nous** | Frais, biais des particuliers, faux volumes | Peu d'ordres ; ne pas utiliser les volumes |
 
-À trancher ensemble avant tout modèle : ce qu'on affiche comme prévision (direction ou seulement fourchette),
+Tranché le 16 décembre (§7) : une valeur pariée, sans fourchette ; seules les clôtures BTC et ETH sont utilisées.
+Question d'origine : ce qu'on affiche comme prévision (direction ou seulement fourchette),
 et quelles données on accepte d'utiliser.
+
+## 7. La règle de Bulletin
+
+**Version 1, gelée le 16 décembre 2026** : pari et consigne dans `app/regle.py`, barème dans `app/note.py`.
+
+### Le pari : un vote de 5 voix
+
+Chaque jour, pour chaque crypto, 5 voix votent hausse (+1) ou baisse (−1), à poids égal :
+
+| Voix | BTC | ETH | Source (§3) |
+|---|---|---|---|
+| semaine | variation du BTC sur 7 jours | **la même, celle du BTC** | Liu et Tsyvinski, 2021 |
+| mois | variation sur 30 jours | variation sur 30 jours | même famille, horizon intermédiaire |
+| tendance | clôture face à sa moyenne sur 50 jours | idem | Detzel et al., 2021 |
+| grande tendance | clôture face à sa moyenne sur 200 jours | idem | Brock, Lakonishok et LeBaron, 1992 |
+| année | variation sur 365 jours | idem | Moskowitz, Ooi et Pedersen, 2012 |
+
+```
+pari = dernière clôture × (1 + moyenne des 5 votes × σ)
+σ    = écart type des variations quotidiennes des 30 derniers jours
+```
+
+Avec σ = 3,5 %, un vote de 5 contre 0 parie ±3,5 %, 4 contre 1 ±2,1 % et 3 contre 2 ±0,7 %. Avec 5 voix, le vote
+n'est jamais nul : le pari n'est jamais « rien ne bouge ». Une voix exactement à zéro compte comme baisse.
+
+- *Pourquoi un vote.* Les combinaisons de méthodes simples à poids égaux battent les méthodes sophistiquées
+  (M4, §3). Poids et horizons sont fixés d'avance : rien n'a été réglé sur le passé.
+- *Pourquoi l'ETH vote avec la semaine du BTC.* Le momentum à la semaine est fort sur le BTC, faible sur l'ETH
+  (Liu et Tsyvinski) ; les deux bougent ensemble (corrélation quotidienne 0,80, §4). Aucune source ne dit que le
+  BTC annonce l'ETH : c'est un choix de jeu.
+- *Pourquoi une taille en σ.* L'agitation est la seule chose prévisible (§3). Le pari ose quand le marché
+  s'agite, reste mesuré quand il est calme. La taille « 1σ » est un choix de difficulté (Fripon, 16 décembre) :
+  un pari gagne s'il part dans le bon sens et que le prix bouge de plus de la moitié du décalage ; un pari plus
+  gros gagne moins souvent.
+- *Écarté.* Un pari minuscule (0,1 %) qui serait presque toujours « rien ne bouge » ; un frein quand le prix
+  dépasse le double de sa moyenne sur 200 jours (seuil sans source) ; une 6ᵉ voix pour l'ETH (nombre pair).
+
+### Le barème
+
+Chaque pari est noté seul (2 par jour, BTC et ETH) :
+
+- **écart** : |pari − vraie clôture| ÷ vraie clôture ; même calcul pour « rien ne bouge » avec la veille ;
+- **gagné** si le pari est plus près que la veille, **perdu** s'il est plus loin, **égalité** si les deux écarts sont
+  égaux au centime de dollar (quasi impossible : la règle ne parie jamais la veille) ;
+- **bilan** : paris gagnés sur paris joués ; une égalité ne compte ni dans l'un ni dans l'autre.
+
+Un pari gagne s'il part dans le bon sens et que le prix bouge de plus de la moitié du décalage.
+
+- *Écarté.* Des points (écart de « rien ne bouge » − écart du pari, cumulés) et un palier « dans le mille » sous un
+  seuil fixe : plus de jeu, mais des seuils sans source. Remplacer la note par la courbe du budget : le budget
+  suit la consigne, pas le pari, et ne juge que le sens, jamais la valeur. Indicatif (2018-2025) : un budget qui
+  suivrait chaque jour le sens du vote passerait environ 30 ordres par an et finirait à 1,94 contre 13,31 en
+  gardant pour le BTC, à 5,80 contre 9,36 pour l'ETH.
+
+### La consigne : la part investie suit le vote
+
+Budget fictif de 1 000 €, partagé en deux moitiés, une par crypto. Chaque jour, la part de chaque moitié placée en
+crypto vaut le nombre de voix pour la hausse ÷ 5 (5 contre 0 : 100 % ; 3 contre 2 pour la hausse : 60 % ; 4 contre 1
+pour la baisse : 20 %). La consigne achète ou vend ce qu'il faut pour revenir à cette part, au prix de la dernière
+clôture ; sous 1 €, elle ne dit rien. Le vote est calculé en dollars, le budget converti en euros au taux du jour.
+
+- *Pourquoi.* Fripon veut voir ce que la règle donnerait concrètement, avec des ordres presque chaque jour : le
+  budget suit donc le même vote que le pari, et plus le vote est net, plus il est investi.
+- *Frais.* Pas de frais par défaut (le but est de voir, pas d'appliquer) ; `appliquer(..., frais=0.0099)` donne
+  la version SwissBorg. Avec un ordre par jour, les frais pèsent lourd (tableau ci-dessous).
+- *Écarté.* Rééquilibrer 50/50 sans jamais sortir (1,5 échange par an, ne suit pas le vote) ; tout ou rien selon le
+  sens du vote (environ 30 ordres par an seulement) ; n'agir qu'à 4 contre 1 ou plus (6 changements par an et par
+  crypto) ; l'action « échanger » ; des USDC affichés comme des euros (faux de l'écart euro-dollar).
+
+Indicatif, en dollars (le taux euro n'est pas encore chargé), départ 1 000, rien réglé dessus :
+
+| Période | Sans frais | Avec 0,99 % | Acheter 50/50 et garder | Jours avec un ordre |
+|---|---|---|---|---|
+| 18 août 2018 → 31 décembre 2025 | 23 230 | 3 677 | 11 335 | 2 487 sur 2 693 |
+| 1ᵉʳ janvier → 15 décembre 2026 | 1 076 | 859 | 485 | 239 sur 349 |
+
+### Mesure unique, 16 décembre 2026 (indicative)
+
+Faite une fois, après le gel, sans rien retoucher. Écart en % de la vraie clôture ; « gagné » = plus près que la
+veille. Du 18 août 2018 (il faut 366 jours d'historique) au 31 décembre 2025, puis du 1ᵉʳ janvier au
+15 décembre 2026. 2022-2026 avait déjà été regardée avec d'autres règles (archive du 14 décembre).
+
+| | Paris | Gagnés | Bon sens | Écart moyen | Rien ne bouge | Décalage moyen |
+|---|---|---|---|---|---|---|
+| BTC 2018-2025 | 2 693 | 933 (34,6 %) | 50,5 % | 2,84 % | 2,20 % | 1,85 % |
+| BTC 2026 | 349 | 121 (34,7 %) | 50,4 % | 2,14 % | 1,73 % | 1,34 % |
+| ETH 2018-2025 | 2 693 | 992 (36,8 %) | 51,5 % | 3,81 % | 3,01 % | 2,42 % |
+| ETH 2026 | 349 | 124 (35,5 %) | 52,7 % | 2,78 % | 2,18 % | 1,86 % |
+
+Le sens du vote ne vaut pas mieux qu'une pièce, comme la revue l'annonçait : le pari gagne environ 1 fois sur 3
+et s'écarte en moyenne plus que « rien ne bouge ». C'est un jeu : le score en direct, compté depuis le gel, dira
+le reste.

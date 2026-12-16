@@ -49,7 +49,8 @@ décrit ce qu'on attend de toi et la frontière entre vous deux.
   le jour J, le dernier prix connu est la clôture de J−1, et le pari porte sur la clôture de J (connue le
   lendemain). La règle ne voit **que** les jours terminés.
 - **Frais.** SwissBorg, compte Standard : 0,99 % du montant échangé par ordre (MODELE.md §4). Fripon les juge
-  secondaires puisque le budget est fictif, mais ils restent comptés dans la simulation du budget.
+  secondaires puisque le budget est fictif. **Changé le 16 décembre** : le budget est simulé sans frais par
+  défaut, les frais sont une option de `appliquer()` (voir « Contrat livré » en bas).
 - **Méthode.** La période 2022-2026 a déjà été regardée (backtest archivé dans
   `archives/backtest-2026-12-14.md`, code au commit `91e686b`). Ne règle pas de paramètre en cherchant ce qui
   aurait le mieux marché : la revue doit justifier les choix. Si tu mesures quelque chose sur le passé, dis
@@ -110,3 +111,25 @@ budget fictif n'est pas fixé : propose-le à Fripon.
 
 Base de données (`app/db.py`), tâche quotidienne, routes, gabarits, CSS, `stack.toml`, déploiement : c'est
 l'autre agent. Ne pousse jamais sur `main` (un push sur `main` met le site en ligne).
+
+## Contrat livré (16 décembre 2026, agent de la règle) : il remplace celui du dessus
+
+`app/regle.py` — `VERSION = "1"`, `GELEE_LE = "2026-12-16"`, `BUDGET_DEPART = 1000.0` (euros), `ORDRE_MIN = 1.0`.
+
+```python
+def parier(closes) -> {"BTC": float, "ETH": float}          # inchangé ; lève ValueError sous 366 clôtures
+def voix(closes, symbole) -> list[int]                        # les 5 votes ±1, pour afficher « 4 voix sur 5 »
+def consigne(closes, avoirs, taux=1.0) -> list[dict]
+    # avoirs = {"caisse": euros, "BTC": quantité, "ETH": quantité}
+    # taux   = euros pour un dollar le jour de la dernière clôture (les clôtures restent en dollars)
+    # → [{"action": "acheter" | "vendre", "crypto": "BTC" | "ETH", "montant": euros}], ventes d'abord ;
+    #   [] = ne rien faire. Plus d'action « echanger » : vendre l'un et acheter l'autre = deux lignes.
+def appliquer(avoirs, ordres, prix, frais=0.0) -> avoirs      # prix en euros ; frais=0.0099 pour SwissBorg
+```
+
+`app/note.py` — `noter(pari, veille, reel)` → `ecart_pct`, `ecart_naif_pct` en fraction (0.0124 = 1,24 %),
+`gagne` True | False | None (égalité au centime) ; `bilan(notes)` → `{"gagnes", "joues"}`, égalités exclues.
+
+Ce qu'il te faut côté données : le taux euro-dollar de chaque jour (décision de Fripon : budget en vrais euros).
+Le budget sans frais et le budget avec frais se calculent avec le même `appliquer()` (deux « articles », à voir
+plus tard avec la charte).

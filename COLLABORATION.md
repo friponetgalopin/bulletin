@@ -59,6 +59,50 @@ Format d'une entrée :
   #5e6672 ; JetBrains Mono ajoutée (vendor.toml, OFL) pour des chiffres alignés comme sur un ticket, Inter pour
   le texte. Les écarts reçus de `note.noter` sont des fractions (précisé dans BRIEF-REGLE.md).
 
+## 2026-12-16 — consigne et budget en euros (Fripon, agent de la règle)
+
+- Fait : `regle.consigne(closes, avoirs, taux)` et `regle.appliquer(avoirs, ordres, prix, frais)`, fonctions
+  pures ; contrat livré à la fin de BRIEF-REGLE.md (il change : liste d'ordres, clés `caisse` et `montant`, plus
+  d'« échanger »). MODELE.md §7. Tests dans `tests/test_regle.py`.
+- Décision : la part de chaque moitié du budget investie en crypto = voix pour la hausse ÷ 5, remise à niveau chaque
+  jour (ordres presque quotidiens) — Fripon veut voir ce que ça donne, pas l'appliquer — écartés : rééquilibrage
+  seul, tout ou rien, seuil à 4 contre 1.
+- Décision : pas de frais par défaut, 0,99 % en option dans `appliquer()` ; deux « articles » avec et sans frais à
+  voir plus tard avec la charte (Fripon).
+- Décision : budget de 1 000 € en vrais euros, convertis au taux euro-dollar du jour ; vote et pari restent en
+  dollars — des USDC affichés comme des euros seraient faux.
+- Décision : revient sur deux décisions du 14 décembre, « consigne quotidienne écartée » et « frais SwissBorg
+  comptés » — raison nouvelle : le budget est là pour voir ce que donnerait la règle, pas pour être appliqué.
+- Fait : vérifié le 16 décembre, Binance publie EUR/USDT depuis le 3 janvier 2020 (clôture 1,1157 $ pour 1 €) ;
+  pas de taux avant, ce qui ne gêne que les simulations sur 2018-2019.
+- Question ouverte : PITCH.md dit « frais compris » pour la courbe, à mettre à jour (Fripon).
+- À suivre : charger le taux euro-dollar quotidien et stocker les avoirs jour après jour (autre agent) ;
+  `tests/test_paris.py` remplace `app.regle` seulement dans `sys.modules`, ce qui ne suffit plus quand la vraie
+  règle est déjà importée — `tests/test_regle.py` la retire après usage, à rendre plus solide côté fixture
+  (autre agent). → TODO.md
+
+## 2026-12-16 — barème de note (Fripon, agent de la règle)
+
+- Fait : `app/note.py` : `noter(pari, veille, reel)` → `ecart_pct`, `ecart_naif_pct` (en fraction : 0.0124 = 1,24 %,
+  ce qu'attend `pct_fr`), `gagne` (True, False, None si égalité au centime) ; `bilan(notes)` → `gagnes`, `joues`
+  (égalités exclues). Fonctions pures, lues par `paris.py` et la route `/` de l'autre agent, rien d'écrit.
+  `tests/test_note.py`. MODELE.md §7. Vérifié avec l'écran de l'autre agent sur le pari réel du 15 décembre.
+- Décision : note minimale, chaque pari compté seul — la courbe du budget ne suffit pas (elle suit la consigne et ne
+  juge que le sens) — écartés : points cumulés, palier « dans le mille », journées gagnées.
+
+## 2026-12-16 — règle du pari v1 gelée (Fripon, agent de la règle)
+
+- Fait : `app/regle.py` : `parier(closes)`, `VERSION = "1"`, `GELEE_LE = "2026-12-16"`, plus `voix()` et
+  `volatilite()` (utiles pour afficher le vote, « 4 voix sur 5 pour la hausse »). Fonctions pures, Python standard.
+  Lit les clôtures qu'on lui passe, n'écrit rien. Il lui faut au moins 366 clôtures, sinon `ValueError`.
+  `tests/test_regle.py`. MODELE.md §7.
+- Décision : vote de 5 voix à poids égal (semaine, 30 j, moyenne 50 j, moyenne 200 j, 365 j ; l'ETH prend la
+  semaine du BTC), pari = clôture × (1 + moyenne des votes × σ 30 jours) — une valeur vivante, qui suit
+  l'agitation — écartés : pari minuscule (jeu mort), frein à bulle, 6ᵉ voix pour l'ETH.
+- Décision : mesure faite une fois après le gel (MODELE.md §7) : environ 35 % de paris gagnés, sens à 50-53 %.
+  Rien retouché.
+- Question ouverte : barème (`app/note.py`) et consigne (`regle.consigne`) pas encore écrits (Fripon).
+
 ## 2026-12-16 — deux agents, et la tâche du pari (Fripon)
 
 - Décision : un autre agent écrit la règle et le barème (`app/regle.py`, `app/note.py`), d'après BRIEF-REGLE.md
@@ -119,7 +163,6 @@ Format d'une entrée :
 ## 2026-12-14 — Création
 
 - Projet `bulletin` initialisé depuis friponetgalopin/boilerplate v1.6.2, domaine `bulletin.ebgn.fr`.
-
 
 ## 2026-12-14 — cadrage du projet (Fripon)
 

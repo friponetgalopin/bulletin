@@ -18,12 +18,18 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [x] [S] Charger l'historique journalier BTC et ETH depuis 2017 — origine : pitch
 - [x] [M] Backtest des règles candidates (2017-2021 / 2022-2026, frais compris) — origine : pitch
 - [x] [XS] Décider quoi afficher comme prévision : une valeur pariée, notée face à « rien ne bouge » — origine : Fripon
-- [ ] [S] Choisir la règle qui fixe la valeur pariée et la consigne, à partir de MODELE.md, puis la geler — origine : Fripon
+- [ ] [S] Choisir la règle qui fixe la valeur pariée, à partir de MODELE.md, puis la geler (v1 gelée le 16 décembre, pas encore en ligne) — origine : Fripon
+- [ ] [S] Choisir le barème de note et écrire `app/note.py` (fait le 16 décembre, pas encore en ligne) — origine : BRIEF-REGLE
+- [ ] [S] Choisir la règle de consigne et écrire `regle.consigne` (fait le 16 décembre, pas encore en ligne) — origine : BRIEF-REGLE
+- [ ] [S] Charger le taux euro-dollar quotidien (EURUSDT chez Binance, à inverser : `consigne` attend des euros pour un dollar) — origine : Fripon, 16 décembre
+- [ ] [S] Afficher tous les montants en euros (prix pariés, chapeau, budget) — origine : Fripon, 16 décembre
+- [ ] [XS] Titres « seuil » trop fréquents avec la vraie règle (4 numéros sur 11 rejoués) : ne garder que les multiples de 10 000 $ — origine : essai de fusion
+- [ ] [XS] Fixture de `tests/test_paris.py` : remplacer aussi l'attribut `app.regle` — origine : agent de la règle
 - [x] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
 - [x] [S] Écran du jour : valeur pariée BTC/ETH, note d'hier, paris gagnés — origine : pitch
 - [x] [M] Refaire l'écran en journal (maquette validée le 16/12) : une avec titre tiré d'une banque de phrases, verdict d'hier avec petit graphique, score face à « rien ne bouge », météo de l'agitation, anciens numéros — origine : Fripon
 - [x] [S] Étoffer la banque de titres (app/titres.py) : une dizaine par situation, au ton parlé, à relire par Fripon — origine : Fripon
-- [ ] [S] Écran du jour : consigne sur le budget fictif, une fois la règle de consigne choisie — origine : pitch
+- [ ] [S] Écran du jour : consigne sur le budget fictif — origine : pitch
 - [ ] [XS] Icône du site au motif du journal (encore celle du modèle de départ)
 - [ ] [S] Tâche quotidienne `uv run bulletin jour` : prix du jour et pari du jour (fait, attend `app/regle.py`) ; la note se calcule à l'affichage — origine : pitch
 - [ ] [S] Consigne quotidienne et budget fictif dans la tâche, une fois la règle de consigne choisie — origine : pitch
