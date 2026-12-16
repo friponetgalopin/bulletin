@@ -55,3 +55,7 @@ def test_numero_du_jour_et_verdict_d_hier(client, conn, note):
     assert client.get(f"/numero/{hier}").status_code == 200
     assert client.get("/numero/2001-01-01").status_code == 404
     assert client.get("/numero/pas-une-date").status_code == 404
+
+
+def test_pas_d_edition_d_essai_sans_sa_base(client):
+    assert client.get("/essai").status_code == 404

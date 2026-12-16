@@ -6,7 +6,7 @@
 {% block body %}
 <main class="journal">
   <header class="manchette">
-    <h1><a href="/">Bulletin</a></h1>
+    <h1><a href="{{ base }}/">Bulletin</a></h1>
     <p class="filet">
       <span>{% if n %}N° {{ n.numero }}{% endif %}</span>
       <span>{% if n %}{{ n.jour|jour_fr|capitalize }}{% endif %}</span>
@@ -100,11 +100,11 @@
     <h2 id="r-anciens">Les anciens numéros</h2>
     <ol class="anciens">
       {% for e in n.anciens %}
-      <li><a href="/numero/{{ e.jour }}"><b>N° {{ n.numero - loop.index }}</b> {{ e.titre }}
+      <li><a href="{{ base }}/numero/{{ e.jour }}"><b>N° {{ n.numero - loop.index }}</b> {{ e.titre }}
         {% if e.resultat %}<span>{{ score(e.resultat) }}</span>{% endif %}</a></li>
       {% endfor %}
     </ol>
-    {% if n.suivant %}<p class="suivant"><a href="/numero/{{ n.suivant }}">Numéro suivant</a></p>{% endif %}
+    {% if n.suivant %}<p class="suivant"><a href="{{ base }}/numero/{{ n.suivant }}">Numéro suivant</a></p>{% endif %}
   </section>
   {% endif %}
   {% endif %}

@@ -17,6 +17,13 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — édition d'essai pour la revue (Fripon)
+
+- Fait : https://bulletin.ebgn.fr/essai, une édition à part pour relire toutes les rubriques sans attendre :
+  `uv run bulletin essai` copie les prix dans data/essai.sqlite3 et y rejoue les 30 dernières nuits avec la vraie
+  règle ; timer unique le 16 décembre à 16 h 50. Le vrai journal (data/bulletin.sqlite3) n'est pas touché.
+- Raccourci assumé : route, commande et timer à retirer après la revue (TODO).
+
 ## 2026-12-16 — mise en ligne (Fripon)
 
 - Fait : branche fusionnée dans `main`, en ligne sur https://bulletin.ebgn.fr (commit f8d985f). Le premier
