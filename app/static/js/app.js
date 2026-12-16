@@ -16,6 +16,20 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 
+  // Onglets Bitcoin / Ether de la rubrique « Les courbes ».
+  Alpine.data("onglets", () => ({
+    choix: "BTC",
+    get btc() {
+      return this.choix === "BTC";
+    },
+    get eth() {
+      return this.choix === "ETH";
+    },
+    montrer(event) {
+      this.choix = event.currentTarget.dataset.crypto;
+    },
+  }));
+
   // Le bouton « ? » rouvre la fenêtre du jeu.
   Alpine.data("aide", () => ({
     ouvrir() {

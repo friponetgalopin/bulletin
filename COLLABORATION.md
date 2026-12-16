@@ -17,6 +17,19 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — retours de la revue de l'essai (Fripon)
+
+- Décidé : violet d'encre `#4f2a8a` à la place du rouge, icône comprise (un violet vif ferait banal) ; prono en
+  « bandeau de cotes » (P3) avec flèches ▲/▼, la direction se lit à la flèche puisque la couleur ne dit plus rien ;
+  rubrique « Les courbes » (onglets Bitcoin / Ether, légende à symboles, pas de texte sous les courbes) ; placement
+  avec l'ordre du jour encadré et le commentaire justifié, en deux colonnes à partir de 30rem ; brèves tirées des
+  chiffres (app/breves.py, six familles, trois par numéro). Écartés : les trois en-têtes proposés, la courbe dans le
+  prono.
+- Données : rien de nouveau en base ; courbes, commentaire et brèves se calculent à l'affichage depuis `prix`,
+  `paris`, `editions` et `budget` (app/courbes.py, app/breves.py, journal.placement).
+- À venir : en-tête, « Hier » et « Le score » à rendre plus journalistiques ; brèves écrites à la main ;
+  indicateurs publics et actualité plus tard (TODO).
+
 ## 2026-12-16 — édition d'essai pour la revue (Fripon)
 
 - Fait : https://bulletin.ebgn.fr/essai, une édition à part pour relire toutes les rubriques sans attendre :

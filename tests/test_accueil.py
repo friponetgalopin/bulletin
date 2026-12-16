@@ -50,8 +50,8 @@ def test_numero_du_jour_et_verdict_d_hier(client, conn, note):
     assert "2 – 0" in r.text
     assert "Visé 81\u00a0€, fini à 82\u00a0€." in r.text  # 101 $ et 102 $ à 0,8 € le dollar
     # aux clôtures d'hier (102 $ et 10,2 $ à 0,8) : 850 + 2 × 81,6 + 5 × 8,16 ; gardé : 500 € à 80 € et à 8 €
-    assert "1\u202f054\u00a0€" in r.text and "il vaudrait 1\u202f020\u00a0€" in r.text
-    assert "acheter 50\u00a0€ d'ether." in html.unescape(r.text)
+    assert "1\u202f054\u00a0€" in r.text and "il en vaudrait 1\u202f020\u00a0€" in r.text
+    assert "acheter 50\u00a0€ d'ether" in html.unescape(r.text)
     assert client.get(f"/numero/{hier}").status_code == 200
     assert client.get("/numero/2001-01-01").status_code == 404
     assert client.get("/numero/pas-une-date").status_code == 404
