@@ -324,7 +324,7 @@ et quelles données on accepte d'utiliser.
 
 ## 7. La règle de Bulletin
 
-**Version 1, gelée le 16 décembre 2026** (`app/regle.py`). Le barème de note et la consigne restent à décider.
+**Version 1, gelée le 16 décembre 2026** (`app/regle.py`, barème dans `app/note.py`). La consigne reste à décider.
 
 ### Le pari : un vote de 5 voix
 
@@ -357,6 +357,23 @@ n'est jamais nul : le pari n'est jamais « rien ne bouge ». Une voix exactement
   gros gagne moins souvent.
 - *Écarté.* Un pari minuscule (0,1 %) qui serait presque toujours « rien ne bouge » ; un frein quand le prix
   dépasse le double de sa moyenne sur 200 jours (seuil sans source) ; une 6ᵉ voix pour l'ETH (nombre pair).
+
+### Le barème
+
+Chaque pari est noté seul (2 par jour, BTC et ETH) :
+
+- **écart** : |pari − vraie clôture| ÷ vraie clôture ; même calcul pour « rien ne bouge » avec la veille ;
+- **gagné** si le pari est plus près que la veille, **perdu** s'il est plus loin, **égalité** si les deux écarts sont
+  égaux au centime de dollar (quasi impossible : la règle ne parie jamais la veille) ;
+- **bilan** : paris gagnés sur paris joués ; une égalité ne compte ni dans l'un ni dans l'autre.
+
+Un pari gagne s'il part dans le bon sens et que le prix bouge de plus de la moitié du décalage.
+
+- *Écarté.* Des points (écart de « rien ne bouge » − écart du pari, cumulés) et un palier « dans le mille » sous un
+  seuil fixe : plus de jeu, mais des seuils sans source. Remplacer la note par la courbe du budget : le budget
+  suit la consigne, pas le pari, et ne juge que le sens, jamais la valeur. Indicatif (2018-2025) : un budget qui
+  suivrait chaque jour le sens du vote passerait environ 30 ordres par an et finirait à 1,94 contre 13,31 en
+  gardant pour le BTC, à 5,80 contre 9,36 pour l'ETH.
 
 ### Mesure unique, 16 décembre 2026 (indicative)
 

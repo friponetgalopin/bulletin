@@ -19,7 +19,7 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [x] [M] Backtest des règles candidates (2017-2021 / 2022-2026, frais compris) — origine : pitch
 - [x] [XS] Décider quoi afficher comme prévision : une valeur pariée, notée face à « rien ne bouge » — origine : Fripon
 - [ ] [S] Choisir la règle qui fixe la valeur pariée, à partir de MODELE.md, puis la geler (v1 gelée le 16 décembre, pas encore en ligne) — origine : Fripon
-- [ ] [S] Choisir le barème de note et écrire `app/note.py` — origine : BRIEF-REGLE
+- [ ] [S] Choisir le barème de note et écrire `app/note.py` (fait le 16 décembre, pas encore en ligne) — origine : BRIEF-REGLE
 - [ ] [S] Choisir la règle de consigne et écrire `regle.consigne` — origine : BRIEF-REGLE
 - [ ] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
 - [ ] [S] Écran du jour : valeur pariée BTC/ETH, note d'hier, paris gagnés, consigne sur le budget fictif — origine : pitch

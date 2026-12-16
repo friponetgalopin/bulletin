@@ -17,6 +17,15 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — barème de note (Fripon, agent de la règle)
+
+- Fait : `app/note.py` : `noter(pari, veille, reel)` → `ecart_pct`, `ecart_naif_pct` (en fraction : 0.0124 = 1,24 %,
+  ce qu'attend `pct_fr`), `gagne` (True, False, None si égalité au centime) ; `bilan(notes)` → `gagnes`, `joues`
+  (égalités exclues). Fonctions pures, lues par `paris.py` et la route `/` de l'autre agent, rien d'écrit.
+  `tests/test_note.py`. MODELE.md §7. Vérifié avec l'écran de l'autre agent sur le pari réel du 15 décembre.
+- Décision : note minimale, chaque pari compté seul — la courbe du budget ne suffit pas (elle suit la consigne et ne
+  juge que le sens) — écartés : points cumulés, palier « dans le mille », journées gagnées.
+
 ## 2026-12-16 — règle du pari v1 gelée (Fripon, agent de la règle)
 
 - Fait : `app/regle.py` : `parier(closes)`, `VERSION = "1"`, `GELEE_LE = "2026-12-16"`, plus `voix()` et
