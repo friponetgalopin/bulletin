@@ -35,7 +35,7 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [x] [S] Consigne quotidienne et budget fictif dans la tâche, une fois la règle de consigne choisie — origine : pitch
 - [ ] [XS] Retirer le timer « essai » de stack.toml (lancé une fois le 16 décembre à 16 h 30) — origine : Fripon
 - [ ] [S] Courbe du budget fictif face à « acheter au départ et garder » — origine : pitch
-- [ ] [XS] Mettre en ligne sur bulletin.ebgn.fr — origine : pitch
+- [x] [XS] Mettre en ligne sur bulletin.ebgn.fr — origine : pitch
 
 ## Améliorations
 

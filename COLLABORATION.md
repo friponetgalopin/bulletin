@@ -17,6 +17,16 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — mise en ligne (Fripon)
+
+- Fait : branche fusionnée dans `main`, en ligne sur https://bulletin.ebgn.fr (commit f8d985f). Le premier
+  déploiement avait échoué : dépôt privé, donc secrets `VPS_HOST` / `VPS_SSH_KEY` de l'organisation invisibles
+  (offre gratuite). Décision de Fripon : le dépôt passe public (vérifié avant : ni base, ni clé, ni mot de passe).
+- Fait : timer « essai » unique le 16 décembre à 16 h 30 (Paris) qui lance `jour` : premier numéro sans attendre la
+  nuit. Il parie la clôture du 16 décembre avec les seuls prix connus jusqu'au 15 : c'est un vrai numéro 1. Le
+  timer est à retirer de stack.toml (TODO).
+- Données : au premier `jour`, le serveur télécharge l'historique depuis 2017 (environ 9 400 lignes, moins de 1 Mo).
+
 ## 2026-12-16 — icône du journal (Fripon)
 
 - Fait : un B noir et gras, souligné d'un filet rouge, sur fond blanc (`app/static/icons/icon.svg`, dessiné en
