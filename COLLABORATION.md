@@ -24,7 +24,7 @@ Format d'une entrée :
   (offre gratuite). Décision de Fripon : le dépôt passe public (vérifié avant : ni base, ni clé, ni mot de passe).
 - Fait : timer « essai » unique le 16 décembre à 16 h 30 (Paris) qui lance `jour` : premier numéro sans attendre la
   nuit. Il parie la clôture du 16 décembre avec les seuls prix connus jusqu'au 15 : c'est un vrai numéro 1. Le
-  timer est à retirer de stack.toml (TODO).
+  numéro 1 est sorti comme prévu ; timer retiré ensuite.
 - Données : au premier `jour`, le serveur télécharge l'historique depuis 2017 (environ 9 400 lignes, moins de 1 Mo).
 
 ## 2026-12-16 — icône du journal (Fripon)

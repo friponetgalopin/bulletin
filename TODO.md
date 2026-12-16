@@ -33,7 +33,7 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [x] [XS] Icône du site au motif du journal (encore celle du modèle de départ)
 - [ ] [S] Tâche quotidienne `uv run bulletin jour` : prix du jour et pari du jour (fait, attend `app/regle.py`) ; la note se calcule à l'affichage — origine : pitch
 - [x] [S] Consigne quotidienne et budget fictif dans la tâche, une fois la règle de consigne choisie — origine : pitch
-- [ ] [XS] Retirer le timer « essai » de stack.toml (lancé une fois le 16 décembre à 16 h 30) — origine : Fripon
+- [x] [XS] Retirer le timer « essai » de stack.toml (lancé une fois le 16 décembre à 16 h 30) — origine : Fripon
 - [ ] [S] Courbe du budget fictif face à « acheter au départ et garder » — origine : pitch
 - [x] [XS] Mettre en ligne sur bulletin.ebgn.fr — origine : pitch
 

@@ -17,9 +17,3 @@ public = false                 # outil pour nous deux : robots Disallow + noinde
 name = "jour"
 on = "*-*-* 02,08:30:00"
 run = "jour"
-
-# Essai unique du 16 décembre (Fripon) : premier numéro sans attendre la nuit. À retirer après coup.
-[[timer]]
-name = "essai"
-on = "2026-12-16 16:30:00"
-run = "jour"
