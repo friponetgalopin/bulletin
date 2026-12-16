@@ -17,6 +17,15 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — un pari plutôt qu'une fourchette (Fripon)
+
+- Fait : PITCH.md et TODO.md mis à jour.
+- Décision : le site parie une valeur pour BTC et ETH le lendemain, notée par son écart et face à « rien ne
+  bouge » ; pas de fourchette ni d'intervalle de confiance. Plus de critère « 3 jours de fonctionnement » pendant
+  le développement. Conclusion de la revue retenue : prédire pour gagner de l'argent ne marche pas, Bulletin est
+  un jeu. Le jugement sur 2022-2026 est retiré du pitch (période déjà vue, backtest archivé).
+- Question ouverte : la règle qui fixe la valeur pariée et la consigne (Fripon).
+
 ## 2026-12-14 — backtest archivé (Fripon)
 
 - Fait : code du backtest retiré (`app/modele.py`, `app/backtest.py`, `tests/test_modele.py`, commande

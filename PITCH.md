@@ -6,14 +6,14 @@ Fripon
 
 ## Projet
 
-Bulletin : chaque jour, une prévision du BTC et de l'ETH pour le lendemain, et une consigne : acheter, vendre,
-échanger ou ne rien faire.
+Bulletin : chaque jour, un pari sur le prix du BTC et de l'ETH le lendemain, noté le jour suivant, et une
+consigne : acheter, vendre, échanger ou ne rien faire.
 
 ## Problème
 
-On a envie de savoir si des règles simples peuvent lire le marché des cryptos mieux que le hasard. Les
-« prédictions » qu'on croise ne disent jamais si elles avaient raison, ni ce qu'elles auraient rapporté une fois
-les frais payés.
+On a envie de voir si une règle simple peut deviner le prix des cryptos mieux que le pari le plus bête,
+« demain, rien ne bouge ». La revue dit que c'est presque impossible : Bulletin en fait un jeu. Les
+« prédictions » qu'on croise ne disent jamais si elles avaient raison.
 
 ## Pour qui
 
@@ -22,26 +22,25 @@ mettre un vrai budget viendra plus tard.
 
 ## Le modèle
 
-Construit à partir d'une revue de la littérature (académique et praticiens), consignée dans
-[MODELE.md](MODELE.md). On ne retient que des hypothèses qui ont une raison économique, avec peu de règles
-candidates. Elles sont réglées sur 2017-2021, puis jugées une seule fois sur 2022-2026, frais SwissBorg compris.
-Ce résultat sert à choisir le modèle ; il n'est pas affiché sur le site. La meilleure règle est gelée et datée ;
-toute modification ultérieure crée une nouvelle version dont le score repart de zéro.
+Une règle simple, choisie à partir de la revue de la littérature consignée dans [MODELE.md](MODELE.md), fixe
+la valeur pariée et la consigne du jour. Elle est gelée et datée ; toute modification ultérieure crée une
+nouvelle version dont le score repart de zéro.
 
 ## Version minimale
 
-1. Le site affiche pour BTC et ETH la direction prévue pour demain, avec sa confiance et une fourchette de prix.
+1. Le site affiche pour BTC et ETH la valeur qu'il parie pour demain.
 2. Il donne la consigne du jour sur un budget fictif en USDC : acheter, vendre ou échanger un montant précis, ou
    ne rien faire.
-3. Le lendemain, la prévision est corrigée automatiquement et notée.
+3. Le lendemain, le pari est noté automatiquement : son écart au vrai prix, et s'il a fait mieux ou moins bien
+   que « rien ne bouge ». Le site tient le compte des paris gagnés.
 4. Une courbe montre la valeur du budget fictif, frais compris, à côté de celle de « acheter au départ et garder ».
 
 ## Fini quand
 
-MODELE.md est écrit et justifie le choix du modèle, le modèle est gelé avant la fin de la semaine, et le site a
-produit, corrigé et noté seul ses prévisions et consignes au moins 3 jours de suite.
+MODELE.md est écrit et justifie le choix de la règle, la règle est gelée avant la fin de la semaine, et le site
+produit, note et affiche seul ses paris et ses consignes chaque jour.
 
 ## Hors scope
 
-Argent réel et passage d'ordres, autres cryptos que BTC et ETH, comptes utilisateurs, notifications, affichage
+Argent réel et passage d'ordres, fourchette ou intervalle de confiance, autres cryptos que BTC et ETH, comptes utilisateurs, notifications, affichage
 des résultats sur le passé, modification du modèle après son gel (sauf en nouvelle version).

@@ -17,13 +17,13 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [ ] [XS] Vérifier dans l'application SwissBorg le frais réel d'un échange et l'écart de prix (0,99 % annoncé) — origine : revue
 - [x] [S] Charger l'historique journalier BTC et ETH depuis 2017 — origine : pitch
 - [x] [M] Backtest des règles candidates (2017-2021 / 2022-2026, frais compris) — origine : pitch
-- [ ] [S] Discuter la revue de MODELE.md, puis choisir l'approche du modèle et les données acceptées — origine : Fripon
-- [ ] [XS] Décider comment afficher la direction du lendemain, presque imprévisible d'après la revue (MODELE.md) — origine : revue
+- [x] [XS] Décider quoi afficher comme prévision : une valeur pariée, notée face à « rien ne bouge » — origine : Fripon
+- [ ] [S] Choisir la règle qui fixe la valeur pariée et la consigne, à partir de MODELE.md, puis la geler — origine : Fripon
 - [ ] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
-- [ ] [S] Écran du jour : direction, confiance et fourchette BTC/ETH, consigne sur le budget fictif — origine : pitch
-- [ ] [S] Tâche quotidienne : prix du jour, note de la prévision de la veille, prévision du lendemain — origine : pitch
+- [ ] [S] Écran du jour : valeur pariée BTC/ETH, note d'hier, paris gagnés, consigne sur le budget fictif — origine : pitch
+- [ ] [S] Tâche quotidienne : prix du jour, note du pari de la veille (écart, face à « rien ne bouge »), pari du lendemain — origine : pitch
 - [ ] [S] Courbe du budget fictif face à « acheter au départ et garder » — origine : pitch
-- [ ] [XS] Mettre en ligne sur bulletin.ebgn.fr au plus tard le 4ᵉ jour (3 jours d'affilée pour « Fini quand »)
+- [ ] [XS] Mettre en ligne sur bulletin.ebgn.fr — origine : pitch
 
 ## Améliorations
 
