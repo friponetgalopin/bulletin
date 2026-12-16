@@ -65,6 +65,11 @@ def prix_fr(value: float) -> str:
     return f"{round(value):,}".replace(",", "\u202f")
 
 
+def euros(value: float) -> str:
+    """41203.7 → « 41 204 € » : arrondi à l'euro."""
+    return prix_fr(value) + "\u00a0€"
+
+
 def pct_fr(value: float, signe: bool = False) -> str:
     """0.0063 → « 0,6 % » ; avec signe : « +0,6 % » ou « −0,6 % »."""
     texte = f"{abs(value) * 100:.1f}".replace(".", ",") + "\u00a0%"
@@ -72,7 +77,7 @@ def pct_fr(value: float, signe: bool = False) -> str:
 
 
 templates.env.globals.update(static=static, config=config)
-templates.env.filters["prix_fr"] = prix_fr
+templates.env.filters["euros"] = euros
 templates.env.filters["jour_fr"] = jour_fr
 templates.env.filters["pct_fr"] = pct_fr
 templates.env.filters["date_fr"] = date_fr

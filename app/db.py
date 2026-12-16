@@ -35,7 +35,17 @@ CREATE TABLE IF NOT EXISTS paris (
 -- Un numéro du journal par jour de pari : son titre est choisi une fois, le jour même (app/titres.py).
 CREATE TABLE IF NOT EXISTS editions (
     jour  TEXT PRIMARY KEY,         -- AAAA-MM-JJ (UTC), le même que dans `paris`
-    titre TEXT NOT NULL
+    titre TEXT NOT NULL,
+    taux  REAL NOT NULL             -- euros pour un dollar à la clôture de la veille : tous les montants du numéro
+);
+
+-- Budget fictif (règle de consigne, app/regle.py) : avoirs après les ordres du jour, passés à la clôture de la veille.
+CREATE TABLE IF NOT EXISTS budget (
+    jour   TEXT PRIMARY KEY,        -- AAAA-MM-JJ (UTC), le même que dans `paris`
+    caisse REAL NOT NULL,           -- euros
+    btc    REAL NOT NULL,           -- quantité de bitcoin
+    eth    REAL NOT NULL,           -- quantité d'ether
+    ordres TEXT NOT NULL            -- JSON : [{"action", "crypto", "montant" (euros)}], [] = rien
 );
 """
 

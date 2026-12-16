@@ -1,9 +1,10 @@
-"""Ce qu'affiche un numéro du journal : lu dans `editions`, `paris` et `prix`, rien n'est écrit."""
+"""Ce qu'affiche un numéro du journal : lu dans `editions`, `paris`, `budget` et `prix`, rien n'est écrit."""
 
+import json
 import math
 import sqlite3
 
-from app import paris, prix, titres
+from app import paris, prix, regle, titres
 
 METEO = [  # (rapport agitation de la semaine / agitation habituelle sous lequel on reste, mot)
     (0.6, "C'est très calme"),
@@ -44,9 +45,32 @@ def courbe(jours: list[str], closes: list[float], hier: dict, n: int = 15) -> di
     }
 
 
+def placement(conn: sqlite3.Connection, du_jour: dict, depart: float) -> dict | None:
+    """Le budget fictif ce jour-là, en euros, aux clôtures de la veille : ordres, valeur, répartition, et ce que
+    vaudrait le même départ acheté moitié-moitié au premier jour puis gardé."""
+    b = conn.execute("SELECT * FROM budget WHERE jour = ?", (du_jour["jour"],)).fetchone()
+    premier = conn.execute(
+        "SELECT p.symbole, p.veille, e.taux FROM paris p JOIN editions e USING (jour)"
+        " WHERE p.jour = (SELECT MIN(jour) FROM budget)"
+    ).fetchall()
+    if not b or not premier:
+        return None
+    prix_eur = {ligne["symbole"]: ligne["veille"] * du_jour["taux"] for ligne in du_jour["lignes"]}
+    places = {"BTC": b["btc"] * prix_eur["BTC"], "ETH": b["eth"] * prix_eur["ETH"]}
+    garde = sum(depart / 2 / (r["veille"] * r["taux"]) * prix_eur[r["symbole"]] for r in premier)
+    return {
+        "ordres": json.loads(b["ordres"]),
+        "valeur": b["caisse"] + sum(places.values()),
+        "places": places,
+        "caisse": b["caisse"],
+        "garde": garde,
+        "depart": depart,
+    }
+
+
 def numero(conn: sqlite3.Connection, jour: str | None = None) -> dict | None:
     """Le numéro du `jour` (le dernier si None), ou None s'il n'existe pas."""
-    editions = [dict(r) for r in conn.execute("SELECT jour, titre FROM editions ORDER BY jour")]
+    editions = [dict(r) for r in conn.execute("SELECT jour, titre, taux FROM editions ORDER BY jour")]
     if jour is None and editions:
         jour = editions[-1]["jour"]
     rang = next((i for i, e in enumerate(editions) if e["jour"] == jour), None)
@@ -64,7 +88,11 @@ def numero(conn: sqlite3.Connection, jour: str | None = None) -> dict | None:
         "jour": jour,
         "numero": rang + 1,
         "titre": editions[rang]["titre"],
-        "chapeau": titres.chapeau(pari_btc["veille"], pari_btc["valeur"]) if pari_btc else "",
+        "taux": editions[rang]["taux"],
+        "chapeau": titres.chapeau(pari_btc["veille"] * du_jour["taux"], pari_btc["valeur"] * du_jour["taux"])
+        if pari_btc
+        else "",
+        "placement": placement(conn, du_jour, regle.BUDGET_DEPART) if du_jour else None,
         "du_jour": du_jour,
         "hier": hier,
         "courbe": courbe(jours, closes["BTC"], hier) if hier else None,

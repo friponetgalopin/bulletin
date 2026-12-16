@@ -17,6 +17,22 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-16 — tout en euros, et le budget fictif tourne (Fripon)
+
+- Fait : tous les montants du site sont en euros (prix pariés, verdict, chapeau, budget). Nouvelle rubrique « Le
+  placement » : valeur du budget fictif, ordres du jour (« Aujourd'hui : acheter 100 € de bitcoin. » ou « on ne
+  touche à rien »), répartition, et ce que vaudrait le même départ acheté moitié-moitié puis gardé.
+- Données : la tâche `jour` charge aussi EURUSDT chez Binance (`prix`, symbole `EUR`, dollars pour un euro, depuis
+  janvier 2020) ; `editions.taux` garde les euros pour un dollar à la clôture de la veille ; nouvelle table `budget`
+  (avoirs après les ordres du jour et les ordres en JSON), remplie par `regle.consigne` puis `regle.appliquer`, sans
+  frais. Pas de pari sans taux connu.
+- Décision : un seul taux par numéro, celui de la veille, pour le pari comme pour le vrai prix du lendemain : le
+  verdict en euros reste le même qu'en dollars. Écart avec le taux du jour : quelques millièmes.
+- Décision : titres « seuil » à chaque multiple de 10 000 € (5 000 $ sortait 4 numéros sur 11 avec la vraie règle ;
+  1 sur 31 maintenant).
+- Rejoué sur 31 nuits (16 novembre - 16 décembre) avec la vraie règle : 20 paris gagnés sur 60, budget à 992 €
+  contre 732 € en gardant ; captures du jour, d'un ancien numéro et de la fenêtre d'accueil regardées.
+
 ## 2026-12-16 — la banque de titres s'étoffe (Fripon)
 
 - Fait : 12 à 15 titres par prono (baisse, hausse, stable, forte baisse, forte hausse, désaccord), et 14 situations

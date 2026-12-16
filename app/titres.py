@@ -173,7 +173,7 @@ TITRES = {
 }
 STABLE = 0.003  # moins de 0,3 % : le prono ne bouge pas vraiment
 FORT = 0.03  # 3 % ou plus : grosse journée
-SEUIL = 5000  # les seuils ronds du bitcoin : 40 000, 45 000, 50 000…
+SEUIL = 10_000  # les seuils ronds du bitcoin, en euros : 30 000, 40 000… (5 000 sortait un numéro sur trois)
 SERIE = 3  # à partir de 3 numéros d'affilée à 2/2 (ou à 0/2)
 # situation rare → elle fait la une un jour sur combien (1 = toujours), par ordre de priorité
 RARES = [
@@ -210,7 +210,7 @@ def prono(variations: dict[str, float]) -> str:
 
 
 def seuil(veille: float, pari: float) -> tuple[str, int] | None:
-    """Le pari du bitcoin franchit-il un seuil rond ? → ("seuil_baisse", 45000) ou None."""
+    """Le pari du bitcoin (en euros) franchit-il un seuil rond ? → ("seuil_baisse", 40000) ou None."""
     bas, haut = sorted((veille, pari))
     franchi = (int(haut) // SEUIL) * SEUIL
     if franchi <= bas:
@@ -272,11 +272,11 @@ def choisir(jour: str, c: dict, recents: list[str]) -> str:
 
 
 def chapeau(veille: float, pari: float) -> str:
-    """« Bulletin voit le bitcoin perdre 600 $ d'ici minuit. » Montant arrondi à la centaine (à la dizaine sous 100)."""
+    """En euros : « Bulletin voit le bitcoin perdre 600 € d'ici minuit. » Arrondi à la centaine."""
     ecart = pari - veille
     pas = 100 if abs(ecart) >= 100 else 10
     montant = round(abs(ecart) / pas) * pas
     if montant == 0:
         return "Bulletin voit le bitcoin finir la journée là où il l'a commencée."
     verbe = "gagner" if ecart > 0 else "perdre"
-    return f"Bulletin voit le bitcoin {verbe} {montant:,} $ d'ici minuit.".replace(",", " ").replace(" $", " $")
+    return f"Bulletin voit le bitcoin {verbe} {montant:,}\u00a0€ d'ici minuit.".replace(",", "\u202f")

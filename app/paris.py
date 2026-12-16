@@ -1,5 +1,7 @@
-"""Pari quotidien : le jour J, la règle parie la clôture de J en ne voyant que les jours terminés."""
+"""Pari quotidien : le jour J, la règle parie la clôture de J en ne voyant que les jours terminés, et passe les
+ordres du budget fictif à la clôture de la veille."""
 
+import json
 import logging
 import sqlite3
 from datetime import date, timedelta
@@ -23,8 +25,15 @@ def parier_du_jour(conn: sqlite3.Connection, jour: date) -> int:
     deja = {r["symbole"] for r in conn.execute("SELECT symbole FROM paris WHERE jour = ?", (jour.isoformat(),))}
     if deja >= set(prix.SYMBOLES):
         return 0
+    taux = prix.taux(conn, veille)
+    if taux is None:
+        log.warning("paris : aucun taux euro-dollar connu au %s, pas de pari pour le %s", veille, jour)
+        return 0
     valeurs = regle.parier(connus)
-    contexte = _contexte(conn, jour, connus, valeurs)
+    contexte = _contexte(conn, jour, connus, valeurs, taux)
+    avoirs = _avoirs(conn, jour, regle.BUDGET_DEPART)
+    ordres = regle.consigne(connus, avoirs, taux)
+    apres = regle.appliquer(avoirs, ordres, {s: connus[s][-1] * taux for s in prix.SYMBOLES})
     with db.transaction(conn):
         cur = conn.executemany(
             "INSERT OR IGNORE INTO paris(symbole, jour, valeur, veille, version) VALUES (?, ?, ?, ?, ?)",
@@ -32,14 +41,26 @@ def parier_du_jour(conn: sqlite3.Connection, jour: date) -> int:
         )
         recents = [r["titre"] for r in conn.execute("SELECT titre FROM editions ORDER BY jour DESC LIMIT 60")]
         conn.execute(
-            "INSERT OR IGNORE INTO editions(jour, titre) VALUES (?, ?)",
-            (jour.isoformat(), titres.choisir(jour.isoformat(), contexte, recents)),
+            "INSERT OR IGNORE INTO editions(jour, titre, taux) VALUES (?, ?, ?)",
+            (jour.isoformat(), titres.choisir(jour.isoformat(), contexte, recents), taux),
+        )
+        conn.execute(
+            "INSERT OR IGNORE INTO budget(jour, caisse, btc, eth, ordres) VALUES (?, ?, ?, ?, ?)",
+            (jour.isoformat(), apres["caisse"], apres["BTC"], apres["ETH"], json.dumps(ordres)),
         )
     log.info("paris : %d paris ajoutés pour le %s", cur.rowcount, jour)
     return cur.rowcount
 
 
-def _contexte(conn: sqlite3.Connection, jour: date, connus: dict, valeurs: dict) -> dict:
+def _avoirs(conn: sqlite3.Connection, jour: date, depart: float) -> dict:
+    """Avoirs du budget avant les ordres de `jour` : ceux du dernier jour enregistré, ou tout en caisse au départ."""
+    r = conn.execute("SELECT * FROM budget WHERE jour < ? ORDER BY jour DESC", (jour.isoformat(),)).fetchone()
+    return (
+        {"caisse": r["caisse"], "BTC": r["btc"], "ETH": r["eth"]} if r else {"caisse": depart, "BTC": 0.0, "ETH": 0.0}
+    )
+
+
+def _contexte(conn: sqlite3.Connection, jour: date, connus: dict, valeurs: dict, taux: float) -> dict:
     """Ce que la banque de titres regarde pour choisir la une (voir titres.rares)."""
     from app import journal  # journal importe ce module
 
@@ -59,7 +80,7 @@ def _contexte(conn: sqlite3.Connection, jour: date, connus: dict, valeurs: dict)
     return {
         "variations": {s: float(valeurs[s]) / connus[s][-1] - 1 for s in prix.SYMBOLES},
         "numero": numero,
-        "seuil": titres.seuil(btc[-1], float(valeurs["BTC"])),
+        "seuil": titres.seuil(btc[-1] * taux, float(valeurs["BTC"]) * taux),
         "serie": serie,
         "record": ("haut" if btc[-1] >= max(mois) else "bas" if btc[-1] <= min(mois) else None)
         if len(btc) >= 30
@@ -74,12 +95,14 @@ def _contexte(conn: sqlite3.Connection, jour: date, connus: dict, valeurs: dict)
 def bulletins(conn: sqlite3.Connection, jours: int = 30) -> list[dict]:
     """Les `jours` derniers bulletins, du plus récent au plus ancien, notés quand la clôture réelle est connue.
 
-    Chaque bulletin : {"jour", "lignes": [{"symbole", "valeur", "veille", "reel", "note"}], "resultat"}
+    Chaque bulletin : {"jour", "taux" (euros pour un dollar), "lignes": [{"symbole", "valeur", "veille", "reel",
+    "note"}], "resultat"}
     où "note" vient de note.noter() et "resultat" de note.bilan() sur les paris notés du jour (None sinon).
     """
     rows = conn.execute(
-        "SELECT p.jour, p.symbole, p.valeur, p.veille, x.cloture AS reel FROM paris p"
+        "SELECT p.jour, p.symbole, p.valeur, p.veille, x.cloture AS reel, e.taux FROM paris p"
         " LEFT JOIN prix x ON x.symbole = p.symbole AND x.jour = p.jour"
+        " LEFT JOIN editions e ON e.jour = p.jour"
         " WHERE p.jour IN (SELECT DISTINCT jour FROM paris ORDER BY jour DESC LIMIT ?)"
         " ORDER BY p.jour DESC, p.symbole",
         (jours,),
@@ -88,7 +111,7 @@ def bulletins(conn: sqlite3.Connection, jours: int = 30) -> list[dict]:
         from app import note  # écrite par l'agent de la règle, contrat dans BRIEF-REGLE.md
     par_jour: dict[str, dict] = {}
     for r in rows:
-        b = par_jour.setdefault(r["jour"], {"jour": r["jour"], "lignes": []})
+        b = par_jour.setdefault(r["jour"], {"jour": r["jour"], "taux": r["taux"], "lignes": []})
         n = None if r["reel"] is None else note.noter(r["valeur"], r["veille"], r["reel"])
         b["lignes"].append({**dict(r), "note": n})
     for b in par_jour.values():

@@ -11,14 +11,14 @@ def test_prono_suit_le_bitcoin_sauf_desaccord():
 
 
 def test_seuil_rond():
-    assert titres.seuil(45200, 44800) == ("seuil_baisse", 45000)
+    assert titres.seuil(40200, 39800) == ("seuil_baisse", 40000)
     assert titres.seuil(49900, 50100) == ("seuil_hausse", 50000)
-    assert titres.seuil(44100, 43900) is None
+    assert titres.seuil(45200, 44800) is None
 
 
 def test_les_situations_rares_passent_avant_le_prono():
     assert titres.situation("2026-12-16", {**BAISSE, "numero": 1}) == "premier"
-    assert titres.situation("2026-12-16", {**BAISSE, "seuil": ("seuil_baisse", 45000)}) == "seuil_baisse"
+    assert titres.situation("2026-12-16", {**BAISSE, "seuil": ("seuil_baisse", 40000)}) == "seuil_baisse"
     assert titres.situation("2026-12-16", {**BAISSE, "serie": -3}) == "serie_perdante"
     assert titres.situation("2026-12-16", {**BAISSE, "serie": 2}) == "baisse"
     # un jour sur trois seulement : sur 60 jours, ni toujours ni jamais
@@ -28,8 +28,8 @@ def test_les_situations_rares_passent_avant_le_prono():
 
 
 def test_titre_avec_chiffres():
-    c = {**BAISSE, "seuil": ("seuil_baisse", 45000)}
-    assert "45 000" in titres.choisir("2026-12-16", c, [])
+    c = {**BAISSE, "seuil": ("seuil_baisse", 40000)}
+    assert "40 000" in titres.choisir("2026-12-16", c, [])
     assert titres.choisir("2026-12-16", {**BAISSE, "numero": 100}, []).count("100") == 1
 
 
@@ -40,7 +40,7 @@ def test_le_titre_utilise_il_y_a_le_plus_longtemps():
 
 
 def test_chapeau():
-    assert titres.chapeau(44306, 43705) == "Bulletin voit le bitcoin perdre 600 $ d'ici minuit."
+    assert titres.chapeau(44306, 43705) == "Bulletin voit le bitcoin perdre 600 € d'ici minuit."
     assert titres.chapeau(100, 100.2).startswith("Bulletin voit le bitcoin finir")
 
 

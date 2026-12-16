@@ -1,4 +1,4 @@
-"""Clôtures journalières BTC et ETH : téléchargées depuis les archives publiques de Binance, rangées dans `prix`."""
+"""Clôtures journalières BTC, ETH et du taux euro-dollar : archives publiques de Binance, rangées dans `prix`."""
 
 import json
 import logging
@@ -33,7 +33,7 @@ def mettre_a_jour(conn: sqlite3.Connection) -> int:
     """Ajoute les jours manquants depuis le dernier jour connu. Idempotent. Renvoie le nombre de lignes ajoutées."""
     ajoutes = 0
     maintenant = int(datetime.now(UTC).timestamp() * 1000)
-    for symbole in SYMBOLES:
+    for symbole in (*SYMBOLES, "EUR"):  # EUR : dollars pour un euro (paire EURUSDT, depuis janvier 2020)
         dernier = conn.execute("SELECT MAX(jour) FROM prix WHERE symbole = ?", (symbole,)).fetchone()[0]
         depuis = (
             DEBUT_MS
@@ -61,3 +61,10 @@ def series(conn: sqlite3.Connection) -> tuple[list[str], dict[str, list[float]]]
         "AND b.symbole = 'ETH' WHERE a.symbole = 'BTC' ORDER BY a.jour"
     ).fetchall()
     return [r["jour"] for r in rows], {"BTC": [r["btc"] for r in rows], "ETH": [r["eth"] for r in rows]}
+
+
+def taux(conn: sqlite3.Connection, jour: str) -> float | None:
+    """Euros pour un dollar à la clôture de `jour` (ou du dernier jour connu avant), None si aucun taux."""
+    r = conn.execute("SELECT cloture FROM prix WHERE symbole = 'EUR' AND jour <= ? ORDER BY jour DESC", (jour,))
+    row = r.fetchone()
+    return 1 / row["cloture"] if row else None

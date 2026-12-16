@@ -1,3 +1,4 @@
+import html
 import sys
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
@@ -32,13 +33,25 @@ def test_numero_du_jour_et_verdict_d_hier(client, conn, note):
         conn.execute("INSERT INTO prix VALUES (?, ?, ?)", (s, avant, base))
         conn.execute("INSERT INTO prix VALUES (?, ?, ?)", (s, hier, base * 1.02))
         conn.execute("INSERT INTO paris VALUES (?, ?, ?, ?, 'test', datetime('now'))", (s, hier, base * 1.01, base))
-        conn.execute("INSERT INTO paris VALUES (?, ?, ?, ?, 'test', datetime('now'))", (s, auj.isoformat(), 1, 1))
-    conn.execute("INSERT INTO editions VALUES (?, 'Ça repart')", (hier,))
-    conn.execute("INSERT INTO editions VALUES (?, 'Calme plat')", (auj.isoformat(),))
+        conn.execute(
+            "INSERT INTO paris VALUES (?, ?, ?, ?, 'test', datetime('now'))",
+            (s, auj.isoformat(), base * 1.02, base * 1.02),
+        )
+    conn.execute("INSERT INTO editions VALUES (?, 'Ça repart', 0.8)", (hier,))
+    conn.execute("INSERT INTO editions VALUES (?, 'Calme plat', 0.8)", (auj.isoformat(),))
+    conn.execute("INSERT INTO budget VALUES (?, 900, 2, 0, '[]')", (hier,))
+    conn.execute(
+        """INSERT INTO budget VALUES (?, 850, 2, 5, '[{"action": "acheter", "crypto": "ETH", "montant": 50}]')""",
+        (auj.isoformat(),),
+    )
     r = client.get("/")
     assert "N° 2" in r.text and "Calme plat" in r.text
     assert "Bitcoin : gagné." in r.text  # pari à +1 %, réel à +2 % : plus près que « rien ne bouge »
     assert "2 – 0" in r.text
+    assert "Visé 81\u00a0€, fini à 82\u00a0€." in r.text  # 101 $ et 102 $ à 0,8 € le dollar
+    # aux clôtures d'hier (102 $ et 10,2 $ à 0,8) : 850 + 2 × 81,6 + 5 × 8,16 ; gardé : 500 € à 80 € et à 8 €
+    assert "1\u202f054\u00a0€" in r.text and "il vaudrait 1\u202f020\u00a0€" in r.text
+    assert "acheter 50\u00a0€ d'ether." in html.unescape(r.text)
     assert client.get(f"/numero/{hier}").status_code == 200
     assert client.get("/numero/2001-01-01").status_code == 404
     assert client.get("/numero/pas-une-date").status_code == 404

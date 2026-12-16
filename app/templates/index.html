@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set noms = {"BTC": "Bitcoin", "ETH": "Ether"} %}
+{% set de = {"BTC": "de bitcoin", "ETH": "d'ether"} %}
 {% macro score(r) -%}{{ r.gagnes }}/{{ r.joues }}{%- endmacro %}
 
 {% block body %}
@@ -32,7 +33,7 @@
       {% for l in n.du_jour.lignes %}
       <div>
         <dt>{{ noms[l.symbole] }}</dt>
-        <dd class="prono">{{ l.valeur|prix_fr }}</dd>
+        <dd class="prono">{{ (l.valeur * n.taux)|euros }}</dd>
         <dd class="variation">{{ (l.valeur / l.veille - 1)|pct_fr(True) }}</dd>
       </div>
       {% endfor %}
@@ -47,7 +48,7 @@
       <ul>
         {% for l in n.hier.lignes if l.note %}
         <li><strong>{{ noms[l.symbole] }} : {% if l.note.gagne %}gagné{% elif l.note.gagne == false %}perdu{% else %}égalité{% endif %}.</strong>
-          Visé {{ l.valeur|prix_fr }}, fini à {{ l.reel|prix_fr }}.</li>
+          Visé {{ (l.valeur * n.hier.taux)|euros }}, fini à {{ (l.reel * n.hier.taux)|euros }}.</li>
         {% endfor %}
       </ul>
     </div>
@@ -70,6 +71,18 @@
     <h2 id="r-score">Le score</h2>
     <p class="score"><strong>{{ bilan.gagnes }} – {{ bilan.joues - bilan.gagnes }}</strong>
       <span>Bulletin contre « rien ne bouge », depuis le {{ n.depuis|jour_fr }}.</span></p>
+  </section>
+  {% endif %}
+
+  {% if n.placement %}{% set p = n.placement %}
+  <section class="rubrique" aria-labelledby="r-placement">
+    <h2 id="r-placement">Le placement</h2>
+    <p class="score"><strong>{{ p.valeur|euros }}</strong>
+      <span>Le budget fictif, parti de {{ p.depart|euros }}. Acheté moitié-moitié au départ et gardé, il vaudrait {{ p.garde|euros }}.</span></p>
+    <p class="ordres">{% if p.ordres %}Aujourd'hui :
+      {% for o in p.ordres %}{{ o.action }} {{ o.montant|euros }} {{ de[o.crypto] }}{{ "," if not loop.last else "." }} {% endfor %}
+      {% else %}Aujourd'hui, on ne touche à rien.{% endif %}</p>
+    <p class="repartition">Placé : {{ p.places.BTC|euros }} en bitcoin, {{ p.places.ETH|euros }} en ether, {{ p.caisse|euros }} en caisse.</p>
   </section>
   {% endif %}
 
