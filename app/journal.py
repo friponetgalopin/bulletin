@@ -5,7 +5,7 @@ import math
 import sqlite3
 from datetime import date, timedelta
 
-from app import breves, courbes, paris, prix, regle, titres
+from app import breves, courbes, note, paris, prix, redaction, regle, textes, titres
 
 METEO = [  # (rapport agitation de la semaine / agitation habituelle sous lequel on reste, mot)
     (0.6, "C'est très calme"),
@@ -75,7 +75,7 @@ def numero(conn: sqlite3.Connection, jour: str | None = None) -> dict | None:
     veille = (date.fromisoformat(jour) - timedelta(days=1)).isoformat()
     fin = jours.index(veille) + 1 if veille in jours else 0
     connus = {s: c[:fin] for s, c in closes.items()}
-    return {
+    n = {
         "jour": jour,
         "numero": rang + 1,
         "titre": editions[rang]["titre"],
@@ -84,8 +84,7 @@ def numero(conn: sqlite3.Connection, jour: str | None = None) -> dict | None:
         if pari_btc
         else "",
         "placement": placement(conn, jour, regle.BUDGET_DEPART),
-        "voix": {s: sum(v > 0 for v in regle.voix(connus, s)) for s in prix.SYMBOLES}
-        | {"sur": len(regle.voix(connus, "BTC"))}
+        "votes": {s: regle.voix(connus, s) for s in prix.SYMBOLES}
         if len(connus["BTC"]) >= regle.HISTORIQUE_MIN
         else None,
         "courbes": {
@@ -109,6 +108,38 @@ def numero(conn: sqlite3.Connection, jour: str | None = None) -> dict | None:
         "forme": [tous[e["jour"]]["resultat"] for e in reversed(precedents[-14:]) if tous[e["jour"]]["resultat"]],
         "anciens": [{**e, "resultat": tous[e["jour"]]["resultat"]} for e in reversed(precedents[-4:])],
         "suivant": editions[rang + 1]["jour"] if rang + 1 < len(editions) else None,
+    }
+    n["redac"] = _redaction(n, connus) if du_jour and n["votes"] else None
+    return n
+
+
+def _redaction(n: dict, connus: dict[str, list[float]]) -> dict:
+    """Les textes du numéro, choisis et remplis par app/redaction.py à partir des chiffres ci-dessus."""
+    taux, votes, lignes = n["du_jour"]["taux"], n["votes"], {lg["symbole"]: lg for lg in n["du_jour"]["lignes"]}
+    s = redaction.serie(n["forme"])
+    mois = {k: c[-1] / c[-31] - 1 if len(c) > 31 else None for k, c in connus.items() if k in prix.SYMBOLES}
+    hier = n["hier"]
+    return {
+        "serie": s,
+        "chapo": redaction.chapo(votes["BTC"], n["chapeau"]),
+        "une": redaction.une(
+            votes,
+            {k: lg["valeur"] * taux for k, lg in lignes.items()},
+            {k: lg["veille"] * taux for k, lg in lignes.items()},
+            connus["BTC"][-31] * taux if len(connus["BTC"]) > 31 else None,
+            s,
+        ),
+        "pv": redaction.proces_verbal(votes),
+        "hier": redaction.hier(hier["jour"], hier["lignes"], hier["resultat"], hier["taux"], s) if hier else None,
+        "avis": redaction.avis(s, votes, n["meteo"], n["placement"]),
+        "portrait": redaction.portrait(n["numero"], votes),
+        "chiffre": redaction.chiffre(
+            n["numero"], mois["BTC"], mois["ETH"], note.bilan(n["notes"]) if n["notes"] else None, n["depuis"]
+        ),
+        "saviez": redaction.saviez(n["jour"]),
+        "carnet": redaction.carnet(n["jour"]),
+        "methode": textes.METHODE,
+        "sources": textes.SOURCES,
     }
 
 

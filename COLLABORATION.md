@@ -268,3 +268,15 @@ gras violet, texte en serif), le bandeau, la une en colonnes, les courbes hachur
 Les onglets des courbes sont supprimés : on ne clique plus que sur les anciens numéros.
 Reste la banque de textes (articles, conseil de classe, avis de la rédaction), à relire avant de la coder.
 
+## 2026-12-19 — Direction « Le Soir »
+
+Fripon a jugé la première passe trop sage et la page élargie, qu'il n'avait pas demandée (retour à 34rem). Sur trois
+maquettes (Le Soir, L'Affiche, La Cote), il choisit « Le Soir » ; pour le titre, la police UnifrakturMaguntia
+(hébergée dans app/static/fonts, licence OFL) et les oreilles ouvertes séparées par des filets.
+Le journal passe en petit corps justifié sur deux colonnes, même sur téléphone, avec de l'italique. Nouveaux
+textes écrits à la main dans app/textes.py (les six membres du conseil de classe et leurs surnoms, la méthode, les
+sources, l'éditorial par situation, le saviez-vous, le carnet), choisis et remplis par app/redaction.py à partir
+des chiffres du numéro. Rien n'est écrit en base : tout se recalcule à l'affichage.
+Surnoms : la Pressée (semaine), la Déléguée (mois), le Saisonnier (trimestre), le Surveillant (moyenne 50 jours),
+la Doyenne (moyenne 200 jours), la Sage (année).
+

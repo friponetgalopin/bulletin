@@ -5,20 +5,31 @@
 {% macro score(r) -%}{% if r.joues %}{{ r.gagnes }}/{{ r.joues }}{% else %}nul{% endif %}{%- endmacro %}
 {% macro verdict(note) -%}{% if note.gagne %}gagné{% elif note.gagne == false %}perdu{% else %}égalité{% endif %}{%- endmacro %}
 {% macro ordre(o) -%}{{ o.action }} {{ o.montant|euros }} {{ de[o.crypto] }}{%- endmacro %}
+{% macro fleche(v) -%}{% set fixe = (v * 1000)|round|int == 0 %}<span aria-hidden="true">{{ "=" if fixe else "▲" if v > 0 else "▼" }}</span>
+  <span class="visually-hidden">{{ "stable" if fixe else "en hausse de" if v > 0 else "en baisse de" }}</span> {{ v|pct_fr }}{%- endmacro %}
 
 {% block body %}
-<main class="journal">
-  <header class="manchette">
-    <div class="pave">
-      <h1><a href="{{ base }}/">Bulletin</a></h1>
-      {% if n %}<p class="numero"><span>numéro</span> {{ n.numero }}</p>{% endif %}
+<main class="journal" lang="fr">
+  {% if n %}{% set r = n.redac %}{% set p = n.placement %}
+  {% set btc = n.du_jour.lignes|selectattr("symbole", "equalto", "BTC")|first %}
+  {% set eth = n.du_jour.lignes|selectattr("symbole", "equalto", "ETH")|first %}{% endif %}
+  <header class="tete">
+    <div class="oreille">
+      {% if n and n.hier %}<p class="petit">Hier</p><p class="gros">{{ score(n.hier.resultat) }}</p>
+      <p>{{ r.hier.sous_titre if r and r.hier else "" }}</p>
+      {% elif n %}<p class="petit">Hier</p><p class="gros">N° 1</p><p>Premier pari</p>{% endif %}
     </div>
-    <p class="filet">
-      <span>{% if n %}{{ n.jour|jour_fr|capitalize }}{% endif %}</span>
-      <span class="large">Paraît chaque nuit à 2 h 30</span>
-      <span>Prix : 0 €</span>
-    </p>
+    <h1><a href="{{ base }}/">Bulletin</a></h1>
+    <div class="oreille droite">
+      {% if n %}<p class="petit">Ce soir</p><p class="gros">{{ fleche(btc.valeur / btc.veille - 1) }}</p>
+      <p>le bitcoin</p>{% endif %}
+    </div>
   </header>
+  <p class="filet">
+    <span>{% if n %}{{ n.jour|jour_fr|capitalize }}{% endif %}</span>
+    <span>{% if n %}N° {{ n.numero }}{% else %}Paraît chaque nuit à 2 h 30{% endif %}</span>
+    <span>0 €</span>
+  </p>
 
   {% if not n %}
   <p class="vide">Premier numéro demain matin, après la clôture de minuit.</p>
@@ -31,77 +42,72 @@
   </p>
   {% endif %}
 
-  {% set btc = n.du_jour.lignes|selectattr("symbole", "equalto", "BTC")|first %}
-  {% set eth = n.du_jour.lignes|selectattr("symbole", "equalto", "ETH")|first %}
-  {% set p = n.placement %}
-  <section class="essentiel" aria-label="L'essentiel">
-    <div>
-      <h2>Hier</h2>
-      {% if n.hier %}<p class="chiffre">{{ score(n.hier.resultat) }}</p>
-      <p>{% for l in n.hier.lignes if l.note %}{{ noms[l.symbole] }} {{ verdict(l.note) }}{{ ", " if not loop.last }}{% endfor %}</p>
-      {% else %}<p class="chiffre">N° 1</p><p>Premier pari ce soir</p>{% endif %}
-    </div>
-    <div>
-      <h2>Ce soir</h2>
-      {% for l in [btc, eth] %}{% set v = l.valeur / l.veille - 1 %}{% set fixe = (v * 1000)|round|int == 0 %}
-      <p{% if loop.first %} class="chiffre"{% endif %}>{% if not loop.first %}Ether {% endif %}<span aria-hidden="true">{{ "=" if fixe else "▲" if v > 0 else "▼" }}</span>
-        <span class="visually-hidden">{{ noms[l.symbole] }} {{ "stable" if fixe else "en hausse de" if v > 0 else "en baisse de" }}</span> {{ v|pct_fr }}</p>
-      {% if loop.first %}<p>pour le bitcoin</p>{% endif %}
-      {% endfor %}
-    </div>
-    <div>
-      <h2>Ordre du jour</h2>
-      {% if not p or not p.ordres %}<p class="chiffre">Rien</p><p>On ne touche à rien</p>
-      {% elif p.ordres|length == 1 %}<p class="chiffre">{{ p.ordres[0].action|capitalize }}</p><p>{{ p.ordres[0].montant|euros }} {{ de[p.ordres[0].crypto] }}</p>
-      {% else %}<p class="chiffre">{{ p.ordres|length }} ordres</p><p>{% for o in p.ordres %}{{ ordre(o) }}{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
-    </div>
-  </section>
-  <p class="sommaire">Dans ce numéro : le prono{% if n.hier %}, hier{% endif %}{% if bilan %}, le classement{% endif %}{% if p %}, le placement{% endif %}{% if n.meteo %}, la météo{% endif %}{% if n.breves %}, en bref{% endif %}.</p>
+  <p class="ordre-du-jour">Ordre du jour :
+    {% if not p or not p.ordres %}<b>on ne touche à rien.</b>
+    {% else %}<b>{% for o in p.ordres %}{{ ordre(o) }}{{ ", " if not loop.last else "." }}{% endfor %}</b>{% endif %}
+    {% if p %}Le budget fictif : <b class="vi">{{ p.valeur|euros }}</b>.{% endif %}
+    L'ether ce soir : <b class="vi">{{ fleche(eth.valeur / eth.veille - 1) }}</b>.</p>
 
   <article class="une" aria-labelledby="titre">
-    <p class="surtitre">Le prono</p>
-    <h2 id="titre" class="titre">{{ n.titre }}</h2>
-    <p class="chapeau">{{ n.chapeau }}</p>
-    <div class="colonnes" lang="fr">
-      <p class="lettrine">Pour ce soir, le conseil de classe vise <b class="chiffre-texte">{{ (btc.valeur * n.taux)|euros }}</b>
-        pour le bitcoin, contre {{ (btc.veille * n.taux)|euros }} à la clôture d'hier, et
-        <b class="chiffre-texte">{{ (eth.valeur * n.taux)|euros }}</b> pour l'ether, contre {{ (eth.veille * n.taux)|euros }}.</p>
-      {% if n.voix %}{% set vb, ve = n.voix.BTC, n.voix.ETH %}
-      <p>Pour le bitcoin, {% if vb %}{{ vb }} voix sur {{ n.voix.sur }} votent{% else %}aucune des {{ n.voix.sur }} voix ne vote{% endif %} la hausse ;
-        pour l'ether, {% if ve %}{{ ve }} sur {{ n.voix.sur }}{% else %}aucune{% endif %}.
-        {% if vb * 2 == n.voix.sur or ve * 2 == n.voix.sur %}À trois contre trois, le conseil parie que le prix ne bougera pas.{% endif %}</p>
-      {% endif %}
-    </div>
+    <p class="rub">Le prono</p>
+    <h2 id="titre" class="manchette">{{ n.titre }}</h2>
+    <p class="chapo">{{ r.chapo if r else n.chapeau }}</p>
+    <p class="signe">Par le conseil de classe</p>
+    {% if r %}
+    <div class="cols">{% for para in r.une %}<p{% if loop.first %} class="lettrine"{% endif %}>{{ para }}</p>{% endfor %}<p class="fin" aria-hidden="true">■</p></div>
+    {% endif %}
     {% if n.courbes %}
-    <figure class="duo">
+    <figure class="gravure">
+      <div class="duo">
       {% for s, c in n.courbes.items() if c %}
-      <div class="courbe">
-        <p><b>{{ noms[s] }}</b> <span>{{ c.derniere|euros }}</span></p>
-        <svg viewBox="0 0 {{ c.largeur }} {{ c.hauteur }}" role="img" aria-label="{{ noms[s] }} : trente jours de clôtures, de {{ c.bas|euros }} à {{ c.haut|euros }}, les paris passés et celui de ce soir, {{ c.ce_soir|euros }}">
-          {% if loop.first %}<defs><pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="hachure"/></pattern></defs>{% endif %}
-          <polygon points="{{ c.aire }}" class="aire"/>
-          <polyline points="{{ c.points }}" class="trace"/>
-          <line x1="0" x2="{{ c.largeur }}" y1="{{ c.sol }}" y2="{{ c.sol }}" class="sol"/>
-          {% for x, y in c.paris %}<circle cx="{{ x }}" cy="{{ y }}" r="4" class="passe"/>{% endfor %}
-          <circle cx="{{ c.pari[0] }}" cy="{{ c.pari[1] }}" r="8" class="pari"/>
-        </svg>
-        <p class="ce-soir">ce soir {{ c.ce_soir|euros }}</p>
-      </div>
+        <div>
+          <svg viewBox="0 0 {{ c.largeur }} {{ c.hauteur }}" role="img" aria-label="{{ noms[s] }} : trente jours de clôtures, de {{ c.bas|euros }} à {{ c.haut|euros }}, les paris passés et celui de ce soir, {{ c.ce_soir|euros }}">
+            {% if loop.first %}<defs><pattern id="hachures" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="hachure"/></pattern></defs>{% endif %}
+            <polygon points="{{ c.aire }}" class="aire"/>
+            <polyline points="{{ c.points }}" class="trace"/>
+            <line x1="0" x2="{{ c.largeur }}" y1="{{ c.sol }}" y2="{{ c.sol }}" class="sol"/>
+            {% for x, y in c.paris %}<circle cx="{{ x }}" cy="{{ y }}" r="5" class="passe"/>{% endfor %}
+            <line x1="{{ c.dernier[0] }}" y1="{{ c.dernier[1] }}" x2="{{ c.pari[0] }}" y2="{{ c.pari[1] }}" class="vers"/>
+            <circle cx="{{ c.pari[0] }}" cy="{{ c.pari[1] }}" r="9" class="pari"/>
+          </svg>
+          <p><b>{{ noms[s] }}</b>, trente jours. Ce soir : <b class="vi">{{ c.ce_soir|euros }}</b>.</p>
+        </div>
       {% endfor %}
-      <figcaption>Trente jours de clôtures. Les ronds sont les paris du conseil ; le rond plein, celui de ce soir.</figcaption>
+      </div>
+      <figcaption>Gravure : le trait suit les clôtures, les cercles sont les paris du conseil, le point plein celui de ce soir.</figcaption>
     </figure>
     {% endif %}
   </article>
 
-  <div class="cahier">
-    {% if n.hier %}
-    <section class="rubrique" aria-labelledby="r-hier">
-      <h2 id="r-hier" class="tete">Hier <span class="chiffre">{{ score(n.hier.resultat) }}</span></h2>
-      {% for l in n.hier.lignes if l.note %}{% set b = n.barres[l.symbole] %}
+  {% if r %}
+  <section class="encadre" aria-labelledby="r-pv">
+    <p class="rub">Le conseil de classe</p>
+    <h3 id="r-pv">Procès-verbal de la séance du {{ n.jour|jour_fr }}</h3>
+    <p class="it">Présents : six. Excusés : aucun. Séance ouverte à 2 h 30.</p>
+    <table class="pv">
+      <thead><tr><th scope="col">Membre</th><th scope="col">Regarde</th><th scope="col">BTC</th><th scope="col">ETH</th></tr></thead>
+      <tbody>{% for nom, horizon, vb, ve in r.pv.lignes %}
+        <tr><th scope="row">{{ nom[0]|upper }}{{ nom[1:] }}</th><td>{{ horizon }}</td>
+          {% for v in [vb, ve] %}<td class="vote"><span aria-hidden="true">{{ "▲" if v > 0 else "▼" }}</span><span class="visually-hidden">{{ "hausse" if v > 0 else "baisse" }}</span></td>{% endfor %}</tr>{% endfor %}
+      </tbody>
+    </table>
+    <p class="it">{% for d in r.pv.decisions %}{{ d }} {% endfor %}La séance est levée à 2 h 31.</p>
+  </section>
+  {% endif %}
+
+  {% if n.hier %}
+  <section aria-labelledby="r-hier">
+    <p class="rub">Hier</p>
+    {% if r and r.hier %}
+    <h3 id="r-hier" class="t2">{{ r.hier.titre }}</h3>
+    <p class="chapo petit">{{ r.hier.sous_titre }} Bulletin <span class="vi">{{ n.hier.resultat.gagnes }}</span>, Rien ne bouge {{ n.hier.resultat.joues - n.hier.resultat.gagnes }}.</p>
+    <div class="cols"><p>{{ r.hier.recit }}</p></div>
+    {% else %}<h3 id="r-hier" class="t2">Hier <span class="vi">{{ score(n.hier.resultat) }}</span></h3>{% endif %}
+    <div class="duo barres-duo">
+    {% for l in n.hier.lignes if l.note %}{% set b = n.barres[l.symbole] %}
       {% set pv, rv = l.valeur / l.veille - 1, l.reel / l.veille - 1 %}
-      <div class="duel">
-        <p class="duel-tete"><b>{{ noms[l.symbole] }}</b>
-          <span class="tampon{% if l.note.gagne %} gagne{% endif %}">{{ verdict(l.note) }}</span></p>
+      <div>
+        <p class="lg"><b>{{ noms[l.symbole] }}</b> <i class="tampon{% if l.note.gagne %} gagne{% endif %}">{{ verdict(l.note) }}</i></p>
         <svg class="barres" viewBox="0 0 360 {{ b.hauteur }}" aria-hidden="true">
           <line class="veille" x1="60" x2="300" y1="{{ b.axe }}" y2="{{ b.axe }}"/>
           <text class="nom-axe" x="56" y="{{ b.axe + 4 }}" text-anchor="end">veille</text>
@@ -115,87 +121,115 @@
         <p class="visually-hidden">Pari {{ pv|pct_fr(true) }}, réel {{ rv|pct_fr(true) }}.
           Visé {{ (l.valeur * n.hier.taux)|euros }}, fini à {{ (l.reel * n.hier.taux)|euros }}.</p>
       </div>
-      {% endfor %}
-    </section>
-    {% endif %}
+    {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
+  {% if bilan or (r and r.chiffre) %}
+  <div class="deux">
     {% if bilan %}
-    <section class="rubrique" aria-labelledby="r-score">
-      <h2 id="r-score">Le classement</h2>
-      <div class="tableau">
-        <p><span>Bulletin</span> <strong class="chiffre">{{ bilan.gagnes }}</strong></p>
-        <p><span>Rien ne bouge</span> <strong>{{ bilan.joues - bilan.gagnes }}</strong></p>
-      </div>
+    <section aria-labelledby="r-score">
+      <p class="rub" id="r-score">Le classement</p>
+      <p class="score"><span>Bulletin</span> <b class="vi">{{ bilan.gagnes }}</b> <i>contre</i> <b>{{ bilan.joues - bilan.gagnes }}</b> <span>Rien ne bouge</span></p>
       {% if n.forme %}
-      <p class="legende">La forme, du plus récent au plus ancien</p>
+      <p class="it petit">La forme, du plus récent au plus ancien :</p>
       <ol class="forme">
-        {% for r in n.forme %}<li class="{{ 'f' ~ (2 * r.gagnes / r.joues)|round|int if r.joues else 'nul' }}"><span class="visually-hidden">{{ score(r) }}</span></li>{% endfor %}
+        {% for f in n.forme %}<li class="{{ 'f' ~ (2 * f.gagnes / f.joues)|round|int if f.joues else 'nul' }}"><span class="visually-hidden">{{ score(f) }}</span></li>{% endfor %}
       </ol>
       {% endif %}
-      <p class="legende">Paris comptés depuis le {{ n.depuis|jour_fr }}.</p>
+      <p class="it petit">Paris comptés depuis le {{ n.depuis|jour_fr }}.</p>
+    </section>
+    {% endif %}
+    {% if r and r.chiffre %}
+    <section aria-labelledby="r-chiffre">
+      <p class="rub" id="r-chiffre">Le chiffre</p>
+      <p class="chiffre vi">{{ r.chiffre.valeur }}</p>
+      <p class="it">{{ r.chiffre.texte|capitalize }}</p>
     </section>
     {% endif %}
   </div>
+  {% endif %}
+
+  {% if r %}
+  <section class="avis" aria-labelledby="r-avis">
+    <p class="rub">L'avis de la rédaction</p>
+    <h3 id="r-avis">{{ r.avis.titre }}</h3>
+    <div class="cols it">{% for para in r.avis.paras %}<p>{{ para }}</p>{% endfor %}<p class="signe">La rédaction</p></div>
+  </section>
+  {% endif %}
 
   {% if p %}
-  <section class="rubrique" aria-labelledby="r-placement">
-    <h2 id="r-placement">Le carnet du placement</h2>
-    <div class="placement">
-      <p class="valeur chiffre">{{ p.valeur|euros }}</p>
-      <div class="ordre">
-        <p>L'ordre du jour</p>
-        {% for o in p.ordres %}<p><b>{{ ordre(o)|capitalize }}</b></p>
-        {% else %}<p><b>On ne touche à rien</b></p>{% endfor %}
-      </div>
-    </div>
-    <div class="colonnes" lang="fr">
-      <p>Parti de {{ p.depart|euros }}, le budget fictif en vaut {{ p.valeur|euros }} ce matin. Acheté moitié-moitié
-        au premier jour puis gardé, il en vaudrait {{ p.garde|euros }}.
-        Plus le vote du conseil est net, plus le budget est placé.
-      {% if p.places.BTC < 1 and p.places.ETH < 1 %}Tout reste en caisse, {{ p.caisse|euros }}.
-      {% else %}Il est placé ainsi : {{ p.places.BTC|euros }} en bitcoin, {{ p.places.ETH|euros }} en ether, {{ p.caisse|euros }} en caisse.{% endif %}
+  <section aria-labelledby="r-placement">
+    <p class="rub">Le carnet du placement</p>
+    <h3 id="r-placement" class="t2"><span class="vi">{{ p.valeur|euros }}</span>{% if not p.ordres %}, on ne touche à rien{% else %}, {{ p.ordres|length }} ordre{{ "s" if p.ordres|length > 1 }}{% endif %}</h3>
+    <div class="cols">
+      <p class="lettrine">Parti de {{ p.depart|euros }}, le budget fictif en vaut {{ p.valeur|euros }} ce matin. Le même départ,
+        acheté moitié-moitié et gardé sans y toucher, en vaudrait {{ p.garde|euros }}. Chaque matin, la part placée suit
+        le nombre de voix pour la hausse.
+      {% if p.ordres %}Ordre du jour : {% for o in p.ordres %}<b>{{ ordre(o) }}</b>{{ ", " if not loop.last else "." }}{% endfor %}
+      {% elif p.places.BTC < 1 and p.places.ETH < 1 %}Tout reste en caisse, {{ p.caisse|euros }}.
+      {% else %}Rien ne change : {{ p.places.BTC|euros }} en bitcoin, {{ p.places.ETH|euros }} en ether, {{ p.caisse|euros }} en caisse.{% endif %}
       {% if p.derniere %}La dernière opération remonte au {{ p.derniere.jour|jour_fr }} :
         {% for o in p.derniere.ordres %}{{ ordre(o) }}{{ ", " if not loop.last else "." }}{% endfor %}{% endif %}</p>
     </div>
     {% if p.courbe %}{% set c = p.courbe %}
-    <figure class="courbe large">
+    <figure class="gravure">
       <svg viewBox="0 0 {{ c.largeur }} {{ c.hauteur }}" role="img" aria-label="Le budget de Bulletin, {{ p.valeur|euros }}, face au même départ acheté moitié-moitié puis gardé, {{ p.garde|euros }}">
         <polygon points="{{ c.aire }}" class="aire"/>
         <polyline points="{{ c.garde }}" class="garde"/>
         <polyline points="{{ c.bulletin }}" class="trace"/>
         <line x1="0" x2="{{ c.largeur }}" y1="{{ c.sol }}" y2="{{ c.sol }}" class="sol"/>
       </svg>
-      <figcaption>Hachuré, le budget de Bulletin ({{ p.valeur|euros }}) ; en pointillé, le même départ acheté puis gardé ({{ p.garde|euros }}).</figcaption>
+      <figcaption>Gravure : sous les hachures, le budget de Bulletin ; en pointillé, le même départ acheté puis gardé.</figcaption>
     </figure>
     {% endif %}
   </section>
   {% endif %}
 
-  <div class="cahier">
-    {% if n.meteo %}{% set m = n.meteo %}
-    <section class="rubrique" aria-labelledby="r-meteo">
-      <h2 id="r-meteo">La météo des marchés</h2>
+  {% if r %}
+  <div class="deux">
+    <section aria-labelledby="r-portrait">
+      <p class="rub">Portrait</p>
+      <h3 id="r-portrait">{{ r.portrait.nom }}</h3>
+      <p class="it soustitre">{{ r.portrait.horizon }}</p>
+      <p class="just">{{ r.portrait.texte }}</p>
+    </section>
+    <section>
+      {% if n.meteo %}{% set m = n.meteo %}
+      <p class="rub" id="r-meteo">La météo</p>
+      <h3>{{ m.mot }}</h3>
       <p class="barometre" aria-hidden="true">{% for i in range(1, 6) %}<i class="{% if i < m.niveau %}plein{% elif i == m.niveau %}actuel{% endif %}"></i>{% endfor %}</p>
-      <p class="legende bornes" aria-hidden="true"><span>calme</span><span>tempête</span></p>
-      <p><b>{{ m.mot }}.</b> Le bitcoin bouge de {{ m.semaine|pct_fr }} par jour cette semaine, contre {{ m.an|pct_fr }} d'habitude.</p>
-    </section>
-    {% endif %}
-
-    {% if n.breves %}
-    <section class="rubrique" aria-labelledby="r-breves">
-      <h2 id="r-breves">En bref</h2>
+      <p class="just">Le bitcoin bouge de {{ m.semaine|pct_fr }} par jour cette semaine, contre {{ m.an|pct_fr }} d'habitude.</p>
+      {% endif %}
+      {% if n.breves %}
+      <p class="rub">En bref</p>
       <ul class="breves">{% for b in n.breves %}<li>{{ b }}</li>{% endfor %}</ul>
+      {% endif %}
     </section>
-    {% endif %}
   </div>
 
+  <section class="methode" aria-labelledby="r-methode">
+    <p class="rub">La méthode</p>
+    <h3 id="r-methode">Comment Bulletin parie</h3>
+    <div class="cols">{% for para in r.methode %}<p{% if loop.first %} class="lettrine"{% endif %}>{{ para }}</p>{% endfor %}</div>
+    <h3 class="t3">Nos votants ont des lettres</h3>
+    <div class="cols">{% for para in r.sources %}<p>{{ para }}</p>{% endfor %}</div>
+  </section>
+
+  <div class="deux">
+    <section><p class="rub">Le saviez-vous ?</p><p class="just it">{{ r.saviez }}</p></section>
+    <section><p class="rub">Le carnet</p><p class="just it">{{ r.carnet }}</p></section>
+  </div>
+  {% endif %}
+
   {% if n.anciens %}
-  <section class="rubrique" aria-labelledby="r-anciens">
-    <h2 id="r-anciens">Les anciens numéros</h2>
+  <section aria-labelledby="r-anciens">
+    <p class="rub" id="r-anciens">Les anciens numéros</p>
     <ol class="anciens">
       {% for e in n.anciens %}
-      <li><a href="{{ base }}/numero/{{ e.jour }}"><b>N° {{ n.numero - loop.index }}</b> {{ e.titre }}
-        {% if e.resultat %}<span>{{ score(e.resultat) }}</span>{% endif %}</a></li>
+      <li><a href="{{ base }}/numero/{{ e.jour }}"><b>N° {{ n.numero - loop.index }}</b> {{ e.titre }}</a>
+        {% if e.resultat %}<span class="vi">{{ score(e.resultat) }}</span>{% endif %}</li>
       {% endfor %}
     </ol>
     {% if n.suivant %}<p class="suivant"><a href="{{ base }}/numero/{{ n.suivant }}">Numéro suivant</a></p>{% endif %}
@@ -204,16 +238,12 @@
   {% endif %}
 
   <footer class="ours">
-    <h2>Bulletin</h2>
-    <p>Quotidien de pronostics sur le bitcoin et l'ether. Chaque nuit, il parie la clôture de minuit ; le lendemain,
-      il gagne s'il tombe plus près que « rien ne bouge », qui parie le prix de la veille. Il place aussi un budget
-      fictif de 1 000 € en suivant ses paris.</p>
-    <p><b>Directeur de la publication :</b> Fripon. <b>Rédaction :</b> le conseil de classe, six votants.</p>
-    <p><b>Cours :</b> Binance, clôtures à minuit UTC ; taux euro-dollar : Binance. <b>Règle :</b> version 2, gelée
-      le 16 décembre 2026.</p>
-    <p><b>Hébergeur :</b> Hostinger International Ltd., 61 Lordou Vironos, 6023 Larnaca, Chypre.</p>
-    <p><b>Avertissement :</b> Bulletin est un jeu. Rien ici n'est un conseil en investissement ; le budget est fictif.</p>
-    <p><b>Code source :</b> <a href="https://github.com/friponetgalopin/bulletin">github.com/friponetgalopin/bulletin</a></p>
+    <p><b>Bulletin</b>, quotidien de pronostics sur le bitcoin et l'ether. Paraît chaque nuit à 2 h 30.
+      Directeur de la publication : Fripon. Rédaction : le conseil de classe, six votants.
+      Cours : Binance, clôtures à minuit UTC ; taux euro-dollar : Binance. Règle : version 2, gelée le 16 décembre 2026.
+      Hébergeur : Hostinger International Ltd., 61 Lordou Vironos, 6023 Larnaca, Chypre.
+      Bulletin est un jeu : rien ici n'est un conseil en investissement, le budget est fictif.
+      Code source : <a href="https://github.com/friponetgalopin/bulletin">github.com/friponetgalopin/bulletin</a>.</p>
   </footer>
 </main>
 {% endblock %}
