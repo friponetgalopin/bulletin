@@ -47,9 +47,9 @@ def budget(valeurs: list[float], garde: list[float]) -> dict | None:
     """Deux courbes sur la même échelle : le budget de Bulletin et le même départ acheté puis gardé."""
     if len(valeurs) < 2:
         return None
-    x, y = _echelle([*valeurs, *garde], len(valeurs) - 1, 2 * LARGEUR)  # pleine largeur de page : deux fois plus large
+    x, y = _echelle([*valeurs, *garde], len(valeurs) - 1)
     return {
-        "largeur": 2 * LARGEUR,
+        "largeur": LARGEUR,
         "hauteur": HAUTEUR,
         "bulletin": (points := " ".join(f"{x(i)},{y(v)}" for i, v in enumerate(valeurs))),
         "aire": _aire(points, x(0), x(len(valeurs) - 1)),

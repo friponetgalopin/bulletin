@@ -64,7 +64,7 @@
 
     --radius: 0;
     --tap: 44px;             /* cible tactile minimale */
-    --page: 64rem;
+    --page: 34rem;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
@@ -193,7 +193,6 @@
   .rubrique { border-top: 2px solid var(--color-ink); margin-top: var(--space-5); padding-top: var(--space-2); }
   .rubrique > h2 { margin-bottom: var(--space-2); }
   .cahier { display: grid; gap: 0 var(--space-5); }
-  @media (min-width: 48rem) { .cahier { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); } }
   .tete { display: flex; justify-content: space-between; align-items: baseline; }
   .duel { border-top: 1px solid var(--color-line); padding-block: var(--space-2); }
   .duel-tete { display: flex; justify-content: space-between; align-items: center; }
