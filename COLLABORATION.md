@@ -280,3 +280,17 @@ des chiffres du numéro. Rien n'est écrit en base : tout se recalcule à l'affi
 Surnoms : la Pressée (semaine), la Déléguée (mois), le Saisonnier (trimestre), le Surveillant (moyenne 50 jours),
 la Doyenne (moyenne 200 jours), la Sage (année).
 
+
+## 2026-12-19 — Charte de rédaction et grosse banque de textes
+
+- `REDACTION.md` : les règles de chaque texte, communes puis par catégorie (manchette, chapô, une, procès-verbal,
+  hier, éditorial, portrait, brèves, saviez-vous, carnet, météo, légendes, ours).
+- Banque : `app/editos.py` (24 éditoriaux, 3 par situation), `app/phrases.py` (ouvertures de une, mois écoulé,
+  séries, titres, sous-titres et récits de « Hier »), deux portraits par membre, 23 « saviez-vous » et 18 dates
+  de carnet avec leur source en commentaire, manchettes rares portées à 6 au moins, chapô en trois tournures,
+  trois brèves de plus (plus bas de l'année, séances de suite, duel du mois). Tout tourne selon la date.
+- Sources revérifiées : Detzel porte sur les rendements quotidiens (pas hebdomadaires), M4 nuancé (le vainqueur
+  était une méthode hybride), la phrase « effet plus faible sur l'ether » retirée faute de source.
+- La Pressée affiche « la semaine du bitcoin » : elle vote sur le bitcoin pour les deux cryptos.
+- Météo : mots de bulletin météo (Temps très calme, Temps calme, Temps de saison, Vent fort, Gros temps).
+- Légendes explicatives des gravures retirées. Rien sur `main` tant que la banque n'est pas relue.

@@ -1,12 +1,11 @@
 """La rédaction : choisit et remplit les textes du numéro (app/textes.py) à partir des chiffres calculés par
 app/journal.py. Les chiffres du jour sortent en <b class="vi">, le seul endroit où le violet entre dans le texte."""
 
-import hashlib
 from datetime import date
 
 from markupsafe import Markup, escape
 
-from app import textes
+from app import editos, phrases, textes
 from app.web import MOIS_LONGS, euros, pct_fr
 
 NOMBRES = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"]
@@ -21,8 +20,13 @@ def _vi(texte: str) -> Markup:
     return Markup('<b class="vi">{}</b>').format(texte)
 
 
-def _tirer(jour: str, banque: list[str]) -> str:
-    return banque[int(hashlib.md5(jour.encode()).hexdigest(), 16) % len(banque)]
+def _tour(jour: str, banque: list, decalage: int = 0):
+    """À tour de rôle selon la date : rien ne revient avant que toute la banque soit passée (REDACTION.md, règle 23)."""
+    return banque[(date.fromisoformat(jour).toordinal() + decalage) % len(banque)]
+
+
+def _maj(texte: str) -> str:
+    return texte[0].upper() + texte[1:]
 
 
 def _le(d: date) -> str:
@@ -80,32 +84,35 @@ def chapo(votes_btc: list[int], chapeau: str) -> str:
 
 
 def une(
-    votes: dict[str, list[int]], paris: dict[str, float], veilles: dict[str, float], mois: float | None, s: int
+    jour: str,
+    votes: dict[str, list[int]],
+    paris: dict[str, float],
+    veilles: dict[str, float],
+    mois: float | None,
+    s: int,
 ) -> list[Markup]:
     """Les paragraphes de l'article de une, montants en euros. mois : le bitcoin il y a trente jours ; s : serie()."""
     hausse = {k: sum(x > 0 for x in v) for k, v in votes.items()}
     sens = {k: "partage" if h == 3 else "hausse" if h > 3 else "baisse" for k, h in hausse.items()}
     if sens["BTC"] == sens["ETH"] != "partage" and hausse["BTC"] in (0, 6) and hausse["ETH"] == hausse["BTC"]:
-        tete = (
-            f"La séance n'a pas duré. Le conseil de classe a voté la {sens['BTC']} à l'unanimité, "
-            "pour le bitcoin comme pour l'ether."
-        )
+        cas = "unanime"
     elif "partage" in sens.values():
-        qui = " et ".join(NOMS[k] for k in sens if sens[k] == "partage")
-        tete = f"Séance serrée au conseil de classe : trois voix contre trois pour {qui}."
+        cas = "partage"
     elif sens["BTC"] == sens["ETH"]:
-        nb, ne = (_mot(max(hausse[k], 6 - hausse[k])) for k in ("BTC", "ETH"))
-        tete = (
-            f"Le conseil de classe penche pour la {sens['BTC']} : {nb} voix sur six pour le bitcoin, {ne} pour l'ether."
-        )
+        cas = "meme"
     else:
-        tete = (
-            f"Le conseil de classe s'est divisé cette nuit : il voit le bitcoin à la {sens['BTC']} "
-            f"et l'ether à la {sens['ETH']}."
-        )
+        cas = "divergent"
+    tete = _tour(jour, phrases.OUVERTURES[cas]).format(
+        sens=sens["BTC"],
+        nb=_mot(max(hausse["BTC"], 6 - hausse["BTC"])),
+        ne=_mot(max(hausse["ETH"], 6 - hausse["ETH"])),
+        qui=" et ".join(NOMS[k] for k in sens if sens[k] == "partage"),
+        sb=sens["BTC"],
+        se=sens["ETH"],
+    )
     p1 = Markup("<span class='lieu'>Paris, 2 h 30.</span> — ") + escape(tete) + " "
     for k in ("BTC", "ETH"):
-        lead = "Il vise" if k == "BTC" else "Pour l'ether, la cible est fixée à"
+        lead = "Le conseil vise" if k == "BTC" else "Pour l'ether, la cible est fixée à"
         if sens[k] == "partage":
             p1 += (
                 escape(f"Pour {NOMS[k]}, faute de majorité, il s'en tient au cours d'hier, ")
@@ -124,41 +131,14 @@ def une(
     if mois:
         ecart = veilles["BTC"] / mois - 1
         verbe = "gagné" if ecart > 0 else "cédé"
-        paras.append(
-            Markup(
-                escape(
-                    f"Il y a trente jours, le bitcoin cotait {euros(mois)} ; il a {verbe} {pct_fr(ecart)} depuis. "
-                    "Aucun des six membres ne regarde la seule séance d'hier : la Pressée compare à la semaine "
-                    "passée, la Sage à l'an dernier, "
-                    "les autres entre les deux."
-                )
-            )
-        )
-    if s <= -2:
-        paras.append(
-            Markup(
-                escape(
-                    f"Reste que le marché, lui, ne vote pas. {_mot(-s).capitalize()} soirs de suite, "
-                    "il a démenti le conseil."
-                )
-            )
-        )
-    elif s >= 2:
-        paras.append(Markup(escape(f"Le conseil reste sur {_mot(s)} soirées sans faute. Il ne s'en vante pas.")))
+        paras.append(escape(_tour(jour, phrases.CONTEXTE).format(mois=euros(mois), verbe=verbe, ecart=pct_fr(ecart))))
+    if abs(s) >= 2:
+        banque = phrases.SERIE["defaites" if s < 0 else "victoires"]
+        paras.append(escape(_tour(jour, banque).format(n=_mot(abs(s)), N=_maj(_mot(abs(s))))))
     return paras
 
 
 # ——— hier ———
-
-SOUS_TITRES = {
-    "2/2": ["Carton plein.", "Deux sur deux.", "Sans faute.", "Le conseil a vu juste sur toute la ligne."],
-    "0/2": ["Zéro pointé.", "Soirée blanche.", "« Rien ne bouge » l'emporte deux fois.", "Le conseil repassera."],
-    "1/2BTC": ["Le bitcoin sauve la soirée.", "Un partout, grâce au bitcoin."],
-    "1/2ETH": ["L'ether sauve la soirée.", "Un partout, grâce à l'ether."],
-    "1/1": ["Un gagné, un nul."],
-    "0/1": ["Un perdu, un nul."],
-    "nul": ["Deux nuls : le conseil n'avait rien parié."],
-}
 
 
 def hier(jour: str, lignes: list[dict], resultat: dict, taux: float, s: int) -> dict:
@@ -167,49 +147,36 @@ def hier(jour: str, lignes: list[dict], resultat: dict, taux: float, s: int) -> 
     cle = "nul" if not j else f"{g}/{j}"
     if cle == "1/2":
         cle += next(lg["symbole"] for lg in lignes if lg["note"] and lg["note"]["gagne"])
-    if s <= -2:
-        titre = f"{_mot(-s).capitalize()} soirs, {_mot(-s)} revers"
-    elif s >= 2:
-        titre = f"{_mot(s).capitalize()} soirs sans faute"
+    if abs(s) >= 2:
+        n = _mot(abs(s))
+        titre = _tour(jour, phrases.TITRES_SERIE["defaites" if s < 0 else "victoires"]).format(n=n, N=_maj(n))
     else:
-        titre = {
-            "2/2": "Carton plein",
-            "0/2": "Le marché dit non",
-            "nul": "Rien à juger",
-            "1/1": "Un gagné, un nul",
-            "0/1": "Un perdu, un nul",
-        }.get(cle[:3], "Un partout")
+        titre = _tour(jour, phrases.TITRES_HIER[cle[:3]])
     return {
         "titre": titre,
-        "sous_titre": _tirer(jour, SOUS_TITRES[cle]),
-        "recit": " ".join(_recit(lg, taux) for lg in lignes if lg["note"]),
+        "sous_titre": _tour(jour, phrases.SOUS_TITRES[cle]),
+        "recit": " ".join(_recit(jour, i, lg, taux) for i, lg in enumerate(lignes) if lg["note"]),
     }
 
 
-def _recit(lg: dict, taux: float) -> str:
-    nom = NOMS[lg["symbole"]].capitalize()
+def _recit(jour: str, i: int, lg: dict, taux: float) -> str:
     pv, rv = lg["valeur"] / lg["veille"] - 1, lg["reel"] / lg["veille"] - 1
     if lg["note"]["gagne"] is None:
-        return f"{nom} n'était pas parié, le conseil s'étant partagé ; il a fini à {pct_fr(rv, True)}."
-    if lg["note"]["gagne"]:
-        return (
-            f"{nom} a fini à {euros(lg['reel'] * taux)}, {pct_fr(rv, True)}, pour un pari à {pct_fr(pv, True)} : "
-            "plus près que « rien ne bouge »."
-        )
-    if (pv > 0) != (rv > 0):
-        return (
-            f"{nom} est parti dans l'autre sens : {pct_fr(rv, True)} quand le conseil l'attendait à {pct_fr(pv, True)}."
-        )
-    return (
-        f"{nom} a pris le bon chemin mais s'est arrêté en route : {pct_fr(rv, True)} pour un pari à "
-        f"{pct_fr(pv, True)}. « Rien ne bouge » était plus près."
+        cas = "egalite"
+    elif lg["note"]["gagne"]:
+        cas = "gagne"
+    else:
+        cas = "autre_sens" if (pv > 0) != (rv > 0) else "trop_court"
+    nom = NOMS[lg["symbole"]]
+    return _tour(jour, phrases.RECITS[cas], i).format(
+        Nom=_maj(nom), nom=nom, reel=euros(lg["reel"] * taux), rv=pct_fr(rv, True), pv=pct_fr(pv, True)
     )
 
 
 # ——— l'avis, le portrait, le chiffre, le carnet ———
 
 
-def avis(s: int, votes: dict[str, list[int]], meteo: dict | None, place: dict | None) -> dict:
+def avis(jour: str, s: int, votes: dict[str, list[int]], meteo: dict | None, place: dict | None) -> dict:
     partage = [NOMS[k] for k, v in votes.items() if sum(x > 0 for x in v) == 3]
     if s <= -3:
         cle = "serie_defaites"
@@ -227,7 +194,7 @@ def avis(s: int, votes: dict[str, list[int]], meteo: dict | None, place: dict | 
         cle = "budget_derriere"
     else:
         cle = "defaut"
-    titre, paras = textes.AVIS[cle]
+    titre, *paras = _tour(jour, editos.AVIS[cle])
     valeurs = {
         "serie": _mot(abs(s)).capitalize(),
         "crypto": " et ".join(partage),
@@ -240,14 +207,15 @@ def avis(s: int, votes: dict[str, list[int]], meteo: dict | None, place: dict | 
 
 def portrait(numero: int, votes: dict[str, list[int]]) -> dict:
     i = (numero - 1) % len(textes.MEMBRES)
-    nom, pronom, horizon, texte = textes.MEMBRES[i]
+    nom, pronom, horizon, portraits = textes.MEMBRES[i]
+    texte = portraits[(numero - 1) // len(textes.MEMBRES) % len(portraits)]
     vb, ve = ("la hausse" if votes[k][i] > 0 else "la baisse" for k in ("BTC", "ETH"))
     ce_soir = (
         f"Ce soir, {pronom} vote {vb} pour le bitcoin comme pour l'ether."
         if vb == ve
         else f"Ce soir, {pronom} vote {vb} pour le bitcoin et {ve} pour l'ether."
     )
-    return {"nom": nom[0].upper() + nom[1:], "horizon": horizon, "texte": f"{texte} {ce_soir}"}
+    return {"nom": _maj(nom), "horizon": horizon, "texte": f"{texte} {ce_soir}"}
 
 
 def chiffre(
@@ -273,7 +241,7 @@ def chiffre(
 
 
 def saviez(jour: str) -> str:
-    return textes.SAVIEZ[date.fromisoformat(jour).toordinal() % len(textes.SAVIEZ)]
+    return _tour(jour, textes.SAVIEZ)
 
 
 def carnet(jour: str) -> str:

@@ -7,6 +7,7 @@ pour que la une ne parle pas toujours de la même chose.
 """
 
 import hashlib
+from datetime import date
 
 TITRES = {
     # ——— le prono du jour (toujours possible, en dernier recours) ———
@@ -84,11 +85,11 @@ TITRES = {
         "Grosse journée en vue",
         "Ça décolle",
         "Feu d'artifice",
-        "To the moon",
+        "Grand bond en avant",
         "Bulletin sort le champagne",
         "Ça va chauffer",
         "Tout schuss vers le haut",
-        "La fusée est lancée",
+        "Le bitcoin met les gaz",
         "Sortez les lunettes de soleil",
         "Coup de chaud",
         "Ça va faire des jaloux",
@@ -110,36 +111,79 @@ TITRES = {
         "Désaccord parfait",
     ],
     # ——— les situations rares ———
-    "premier": ["Premier numéro", "Bulletin se lance", "C'est parti", "Il faut bien commencer"],
-    "numero_rond": ["Déjà {n} numéros", "{n} numéros, et toujours là", "Joyeux {n}e numéro", "{n}e, qui dit mieux ?"],
+    "premier": [
+        "Premier numéro",
+        "Bulletin se lance",
+        "C'est parti",
+        "Il faut bien commencer",
+        "Bulletin, numéro un",
+        "Le conseil entre en séance",
+    ],
+    "numero_rond": [
+        "Déjà {n} numéros",
+        "{n} numéros, et toujours là",
+        "Joyeux {n}e numéro",
+        "{n}e, qui dit mieux ?",
+        "{n} numéros au compteur",
+        "{n} soirs de paris",
+    ],
     "seuil_baisse": [
         "Sous la barre des {seuil}",
         "Adieu les {seuil}",
         "Les {seuil}, c'est fini ?",
         "Le bitcoin lâche les {seuil}",
+        "Les {seuil} cèdent",
+        "Le conseil voit le bitcoin sous les {seuil}",
     ],
     "seuil_hausse": [
         "Cap sur les {seuil}",
-        "Au-dessus des {seuil} !",
+        "Au-dessus des {seuil}",
         "Les {seuil} en ligne de mire",
         "Bonjour les {seuil}",
+        "Le conseil vise les {seuil}",
+        "Les {seuil} à portée",
     ],
-    "serie_gagnante": ["{serie} sans faute", "Bulletin est en feu", "Rien ne l'arrête", "Qui l'arrêtera ?", "Insolent"],
+    "serie_gagnante": [
+        "{serie} sans faute",
+        "Bulletin est en feu",
+        "Rien ne l'arrête",
+        "Qui l'arrêtera ?",
+        "Insolent",
+        "Encore un sans-faute ?",
+    ],
     "serie_perdante": [
         "{serie} jours sans",
         "Le trou noir",
         "Bulletin cherche la sortie",
         "Ça ne veut pas",
         "Passage à vide",
+        "Toujours rien",
+        "Le conseil sèche",
     ],
     "record_haut": [
         "Le plus haut du mois",
         "Jamais aussi haut depuis un mois",
         "Le sommet, et après ?",
         "Tout là-haut",
+        "Sommet du mois",
+        "Le mois culmine",
     ],
-    "record_bas": ["Le plus bas du mois", "Au fond du trou", "Plus bas, ça existe ?", "Le creux de la vague"],
-    "score_egal": ["Tout est à refaire", "Égalité parfaite", "Rien n'est joué", "Au coude à coude"],
+    "record_bas": [
+        "Le plus bas du mois",
+        "Au fond du trou",
+        "Plus bas, ça existe ?",
+        "Le creux de la vague",
+        "Au plus bas du mois",
+        "Le mois touche le fond",
+    ],
+    "score_egal": [
+        "Tout est à refaire",
+        "Égalité parfaite",
+        "Rien n'est joué",
+        "Au coude à coude",
+        "À égalité au classement",
+        "Ni vainqueur ni vaincu",
+    ],
     "apres_sans_faute": [
         "Bulletin en veine",
         "Deux sur deux, on continue ?",
@@ -161,14 +205,24 @@ TITRES = {
         "Ça tangue",
         "Gilets de sauvetage obligatoires",
         "Mer agitée",
-        "Les montagnes russes",
+        "Gros temps sur le bitcoin",
+        "Coup de vent",
     ],
-    "tres_calme": ["Mer d'huile", "Le marché fait la sieste", "Pas un souffle", "Ennui mortel"],
+    "tres_calme": [
+        "Mer d'huile",
+        "Le marché fait la sieste",
+        "Pas un souffle",
+        "Ennui mortel",
+        "Calme plat sur le bitcoin",
+        "Le marché retient son souffle",
+    ],
     "dimanche": [
         "Dimanche tranquille ?",
         "Pas de repos pour le bitcoin",
         "Le bitcoin ne fait pas relâche",
         "Petit dimanche",
+        "Le bitcoin travaille le dimanche",
+        "Même le dimanche",
     ],
 }
 STABLE = 0.003  # moins de 0,3 % : le prono ne bouge pas vraiment
@@ -271,12 +325,31 @@ def choisir(jour: str, c: dict, recents: list[str]) -> str:
     return libres[_hash(jour) % len(libres)]
 
 
-def chapeau(veille: float, pari: float) -> str:
-    """En euros : « Bulletin voit le bitcoin perdre 600 € d'ici minuit. » Arrondi à la centaine."""
+CHAPEAUX = {
+    "plat": [
+        "Bulletin voit le bitcoin finir la journée là où il l'a commencée.",
+        "Pour le bitcoin, Bulletin parie sur une journée immobile.",
+        "Bulletin attend le bitcoin à minuit au prix de la veille.",
+    ],
+    "bouge": [
+        "Bulletin voit le bitcoin {verbe} {montant} d'ici minuit.",
+        "Le conseil attend le bitcoin {montant} plus {sens} à minuit.",
+        "Pour le bitcoin, l'écart parié d'ici minuit est de {montant}, à la {mot}.",
+    ],
+}
+
+
+def chapeau(veille: float, pari: float, jour: str | None = None) -> str:
+    """En euros : « Bulletin voit le bitcoin perdre 600 € d'ici minuit. » Arrondi à la centaine. Sans `jour`, la
+    première tournure ; avec, à tour de rôle selon la date."""
     ecart = pari - veille
     pas = 100 if abs(ecart) >= 100 else 10
     montant = round(abs(ecart) / pas) * pas
-    if montant == 0:
-        return "Bulletin voit le bitcoin finir la journée là où il l'a commencée."
-    verbe = "gagner" if ecart > 0 else "perdre"
-    return f"Bulletin voit le bitcoin {verbe} {montant:,}\u00a0€ d'ici minuit.".replace(",", "\u202f")
+    banque = CHAPEAUX["bouge" if montant else "plat"]
+    i = date.fromisoformat(jour).toordinal() % len(banque) if jour else 0
+    return banque[i].format(
+        verbe="gagner" if ecart > 0 else "perdre",
+        sens="haut" if ecart > 0 else "bas",
+        mot="hausse" if ecart > 0 else "baisse",
+        montant=f"{montant:,}\u00a0€".replace(",", "\u202f"),
+    )

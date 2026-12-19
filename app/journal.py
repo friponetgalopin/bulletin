@@ -8,11 +8,11 @@ from datetime import date, timedelta
 from app import breves, courbes, note, paris, prix, redaction, regle, textes, titres
 
 METEO = [  # (rapport agitation de la semaine / agitation habituelle sous lequel on reste, mot)
-    (0.6, "C'est très calme"),
-    (0.85, "C'est calme"),
-    (1.15, "Ça bouge comme d'habitude"),
-    (1.5, "Ça secoue"),
-    (math.inf, "Tempête"),
+    (0.6, "Temps très calme"),
+    (0.85, "Temps calme"),
+    (1.15, "Temps de saison"),
+    (1.5, "Vent fort"),
+    (math.inf, "Gros temps"),
 ]
 
 
@@ -80,7 +80,7 @@ def numero(conn: sqlite3.Connection, jour: str | None = None) -> dict | None:
         "numero": rang + 1,
         "titre": editions[rang]["titre"],
         "taux": editions[rang]["taux"],
-        "chapeau": titres.chapeau(pari_btc["veille"] * du_jour["taux"], pari_btc["valeur"] * du_jour["taux"])
+        "chapeau": titres.chapeau(pari_btc["veille"] * du_jour["taux"], pari_btc["valeur"] * du_jour["taux"], jour)
         if pari_btc
         else "",
         "placement": placement(conn, jour, regle.BUDGET_DEPART),
@@ -123,6 +123,7 @@ def _redaction(n: dict, connus: dict[str, list[float]]) -> dict:
         "serie": s,
         "chapo": redaction.chapo(votes["BTC"], n["chapeau"]),
         "une": redaction.une(
+            n["jour"],
             votes,
             {k: lg["valeur"] * taux for k, lg in lignes.items()},
             {k: lg["veille"] * taux for k, lg in lignes.items()},
@@ -131,7 +132,7 @@ def _redaction(n: dict, connus: dict[str, list[float]]) -> dict:
         ),
         "pv": redaction.proces_verbal(votes),
         "hier": redaction.hier(hier["jour"], hier["lignes"], hier["resultat"], hier["taux"], s) if hier else None,
-        "avis": redaction.avis(s, votes, n["meteo"], n["placement"]),
+        "avis": redaction.avis(n["jour"], s, votes, n["meteo"], n["placement"]),
         "portrait": redaction.portrait(n["numero"], votes),
         "chiffre": redaction.chiffre(
             n["numero"], mois["BTC"], mois["ETH"], note.bilan(n["notes"]) if n["notes"] else None, n["depuis"]

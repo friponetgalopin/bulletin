@@ -10,6 +10,8 @@ from datetime import date, timedelta
 
 from app.web import MOIS_LONGS, euros, pct_fr
 
+NOMBRES = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"]
+
 
 def _le(jour: str) -> str:
     d = date.fromisoformat(jour)
@@ -78,7 +80,48 @@ def plus_haut_annee(jours, btc, eth, eur):
     return f"Plus haut de l'année pour le bitcoin : {euros(haut)} {_le(jour)}. Il en est à {pct_fr(ecart, True)}."
 
 
-BREVES = [un_an, hausse_du_mois, baisse_du_mois, moyenne_200, ether_en_bitcoin, plus_haut_annee]
+def plus_bas_annee(jours, btc, eth, eur):
+    an = [(btc[i] / eur[j], j) for i, j in enumerate(jours[-365:], start=len(jours) - min(365, len(jours))) if j in eur]
+    if len(an) < 300 or jours[-1] not in eur:
+        return None
+    bas, jour = min(an)
+    ecart = btc[-1] / eur[jours[-1]] / bas - 1
+    if ecart < 0.01:
+        return None
+    return f"Plus bas de l'année pour le bitcoin : {euros(bas)} {_le(jour)}. Il est {pct_fr(ecart)} au-dessus."
+
+
+def seances_de_suite(jours, btc, eth, eur):
+    """Le bitcoin a fini dans le même sens au moins trois séances d'affilée."""
+    sens = [btc[i] > btc[i - 1] for i in range(max(1, len(btc) - 30), len(btc))]
+    if not sens:
+        return None
+    n = next((k for k, x in enumerate(reversed(sens)) if x != sens[-1]), len(sens))
+    if n < 3:
+        return None
+    mot = NOMBRES[n] if n < len(NOMBRES) else str(n)
+    return f"Le bitcoin a fini en {'hausse' if sens[-1] else 'baisse'} {mot} séances de suite."
+
+
+def duel_du_mois(jours, btc, eth, eur):
+    if len(btc) < 31:
+        return None
+    b, e = btc[-1] / btc[-31] - 1, eth[-1] / eth[-31] - 1
+    devant = "le bitcoin" if b > e else "l'ether"
+    return f"Sur trente jours, le bitcoin affiche {pct_fr(b, True)} et l'ether {pct_fr(e, True)}. Avantage à {devant}."
+
+
+BREVES = [
+    un_an,
+    hausse_du_mois,
+    baisse_du_mois,
+    moyenne_200,
+    ether_en_bitcoin,
+    plus_haut_annee,
+    plus_bas_annee,
+    seances_de_suite,
+    duel_du_mois,
+]
 
 
 def du_jour(jour: str, jours: list[str], closes: dict[str, list[float]], eur: dict[str, float], n: int = 3) -> list:
