@@ -42,12 +42,6 @@
   </p>
   {% endif %}
 
-  <p class="ordre-du-jour">Ordre du jour :
-    {% if not p or not p.ordres %}<b>on ne touche à rien.</b>
-    {% else %}<b>{% for o in p.ordres %}{{ ordre(o) }}{{ ", " if not loop.last else "." }}{% endfor %}</b>{% endif %}
-    {% if p %}Le budget fictif : <b class="vi">{{ p.valeur|euros }}</b>.{% endif %}
-    L'ether ce soir : <b class="vi">{{ fleche(eth.valeur / eth.veille - 1) }}</b>.</p>
-
   <article class="une" aria-labelledby="titre">
     <p class="rub">Le prono</p>
     <h2 id="titre" class="manchette">{{ n.titre }}</h2>
@@ -238,12 +232,18 @@
   {% endif %}
 
   <footer class="ours">
-    <p><b>Bulletin</b>, quotidien de pronostics sur le bitcoin et l'ether. Paraît chaque nuit à 2 h 30.
-      Directeur de la publication : Fripon. Rédaction : le conseil de classe, six votants.
-      Cours : Binance, clôtures à minuit UTC ; taux euro-dollar : Binance. Règle : version 2, gelée le 16 décembre 2026.
-      Hébergeur : Hostinger International Ltd., 61 Lordou Vironos, 6023 Larnaca, Chypre.
-      Bulletin est un jeu : rien ici n'est un conseil en investissement, le budget est fictif.
-      Code source : <a href="https://github.com/friponetgalopin/bulletin">github.com/friponetgalopin/bulletin</a>.</p>
+    <p class="ours-titre">Bulletin</p>
+    <p>Quotidien du bitcoin et de l'ether. Paraît chaque nuit à 2 h 30. Fondé le 16 décembre 2026.</p>
+    <dl>
+      <div><dt>Directeur de la publication</dt><dd>Fripon</dd></div>
+      <div><dt>Rédaction</dt><dd>le conseil de classe</dd></div>
+      <div><dt>Cours</dt><dd>Binance, clôtures à minuit UTC</dd></div>
+      <div><dt>Change euro-dollar</dt><dd>Binance</dd></div>
+      <div><dt>Règle</dt><dd>version 2, gelée le 16 décembre 2026</dd></div>
+      <div><dt>Hébergeur</dt><dd>Hostinger International Ltd., 61 Lordou Vironos, 6023 Larnaca, Chypre</dd></div>
+      <div><dt>Code source</dt><dd><a href="https://github.com/friponetgalopin/bulletin">github.com/friponetgalopin/bulletin</a></dd></div>
+    </dl>
+    <p class="it">Bulletin est un jeu. Rien ici n'est un conseil en investissement ; le budget est fictif.</p>
   </footer>
 </main>
 {% endblock %}
