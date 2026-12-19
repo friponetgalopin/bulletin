@@ -46,17 +46,17 @@ def test_numero_du_jour_et_verdict_d_hier(client, conn, note):
     )
     r = client.get("/")
     assert "<span>numéro</span> 2" in r.text and "Calme plat" in r.text
-    assert "<b>Bitcoin</b>" in r.text and 'tampon gagne">Gagné' in r.text  # pari +1 %, réel +2 % : plus près
+    assert "<b>Bitcoin</b>" in r.text and 'tampon gagne">gagné' in r.text  # pari +1 %, réel +2 % : plus près
     assert "+1,0\u00a0%" in r.text and "+2,0\u00a0%" in r.text
     assert (
-        "<span>Bulletin</span> <strong>2</strong>" in r.text
+        '<span>Bulletin</span> <strong class="chiffre">2</strong>' in r.text
         and "<span>Rien ne bouge</span> <strong>0</strong>" in r.text
     )
     assert 'class="f2"' in r.text  # la forme : hier, 2 paris sur 2
     assert "Visé 81\u00a0€, fini à 82\u00a0€." in r.text  # 101 $ et 102 $ à 0,8 € le dollar
     # aux clôtures d'hier (102 $ et 10,2 $ à 0,8) : 850 + 2 × 81,6 + 5 × 8,16 ; gardé : 500 € à 80 € et à 8 €
     assert "1\u202f054\u00a0€" in r.text and "il en vaudrait 1\u202f020\u00a0€" in r.text
-    assert "acheter 50\u00a0€ d'ether" in html.unescape(r.text)
+    assert "Acheter 50\u00a0€ d'ether" in html.unescape(r.text)
     assert client.get(f"/numero/{hier}").status_code == 200
     assert client.get("/numero/2001-01-01").status_code == 404
     assert client.get("/numero/pas-une-date").status_code == 404
@@ -80,6 +80,6 @@ def test_paris_ca_ne_bougera_pas(client, conn, note):
         conn.execute("INSERT INTO budget VALUES (?, 1000, 0, 0, '[]')", (j,))
     r = client.get("/")
     assert r.status_code == 200
-    assert "reste à <strong>" in r.text and '<span aria-hidden="true">=</span>' in r.text
-    assert 'tampon">Égalité' in r.text and "Hier <span>nul</span>" in r.text
+    assert '<span aria-hidden="true">=</span>' in r.text
+    assert 'tampon">égalité' in r.text and 'Hier <span class="chiffre">nul</span>' in r.text
     assert 'class="nul"' in r.text

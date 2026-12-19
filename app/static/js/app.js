@@ -15,20 +15,6 @@ document.addEventListener("alpine:init", () => {
       this.timer = setTimeout(() => (this.visible = false), 3500);
     },
   }));
-
-  // Onglets Bitcoin / Ether de la rubrique « Les courbes ».
-  Alpine.data("onglets", () => ({
-    choix: "BTC",
-    get btc() {
-      return this.choix === "BTC";
-    },
-    get eth() {
-      return this.choix === "ETH";
-    },
-    montrer(event) {
-      this.choix = event.currentTarget.dataset.crypto;
-    },
-  }));
 });
 
 // Erreurs HTMX → toast (le serveur renvoie un texte court pour les requêtes HTMX en erreur).

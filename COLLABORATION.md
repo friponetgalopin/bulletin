@@ -256,3 +256,15 @@ Format d'une entrée :
   tampon « Égalité » ; le score d'hier vaut « 1/1 » s'il y a une égalité, « nul » s'il y en a deux ; la forme
   marque ce cas d'une case grise. « x voix sur 6 ». Les barres de « Hier » ont une échelle d'au moins ±1 %, pour
   qu'un mouvement de 0,2 % ne remplisse pas le dessin. `pct_fr` n'écrit plus de signe devant 0,0 %.
+
+## 2026-12-19 — Refonte de la forme, première passe
+
+Fripon valide le fond et veut un vrai journal, à la fois traditionnel et moderne. Ses choix sur la maquette :
+l'essentiel en bandeau puis le journal, un ton de quotidien du soir, les votants appelés « le conseil de classe »
+avec un surnom selon leur horizon, des courbes à la gravure, des rubriques en serif gras violet, le violet réservé
+aux chiffres du jour. Aucun des 16 articles proposés n'est retiré, et rien n'est retiré du pied de page.
+Première passe sur la branche, sans mise en ligne : la grille, trois styles (titre en Anton, rubrique en serif
+gras violet, texte en serif), le bandeau, la une en colonnes, les courbes hachurées sans onglets, l'ours.
+Les onglets des courbes sont supprimés : on ne clique plus que sur les anciens numéros.
+Reste la banque de textes (articles, conseil de classe, avis de la rédaction), à relire avant de la coder.
+
