@@ -40,6 +40,8 @@ def prix(jours: list[str], closes: list[float], paris: dict[str, float], pari: f
         "pari": (x(len(eur)), y(pari * taux)),
         "haut": max(eur),
         "bas": min(eur),
+        "y_haut": y(max(eur)),
+        "y_bas": y(min(eur)),
     }
 
 
@@ -57,6 +59,7 @@ def budget(valeurs: list[float], garde: list[float]) -> dict | None:
         "garde": " ".join(f"{x(i)},{y(v)}" for i, v in enumerate(garde)),
         "fin_bulletin": (x(len(valeurs) - 1), y(valeurs[-1])),
         "fin_garde": (x(len(garde) - 1), y(garde[-1])),
+        "y_depart": y(valeurs[0]),
     }
 
 

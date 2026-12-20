@@ -168,10 +168,18 @@ préférences de Fripon, ses demandes sur ce projet, et les choix de la rédacti
 - Un à trois mots, sans verbe : « Hier », « Ce soir », « Le prono ».
 - Les intitulés de rubrique sont stables d'un numéro à l'autre : le lecteur les retrouve à la même place.
 
-### Les légendes
+### Les légendes et les clés
 
-- Pas de légende qui explique la lecture d'un dessin : l'article qui l'accompagne s'en charge. Une légende de
-  dessin se limite au titre court et au chiffre du jour (« Bitcoin, trente jours. Ce soir : 40 996 € »).
+- Chaque dessin a un titre court qui dit ce qu'il montre et en quelle unité (« Trente jours de cours, en euros, et
+  les paris du conseil »), ses repères chiffrés (plus haut, plus bas, départ, arrivée) et ses bornes de temps.
+- Une clé sous le dessin dit ce que veut dire chaque signe, avec le signe lui-même : un trait, un cercle, un carré,
+  et quelques mots. Pas de phrase de mode d'emploi.
+- Le chiffre du jour sur un dessin est le seul en violet.
+
+### Les fins d'article
+
+- Chaque article signé ou rédigé (une, hier, éditorial, placement, portrait, méthode, sources) finit par un ■ collé
+  au dernier mot. Pas les brèves ni les encadrés courts.
 
 ### L'ours
 

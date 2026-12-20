@@ -6,6 +6,7 @@
 {% macro verdict(note) -%}{% if note.gagne %}gagné{% elif note.gagne == false %}perdu{% else %}égalité{% endif %}{%- endmacro %}
 {% macro ordre(o) -%}{{ o.action }} {{ o.montant|euros }} {{ de[o.crypto] }}{%- endmacro %}
 {% macro picto(haut) -%}<svg class="picto" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ 'M2.5 9.5L9.5 2.5M4 2.5H9.5V8' if haut else 'M2.5 2.5L9.5 9.5M9.5 4V9.5H4' }}"/></svg>{%- endmacro %}
+{% macro fin() %}<span class="fin" aria-hidden="true">■</span>{% endmacro %}
 {% macro fleche(v) -%}{% set fixe = (v * 1000)|round|int == 0 %}{% if fixe %}<span aria-hidden="true">=</span>{% else %}{{ picto(v > 0) }}{% endif %}
   <span class="visually-hidden">{{ "stable" if fixe else "en hausse de" if v > 0 else "en baisse de" }}</span> <span aria-hidden="true">{{ v|pct_fr(not fixe) }}</span><span class="visually-hidden">{{ v|pct_fr }}</span>{%- endmacro %}
 
@@ -49,10 +50,11 @@
     <p class="chapo">{{ r.chapo if r else n.chapeau }}</p>
     <p class="signe">Par le conseil de classe</p>
     {% if r %}
-    <div class="cols">{% for para in r.une %}<p{% if loop.first %} class="lettrine"{% endif %}>{{ para }}</p>{% endfor %}<p class="fin" aria-hidden="true">■</p></div>
+    <div class="cols">{% for para in r.une %}<p{% if loop.first %} class="lettrine"{% endif %}>{{ para }}{% if loop.last %}{{ fin() }}{% endif %}</p>{% endfor %}</div>
     {% endif %}
     {% if n.courbes %}
     <figure class="gravure">
+      <p class="cle-titre">Trente jours de cours, en euros, et les paris du conseil</p>
       <div class="duo">
       {% for s, c in n.courbes.items() if c %}
         <div>
@@ -61,14 +63,24 @@
             <polygon points="{{ c.aire }}" class="aire"/>
             <polyline points="{{ c.points }}" class="trace"/>
             <line x1="0" x2="{{ c.largeur }}" y1="{{ c.sol }}" y2="{{ c.sol }}" class="sol"/>
+            <line x1="0" x2="{{ c.largeur }}" y1="{{ c.y_haut }}" y2="{{ c.y_haut }}" class="repere"/>
+            <line x1="0" x2="{{ c.largeur }}" y1="{{ c.y_bas }}" y2="{{ c.y_bas }}" class="repere"/>
             {% for x, y in c.paris %}<circle cx="{{ x }}" cy="{{ y }}" r="5" class="passe"/>{% endfor %}
             <line x1="{{ c.dernier[0] }}" y1="{{ c.dernier[1] }}" x2="{{ c.pari[0] }}" y2="{{ c.pari[1] }}" class="vers"/>
             <circle cx="{{ c.pari[0] }}" cy="{{ c.pari[1] }}" r="9" class="pari"/>
+            <text x="0" y="{{ c.y_haut + 22 }}" class="grad">{{ c.haut|euros }}</text>
+            <text x="0" y="{{ c.y_bas - 6 }}" class="grad">{{ c.bas|euros }}</text>
           </svg>
-          <p><b>{{ noms[s] }}</b>, trente jours. Ce soir : <b class="vi">{{ c.ce_soir|euros }}</b>.</p>
+          <p class="axe"><span>il y a 30 jours</span><span>ce soir</span></p>
+          <p><b>{{ noms[s] }}</b>. Ce soir : <b class="vi">{{ c.ce_soir|euros }}</b>.</p>
         </div>
       {% endfor %}
       </div>
+      <ul class="cle">
+        <li><svg viewBox="0 0 24 12" aria-hidden="true"><line x1="0" x2="24" y1="6" y2="6" class="trace"/></svg>la clôture de chaque jour</li>
+        <li><svg viewBox="0 0 24 12" aria-hidden="true"><circle cx="12" cy="6" r="4" class="passe"/></svg>le pari du conseil pour ce jour-là</li>
+        <li><svg viewBox="0 0 24 12" aria-hidden="true"><circle cx="12" cy="6" r="5" class="pari"/></svg>le pari de ce soir</li>
+      </ul>
     </figure>
     {% endif %}
   </article>
@@ -95,7 +107,7 @@
     {% if r and r.hier %}
     <h3 id="r-hier" class="t2">{{ r.hier.titre }}</h3>
     <p class="chapo petit">{{ r.hier.sous_titre }} Bulletin <span class="vi">{{ n.hier.resultat.gagnes }}</span>, Rien ne bouge {{ n.hier.resultat.joues - n.hier.resultat.gagnes }}.</p>
-    <div class="cols"><p>{{ r.hier.recit }}</p></div>
+    <div class="cols"><p>{{ r.hier.recit }}{{ fin() }}</p></div>
     {% else %}<h3 id="r-hier" class="t2">Hier <span class="vi">{{ score(n.hier.resultat) }}</span></h3>{% endif %}
     <div class="duo barres-duo">
     {% for l in n.hier.lignes if l.note %}{% set b = n.barres[l.symbole] %}
@@ -127,10 +139,16 @@
       <p class="rub" id="r-score">Le classement</p>
       <p class="score"><span>Bulletin</span> <b class="vi">{{ bilan.gagnes }}</b> <i>contre</i> <b>{{ bilan.joues - bilan.gagnes }}</b> <span>Rien ne bouge</span></p>
       {% if n.forme %}
-      <p class="it petit">La forme, du plus récent au plus ancien :</p>
+      <p class="it petit">Les {{ n.forme|length }} derniers soirs, d'hier à gauche au plus ancien à droite :</p>
       <ol class="forme">
         {% for f in n.forme %}<li class="{{ 'f' ~ (2 * f.gagnes / f.joues)|round|int if f.joues else 'nul' }}"><span class="visually-hidden">{{ score(f) }}</span></li>{% endfor %}
       </ol>
+      <ul class="cle cle-forme">
+        <li><i class="f2"></i>deux paris gagnés</li>
+        <li><i class="f1"></i>un sur deux</li>
+        <li><i class="f0"></i>aucun</li>
+        <li><i class="nul"></i>pas de pari joué</li>
+      </ul>
       {% endif %}
       <p class="it petit">Paris comptés depuis le {{ n.depuis|jour_fr }}.</p>
     </section>
@@ -149,7 +167,7 @@
   <section class="avis" aria-labelledby="r-avis">
     <p class="rub">L'avis de la rédaction</p>
     <h3 id="r-avis">{{ r.avis.titre }}</h3>
-    <div class="cols it">{% for para in r.avis.paras %}<p>{{ para }}</p>{% endfor %}<p class="signe">La rédaction</p></div>
+    <div class="cols it">{% for para in r.avis.paras %}<p>{{ para }}{% if loop.last %}{{ fin() }}{% endif %}</p>{% endfor %}<p class="signe">La rédaction</p></div>
   </section>
   {% endif %}
 
@@ -165,16 +183,26 @@
       {% elif p.places.BTC < 1 and p.places.ETH < 1 %}Tout reste en caisse, {{ p.caisse|euros }}.
       {% else %}Rien ne change : {{ p.places.BTC|euros }} en bitcoin, {{ p.places.ETH|euros }} en ether, {{ p.caisse|euros }} en caisse.{% endif %}
       {% if p.derniere %}La dernière opération remonte au {{ p.derniere.jour|jour_fr }} :
-        {% for o in p.derniere.ordres %}{{ ordre(o) }}{{ ", " if not loop.last else "." }}{% endfor %}{% endif %}</p>
+        {% for o in p.derniere.ordres %}{{ ordre(o) }}{{ ", " if not loop.last else "." }}{% endfor %}{% endif %}{{ fin() }}</p>
     </div>
     {% if p.courbe %}{% set c = p.courbe %}
-    <figure class="gravure">
+    <figure class="gravure budget">
+      <p class="cle-titre">Le budget fictif depuis le {{ p.debut|jour_fr }}, en euros</p>
       <svg viewBox="0 0 {{ c.largeur }} {{ c.hauteur }}" role="img" aria-label="Le budget de Bulletin, {{ p.valeur|euros }}, face au même départ acheté moitié-moitié puis gardé, {{ p.garde|euros }}">
         <polygon points="{{ c.aire }}" class="aire"/>
         <polyline points="{{ c.garde }}" class="garde"/>
         <polyline points="{{ c.bulletin }}" class="trace"/>
         <line x1="0" x2="{{ c.largeur }}" y1="{{ c.sol }}" y2="{{ c.sol }}" class="sol"/>
+        <line x1="0" x2="{{ c.largeur }}" y1="{{ c.y_depart }}" y2="{{ c.y_depart }}" class="repere"/>
+        <text x="0" y="{{ c.y_depart + 13 }}" class="grad">{{ p.depart|euros }} au départ</text>
+        <text x="{{ c.largeur }}" y="{{ c.fin_bulletin[1] - 7 }}" class="grad bout vi">{{ p.valeur|euros }}</text>
+        <text x="{{ c.largeur }}" y="{{ c.fin_garde[1] + 16 }}" class="grad bout">{{ p.garde|euros }}</text>
       </svg>
+      <p class="axe"><span>{{ p.debut|jour_fr }}</span><span>ce matin</span></p>
+      <ul class="cle">
+        <li><svg viewBox="0 0 24 12" aria-hidden="true"><line x1="0" x2="24" y1="6" y2="6" class="trace"/></svg>le budget de Bulletin, placé selon le conseil</li>
+        <li><svg viewBox="0 0 24 12" aria-hidden="true"><line x1="0" x2="24" y1="6" y2="6" class="garde"/></svg>le même départ, acheté moitié-moitié puis gardé</li>
+      </ul>
     </figure>
     {% endif %}
   </section>
@@ -186,7 +214,7 @@
       <p class="rub">Portrait</p>
       <h3 id="r-portrait">{{ r.portrait.nom }}</h3>
       <p class="it soustitre">{{ r.portrait.horizon }}</p>
-      <p class="just">{{ r.portrait.texte }}</p>
+      <p class="just">{{ r.portrait.texte }}{{ fin() }}</p>
     </section>
     <section>
       {% if n.meteo %}{% set m = n.meteo %}
@@ -205,9 +233,9 @@
   <section class="methode" aria-labelledby="r-methode">
     <p class="rub">La méthode</p>
     <h3 id="r-methode">Comment Bulletin parie</h3>
-    <div class="cols">{% for para in r.methode %}<p{% if loop.first %} class="lettrine"{% endif %}>{{ para }}</p>{% endfor %}</div>
+    <div class="cols">{% for para in r.methode %}<p{% if loop.first %} class="lettrine"{% endif %}>{{ para }}{% if loop.last %}{{ fin() }}{% endif %}</p>{% endfor %}</div>
     <h3 class="t3">Nos votants ont des lettres</h3>
-    <div class="cols">{% for para in r.sources %}<p>{{ para }}</p>{% endfor %}</div>
+    <div class="cols">{% for para in r.sources %}<p>{{ para }}{% if loop.last %}{{ fin() }}{% endif %}</p>{% endfor %}</div>
   </section>
 
   <div class="deux">

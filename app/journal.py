@@ -50,6 +50,7 @@ def placement(conn: sqlite3.Connection, jour: str, depart: float) -> dict | None
         "caisse": b["caisse"],
         "garde": garde[-1],
         "depart": depart,
+        "debut": rows[0]["jour"],
         "derniere": {"jour": derniere["jour"], "ordres": json.loads(derniere["ordres"])} if derniere else None,
         "courbe": courbes.budget(valeurs, garde),
     }
