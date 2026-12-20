@@ -18,3 +18,9 @@ name = "jour"
 on = "*-*-* 02,08:30:00"
 run = "jour"
 
+# Édition d'essai pour la revue de Galopin (/essai, base à part) : les 30 dernières nuits rejouées, refaites chaque
+# nuit après le vrai numéro. À retirer avec la route après la revue.
+[[timer]]
+name = "essai"
+on = "*-*-* 03:00:00"
+run = "essai"

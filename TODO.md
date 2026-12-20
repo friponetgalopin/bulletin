@@ -34,7 +34,8 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 - [x] [S] Tâche quotidienne `uv run bulletin jour` : prix du jour et pari du jour ; la note se calcule à l'affichage — origine : pitch
 - [x] [S] Consigne quotidienne et budget fictif dans la tâche, une fois la règle de consigne choisie — origine : pitch
 - [x] [XS] Retirer le timer « essai » de stack.toml (lancé une fois le 16 décembre à 16 h 30) — origine : Fripon
-- [x] [XS] Retirer l'édition d'essai après la revue : route /essai, commande `essai`, timer « essai » — origine : Fripon
+- [x] [XS] Retirer l'édition d'essai après la revue : route /essai, commande `essai`, timer « essai »
+- [ ] [XS] Retirer de nouveau l'édition d'essai après la revue de Galopin (route, commande, timer, fichier sur le VPS) — origine : Fripon, 20 décembre — origine : Fripon
 - [x] [S] Courbe du budget fictif face à « acheter au départ et garder » (rubrique « Les courbes ») — origine : pitch
 - [x] [S] Revue du 16/12 : violet d'encre à la place du rouge, prono en bandeau de cotes avec flèches, rubrique « Les courbes » (prix sur 30 jours avec les paris, budget contre « garder »), placement en colonnes avec l'ordre du jour encadré, brèves tirées des chiffres — origine : Fripon
 - [x] [M] En-tête du journal : le pavé violet (N2), titre en blanc et numéro en gros — origine : Fripon

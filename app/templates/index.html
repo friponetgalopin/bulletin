@@ -20,7 +20,7 @@
       <p>{{ r.hier.sous_titre if r and r.hier else "" }}</p>
       {% elif n %}<p class="petit">Hier</p><p class="gros">N° 1</p><p>Premier pari</p>{% endif %}
     </div>
-    <h1><a href="/">Bulletin</a></h1>
+    <h1><a href="{{ base }}/">Bulletin</a></h1>
     <div class="oreille droite">
       {% if n %}<p class="petit">Ce soir</p><p class="gros">{{ fleche(btc.valeur / btc.veille - 1) }}</p>
       <p>le bitcoin</p>{% endif %}
@@ -221,11 +221,11 @@
     <p class="rub" id="r-anciens">Les anciens numéros</p>
     <ol class="anciens">
       {% for e in n.anciens %}
-      <li><a href="/numero/{{ e.jour }}"><b>N° {{ n.numero - loop.index }}</b> {{ e.titre }}</a>
+      <li><a href="{{ base }}/numero/{{ e.jour }}"><b>N° {{ n.numero - loop.index }}</b> {{ e.titre }}</a>
         {% if e.resultat %}<span class="vi">{{ score(e.resultat) }}</span>{% endif %}</li>
       {% endfor %}
     </ol>
-    {% if n.suivant %}<p class="suivant"><a href="/numero/{{ n.suivant }}">Numéro suivant</a></p>{% endif %}
+    {% if n.suivant %}<p class="suivant"><a href="{{ base }}/numero/{{ n.suivant }}">Numéro suivant</a></p>{% endif %}
   </section>
   {% endif %}
   {% endif %}
