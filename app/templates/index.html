@@ -5,8 +5,9 @@
 {% macro score(r) -%}{% if r.joues %}{{ r.gagnes }}/{{ r.joues }}{% else %}nul{% endif %}{%- endmacro %}
 {% macro verdict(note) -%}{% if note.gagne %}gagné{% elif note.gagne == false %}perdu{% else %}égalité{% endif %}{%- endmacro %}
 {% macro ordre(o) -%}{{ o.action }} {{ o.montant|euros }} {{ de[o.crypto] }}{%- endmacro %}
-{% macro fleche(v) -%}{% set fixe = (v * 1000)|round|int == 0 %}<span aria-hidden="true">{{ "=" if fixe else "▲" if v > 0 else "▼" }}</span>
-  <span class="visually-hidden">{{ "stable" if fixe else "en hausse de" if v > 0 else "en baisse de" }}</span> {{ v|pct_fr }}{%- endmacro %}
+{% macro picto(haut) -%}<svg class="picto" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ 'M6 10.5V1.5M2.5 5L6 1.5L9.5 5' if haut else 'M6 1.5V10.5M2.5 7L6 10.5L9.5 7' }}"/></svg>{%- endmacro %}
+{% macro fleche(v) -%}{% set fixe = (v * 1000)|round|int == 0 %}{% if fixe %}<span aria-hidden="true">=</span>{% else %}{{ picto(v > 0) }}{% endif %}
+  <span class="visually-hidden">{{ "stable" if fixe else "en hausse de" if v > 0 else "en baisse de" }}</span> <span aria-hidden="true">{{ v|pct_fr(not fixe) }}</span><span class="visually-hidden">{{ v|pct_fr }}</span>{%- endmacro %}
 
 {% block body %}
 <main class="journal" lang="fr">
@@ -81,7 +82,7 @@
       <thead><tr><th scope="col">Membre</th><th scope="col">Regarde</th><th scope="col">BTC</th><th scope="col">ETH</th></tr></thead>
       <tbody>{% for nom, horizon, vb, ve in r.pv.lignes %}
         <tr><th scope="row">{{ nom[0]|upper }}{{ nom[1:] }}</th><td>{{ horizon }}</td>
-          {% for v in [vb, ve] %}<td class="vote"><span aria-hidden="true">{{ "▲" if v > 0 else "▼" }}</span><span class="visually-hidden">{{ "hausse" if v > 0 else "baisse" }}</span></td>{% endfor %}</tr>{% endfor %}
+          {% for v in [vb, ve] %}<td class="vote">{{ picto(v > 0) }}<span class="visually-hidden">{{ "hausse" if v > 0 else "baisse" }}</span></td>{% endfor %}</tr>{% endfor %}
       </tbody>
     </table>
     <p class="it">{% for d in r.pv.decisions %}{{ d }} {% endfor %}La séance est levée à 2 h 31.</p>
