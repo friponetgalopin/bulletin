@@ -18,8 +18,3 @@ name = "jour"
 on = "*-*-* 02,08:30:00"
 run = "jour"
 
-# Édition d'essai du 16 décembre pour la revue de Fripon (/essai, base à part). À retirer avec la route.
-[[timer]]
-name = "essai"
-on = "2026-12-16 16:50:00"
-run = "essai"

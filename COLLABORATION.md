@@ -294,3 +294,16 @@ la Doyenne (moyenne 200 jours), la Sage (année).
 - La Pressée affiche « la semaine du bitcoin » : elle vote sur le bitcoin pour les deux cryptos.
 - Météo : mots de bulletin météo (Temps très calme, Temps calme, Temps de saison, Vent fort, Gros temps).
 - Légendes explicatives des gravures retirées. Rien sur `main` tant que la banque n'est pas relue.
+
+## 2026-12-20 — Clôture de la semaine de construction
+
+- En ligne sur https://bulletin.ebgn.fr (refonte « Le Soir » et banque de textes, déployées le 20 décembre).
+  Un numéro par nuit à 2 h 30 (rattrapage à 8 h 30), règle version 2 gelée depuis le 16 décembre.
+- Le déploiement du 20 a d'abord échoué : le secret d'organisation VPS_SSH_KEY n'arrivait plus au dépôt.
+  Fripon l'a réparé, le déploiement relancé est passé.
+- Édition d'essai retirée (route /essai, commande, timer). Le fichier data/essai.sqlite3 reste sur le VPS : à
+  supprimer à la main (TODO).
+- Banque contrôlée par un script contre les règles mesurables de REDACTION.md : dix textes corrigés. Les règles
+  de fond (ne rien prédire, ne pas inventer de cause, pas de conseil) n'ont été vérifiées qu'à la relecture.
+- Pour la semaine de revue : lire le journal chaque matin sur téléphone et noter dans REVIEW.md ce qui gêne, ce
+  qui manque, et les textes qui sonnent faux (citer la manchette ou la phrase).

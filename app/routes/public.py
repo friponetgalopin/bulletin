@@ -25,31 +25,7 @@ def ancien_numero(jour: str, request: Request, conn: sqlite3.Connection = Depend
     return _page(request, conn, jour)
 
 
-# raccourci : édition d'essai du 16 décembre pour la revue de Fripon (base à part, `uv run bulletin essai`), à retirer
-def _essai():
-    essai = config.DATA_DIR / "essai.sqlite3"
-    if not essai.exists():
-        raise HTTPException(404)
-    conn = db.connect(essai)
-    try:
-        yield conn
-    finally:
-        conn.close()
-
-
-@router.get("/essai")
-def une_essai(request: Request, conn: sqlite3.Connection = Depends(_essai)):
-    return _page(request, conn, None, "/essai")
-
-
-@router.get("/essai/numero/{jour}")
-def ancien_numero_essai(jour: str, request: Request, conn: sqlite3.Connection = Depends(_essai)):
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", jour):
-        raise HTTPException(404)
-    return _page(request, conn, jour, "/essai")
-
-
-def _page(request: Request, conn: sqlite3.Connection, jour: str | None, base: str = ""):
+def _page(request: Request, conn: sqlite3.Connection, jour: str | None):
     n = journal.numero(conn, jour)
     if n is None and jour is not None:
         raise HTTPException(404)
@@ -60,4 +36,4 @@ def _page(request: Request, conn: sqlite3.Connection, jour: str | None, base: st
         bilan = note.bilan(n["notes"])
     en_retard = jour is None and n is not None and n["jour"] < datetime.now(UTC).date().isoformat()
     matin = datetime.now(config.TZ).hour < 9
-    return render(request, "index.html", n=n, bilan=bilan, en_retard=en_retard, matin=matin, base=base)
+    return render(request, "index.html", n=n, bilan=bilan, en_retard=en_retard, matin=matin)
