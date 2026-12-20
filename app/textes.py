@@ -11,9 +11,9 @@ MEMBRES = [
         "la semaine du bitcoin",
         [
             "Elle ne regarde que les sept derniers jours, et seulement ceux du bitcoin. Si le bitcoin a monté depuis "
-            "une semaine, elle vote la hausse, pour lui comme pour l'ether. On lui reproche de changer d'avis toutes les "
-            "semaines ; elle répond qu'elle, au moins, en a un. Sa méthode vient de Yukun Liu et Aleh Tsyvinski, qui "
-            "ont montré en 2021 qu'une bonne semaine du bitcoin en annonce plus souvent une autre.",
+            "une semaine, elle vote la hausse, pour lui comme pour l'ether. On lui reproche de changer d'avis toutes "
+            "les semaines ; elle répond qu'elle, au moins, en a un. Sa méthode vient de Yukun Liu et Aleh "
+            "Tsyvinski, qui ont montré en 2021 qu'une bonne semaine du bitcoin en annonce plus souvent une autre.",
             "Sept jours, c'est l'horizon le plus court du conseil. La Pressée relève où était le bitcoin une semaine "
             "plus tôt et vote dans le même sens, pour les deux cryptos : elle tient l'aîné pour le baromètre des "
             "deux. C'est la plus prompte à changer d'avis. Liu et Tsyvinski l'ont mesuré en 2021 dans la Review of "
