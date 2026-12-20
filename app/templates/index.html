@@ -5,7 +5,7 @@
 {% macro score(r) -%}{% if r.joues %}{{ r.gagnes }}/{{ r.joues }}{% else %}nul{% endif %}{%- endmacro %}
 {% macro verdict(note) -%}{% if note.gagne %}gagné{% elif note.gagne == false %}perdu{% else %}égalité{% endif %}{%- endmacro %}
 {% macro ordre(o) -%}{{ o.action }} {{ o.montant|euros }} {{ de[o.crypto] }}{%- endmacro %}
-{% macro picto(haut) -%}<svg class="picto" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ 'M6 10.5V1.5M2.5 5L6 1.5L9.5 5' if haut else 'M6 1.5V10.5M2.5 7L6 10.5L9.5 7' }}"/></svg>{%- endmacro %}
+{% macro picto(haut) -%}<svg class="picto" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ 'M2.5 9.5L9.5 2.5M4 2.5H9.5V8' if haut else 'M2.5 2.5L9.5 9.5M9.5 4V9.5H4' }}"/></svg>{%- endmacro %}
 {% macro fleche(v) -%}{% set fixe = (v * 1000)|round|int == 0 %}{% if fixe %}<span aria-hidden="true">=</span>{% else %}{{ picto(v > 0) }}{% endif %}
   <span class="visually-hidden">{{ "stable" if fixe else "en hausse de" if v > 0 else "en baisse de" }}</span> <span aria-hidden="true">{{ v|pct_fr(not fixe) }}</span><span class="visually-hidden">{{ v|pct_fr }}</span>{%- endmacro %}
 
