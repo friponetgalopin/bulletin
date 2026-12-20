@@ -127,8 +127,8 @@ AVIS = {
             "Sortir à temps",
             "Le budget de Bulletin vaut {v} ; celui qui aurait tout acheté au départ et attendu, {g}. L'écart ne doit "
             "rien au flair. Quand le conseil vote la baisse, le budget sort du marché.",
-            "L'inverse arrivera. Un marché qui repart sans prévenir laisse le budget en caisse pendant que le cours "
-            "monte. C'est le prix de la prudence.",
+            "L'inverse arrive aussi. Un marché qui repart sans prévenir laisse le budget en caisse pendant que le "
+            "cours monte. C'est le prix de la prudence.",
         ),
         (
             "L'avance du budget",

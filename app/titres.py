@@ -104,7 +104,7 @@ TITRES = {
         "Les frères ennemis",
         "L'un monte, l'autre pas",
         "Chacun pour soi",
-        "Le bitcoin et l'ether ne se parlent plus",
+        "Le bitcoin et l'ether brouillés",
         "Grand écart",
         "Ça tire à hue et à dia",
         "Pas sur la même longueur d'onde",
@@ -133,7 +133,7 @@ TITRES = {
         "Les {seuil}, c'est fini ?",
         "Le bitcoin lâche les {seuil}",
         "Les {seuil} cèdent",
-        "Le conseil voit le bitcoin sous les {seuil}",
+        "Le bitcoin vu sous les {seuil}",
     ],
     "seuil_hausse": [
         "Cap sur les {seuil}",

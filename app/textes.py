@@ -10,8 +10,8 @@ MEMBRES = [
         "elle",
         "la semaine du bitcoin",
         [
-            "Elle ne regarde que les sept derniers jours, et seulement ceux du bitcoin. Le bitcoin a monté depuis une "
-            "semaine ? Elle vote la hausse, pour lui comme pour l'ether. On lui reproche de changer d'avis toutes les "
+            "Elle ne regarde que les sept derniers jours, et seulement ceux du bitcoin. Si le bitcoin a monté depuis "
+            "une semaine, elle vote la hausse, pour lui comme pour l'ether. On lui reproche de changer d'avis toutes les "
             "semaines ; elle répond qu'elle, au moins, en a un. Sa méthode vient de Yukun Liu et Aleh Tsyvinski, qui "
             "ont montré en 2021 qu'une bonne semaine du bitcoin en annonce plus souvent une autre.",
             "Sept jours, c'est l'horizon le plus court du conseil. La Pressée relève où était le bitcoin une semaine "
@@ -25,8 +25,8 @@ MEMBRES = [
         "elle",
         "le mois",
         [
-            "Elle compare le cours du jour à celui d'il y a trente jours. Plus haut : hausse. Plus bas : baisse. Rien "
-            "d'autre. Au conseil, c'est elle qu'on écoute quand la Pressée et la Doyenne se disputent, parce qu'elle "
+            "Elle compare le cours du jour à celui d'il y a trente jours et vote dans le sens de l'écart, sans rien "
+            "regarder d'autre. Au conseil, c'est elle qu'on écoute quand la Pressée et la Doyenne se disputent. Elle "
             "se tient entre les deux, assez près pour sentir le marché, assez loin pour ne pas s'affoler d'une "
             "séance.",
             "Trente jours, ni plus ni moins. La Déléguée compare la clôture d'hier à celle d'il y a un mois et vote "
@@ -39,11 +39,11 @@ MEMBRES = [
         "il",
         "le trimestre",
         [
-            "Arrivé le 16 décembre 2026, c'est le benjamin du conseil. Il compare le cours à celui d'il y a "
+            "Arrivé le 16 décembre 2026, c'est le benjamin du conseil, et il compare le cours à celui d'il y a "
             "quatre-vingt-dix jours. On l'a fait entrer pour une raison simple. À six, le conseil peut se partager "
             "à trois contre trois, et Bulletin peut alors parier que rien ne bougera. Son horizon vient des travaux "
             "de Moskowitz, Ooi et Pedersen sur la tendance, qui court de un à douze mois.",
-            "Il compte en trimestres. Quatre-vingt-dix jours en arrière, le Saisonnier relève la clôture et la "
+            "Il compte en trimestres : quatre-vingt-dix jours en arrière, le Saisonnier relève la clôture et la "
             "compare à celle d'hier. Plus haut, hausse ; plus bas, baisse. Il a l'âge du N° 1 : la règle l'a fait "
             "entrer le 16 décembre, pour que le conseil compte six voix et puisse se partager. Il siège entre les "
             "rapides et les lents.",
@@ -56,8 +56,8 @@ MEMBRES = [
         [
             "Il ne regarde pas une date mais une moyenne, celle des cinquante dernières clôtures. Le cours passe "
             "au-dessus, il vote la hausse ; en dessous, la baisse. Les chartistes appellent ça une moyenne mobile et "
-            "s'en servent depuis des décennies. Andrew Detzel et ses coauteurs l'ont testée sur le bitcoin en 2021. "
-            "Elle y aide à prévoir les rendements au jour le jour.",
+            "s'en servent depuis des décennies. Andrew Detzel et ses coauteurs l'ont testée sur le bitcoin en 2021, où "
+            "elle aide à prévoir les rendements au jour le jour.",
             "Le Surveillant ne garde pas en mémoire un jour précis, mais cinquante. Il en fait la moyenne et regarde "
             "si le cours d'hier passe au-dessus ou au-dessous. Les chartistes tracent cette ligne sur leurs graphiques "
             "depuis des décennies. Detzel et ses coauteurs ont montré en 2021 que, sur le bitcoin, l'écart entre le "
@@ -71,7 +71,7 @@ MEMBRES = [
         [
             "Elle compare le cours à la moyenne de ses deux cents dernières clôtures, la plus citée des salles de "
             "marché. Au-dessus, elle vote la hausse ; au-dessous, la baisse. Elle bouge lentement et a la mémoire "
-            "longue. Quand elle change d'avis, la tendance a changé depuis des mois. La méthode a été mise à "
+            "longue : quand elle change d'avis, la tendance a changé depuis des mois. La méthode a été mise à "
             "l'épreuve en 1992 par Brock, Lakonishok et LeBaron, sur près d'un siècle de Dow Jones.",
             "Deux cents clôtures, presque sept mois de cours : la Doyenne a la moyenne la plus longue du conseil. "
             "Quand le bitcoin passe au-dessus, elle vote la hausse et ne s'en dédit pas de sitôt. Brock, Lakonishok "
@@ -87,7 +87,7 @@ MEMBRES = [
             "Elle compare au même jour de l'an dernier, et à rien d'autre. Les krachs d'une semaine ne la touchent "
             "pas, les envolées d'un mois non plus. C'est la voix la plus lente du conseil, et la plus têtue. "
             "Moskowitz, Ooi et Pedersen ont montré en 2012, sur cinquante-huit marchés, que le sens des douze derniers "
-            "mois tend à se prolonger. Elle en a fait sa règle.",
+            "mois tend à se prolonger ; elle en a fait sa règle.",
             "Un an, c'est sa seule mesure. La Sage compare la clôture d'hier à celle du même jour l'an passé. Il faut "
             "des mois pour la faire changer d'avis, et il lui arrive de voter seule contre les cinq autres. Moskowitz, "
             "Ooi et Pedersen ont fait des douze derniers mois leur mesure de référence, dans le Journal of Financial "
