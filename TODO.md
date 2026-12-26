@@ -51,6 +51,7 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 ## Améliorations
 
+- [ ] [S] Règle v3 : la consigne n'agit qu'à partir d'une demi-voix d'écart (41,67 € sur 1 000 €), fini les ordres d'un euro à vote inchangé ; prête sur la branche claude/regle-v3, à intégrer en semaine de correction — origine : REVIEW.md, remarque de Fripon du 26 décembre
 - [ ] [XS] Supprimer data/essai.sqlite3 sur le VPS (plus lu par l'application) — origine : clôture
 - [ ] [XS] Paragraphe à lettrine : grands blancs entre les mots sur téléphone (justification dans une colonne étroite) — origine : captures du 19 décembre
 - [ ] [S] « Hier » : barres pari / réel trop petites sur téléphone — origine : captures du 19 décembre
