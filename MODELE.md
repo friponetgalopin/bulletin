@@ -329,10 +329,6 @@ et quelles données on accepte d'utiliser.
 En base, la règle à 6 voix porte la version « 2 » : le N° 1 du 16 décembre 2026 était déjà en ligne, parié avec 5 voix
 (version « 1 »). Son pari reste tel quel ; seul le commentaire du vote est recompté avec 6 voix à l'affichage.
 
-**Version 3, 26 décembre 2026** (Fripon) : le pari et le barème ne changent pas, seule la consigne change (seuil d'une
-demi-voix, ci-dessous). Le score continue donc sans repartir de zéro ; les paris enregistrés à partir de ce jour
-portent la version « 3 ».
-
 ### Le pari : un vote de 6 voix
 
 Chaque jour, pour chaque crypto, 6 voix votent hausse (+1) ou baisse (−1), à poids égal :
@@ -394,16 +390,7 @@ Un pari gagne s'il part dans le bon sens et que le prix bouge de plus de la moit
 Budget fictif de 1 000 €, partagé en deux moitiés, une par crypto. Chaque jour, la part de chaque moitié placée en
 crypto vaut le nombre de voix pour la hausse ÷ 6 (6 contre 0 : 100 % ; 4 contre 2 pour la hausse : 67 % ; 3 contre 3 :
 50 % ; 5 contre 1 pour la baisse : 17 %). La consigne achète ou vend ce qu'il faut pour revenir à cette part, au prix de la dernière
-clôture, mais seulement si l'écart atteint une demi-voix, soit 1/12 de la moitié (41,67 € sur 1 000 €). Exception :
-quand les 6 voix disent baisse, elle vend tout ce qui reste, dès 1 €. Le vote est calculé en dollars, le budget
-converti en euros au taux du jour.
-
-- *Pourquoi le seuil (v3).* En v2, tout écart d'au moins 1 € faisait un ordre : à vote inchangé, le seul
-  mouvement des prix déclenchait des ordres de 1 à 5 € presque chaque soir (Fripon, 26 décembre : « ça n'a aucun
-  sens »). Une demi-voix est la moitié du plus petit pas du vote : seul un changement de vote, ou une dérive des
-  prix aussi grande, fait un ordre. Mesure unique, en dollars, sans frais, 1ᵉʳ janvier → 25 décembre 2026 : 247 jours
-  avec un ordre en v2 dont 192 ordres sous 20 $, 133 jours en v3 et aucun sous 20 $ ; budget final 1 001 $ contre
-  998 $. Rien n'a été réglé dessus : le seuil vient du pas du vote, pas de cette mesure.
+clôture ; sous 1 €, elle ne dit rien. Le vote est calculé en dollars, le budget converti en euros au taux du jour.
 
 - *Pourquoi.* Fripon veut voir ce que la règle donnerait concrètement, avec des ordres presque chaque jour : le
   budget suit donc le même vote que le pari, et plus le vote est net, plus il est investi.
@@ -413,8 +400,7 @@ converti en euros au taux du jour.
   sens du vote (environ 30 ordres par an seulement) ; n'agir qu'à 4 contre 1 ou plus (6 changements par an et par
   crypto) ; l'action « échanger » ; des USDC affichés comme des euros (faux de l'écart euro-dollar).
 
-Indicatif, version 2 (ordres dès 1 €), en dollars (le taux euro n'est pas encore chargé), départ 1 000, rien réglé
-dessus :
+Indicatif, en dollars (le taux euro n'est pas encore chargé), départ 1 000, rien réglé dessus :
 
 | Période | Sans frais | Avec 0,99 % | Acheter 50/50 et garder | Jours avec un ordre |
 |---|---|---|---|---|

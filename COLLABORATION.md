@@ -307,13 +307,3 @@ la Doyenne (moyenne 200 jours), la Sage (année).
   de fond (ne rien prédire, ne pas inventer de cause, pas de conseil) n'ont été vérifiées qu'à la relecture.
 - Pour la semaine de revue : lire le journal chaque matin sur téléphone et noter dans REVIEW.md ce qui gêne, ce
   qui manque, et les textes qui sonnent faux (citer la manchette ou la phrase).
-
-## 2026-12-26 — Règle version 3 : plus de micro-ordres
-
-- Constat de Fripon : depuis le 22 décembre, le vote est à 5 contre 1 (la Pressée seule à la hausse), la consigne
-  vise 1/6 de chaque moitié (83,33 €) et passe chaque soir un ordre d'environ 1 € pour suivre les prix.
-- Version 3 (`app/regle.py`) : le pari et le barème ne changent pas, le score continue. La consigne n'agit que si
-  l'écart à la cible atteint une demi-voix (1/12 de la moitié, 41,67 € sur 1 000 €), sauf pour tout vendre quand
-  les 6 voix disent baisse. Détails et mesure dans MODELE.md §7.
-- Le budget en base n'est pas recalculé : les ordres passés en v2 restent tels quels, la v3 part des avoirs du
-  dernier numéro.
