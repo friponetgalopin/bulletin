@@ -100,11 +100,20 @@ def test_consigne_vend_d_abord_et_jamais_plus_que_les_avoirs(regle):
     assert apres["BTC"] == pytest.approx(0.0) and apres["BTC"] >= 0 and apres["caisse"] >= 0
 
 
-def test_consigne_rien_sous_un_euro(regle):
-    closes = {"BTC": _serie(400), "ETH": _serie(400, 10.0)}
+def test_consigne_rien_sous_une_demi_voix(regle):
+    closes = {"BTC": _serie(400), "ETH": _serie(400, 10.0)}  # tout monte : cible 500 € chacune
     p = {s: c[-1] for s, c in closes.items()}
-    avoirs = {"caisse": 0.6, "BTC": 499.7 / p["BTC"], "ETH": 499.7 / p["ETH"]}
+    avoirs = {"caisse": 80.0, "BTC": 460.0 / p["BTC"], "ETH": 460.0 / p["ETH"]}  # 40 € d'écart < 1 000 / 24
     assert regle.consigne(closes, avoirs) == []
+    avoirs = {"caisse": 90.0, "BTC": 455.0 / p["BTC"], "ETH": 455.0 / p["ETH"]}  # 45 € d'écart ≥ 41,67 €
+    assert [o["montant"] for o in regle.consigne(closes, avoirs)] == [45.0, 45.0]
+
+
+def test_consigne_sortie_complete_meme_petite(regle):
+    baisse = list(reversed(_serie(400)))  # tout baisse : cible 0 %
+    closes = {"BTC": baisse, "ETH": baisse}
+    avoirs = {"caisse": 980.0, "BTC": 20.0 / baisse[-1], "ETH": 0.5 / baisse[-1]}
+    assert regle.consigne(closes, avoirs) == [{"action": "vendre", "crypto": "BTC", "montant": 20.0}]
 
 
 def test_appliquer_avec_et_sans_frais(regle):

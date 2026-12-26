@@ -4,14 +4,17 @@ Chaque voix dit hausse (+1) ou baisse (−1). Le pari décale la dernière clôt
 est l'écart type des variations quotidiennes des 30 derniers jours ; à 3 contre 3, le pari est la dernière clôture
 (« ça ne bougera pas »). La consigne place dans chaque crypto la part
 de sa moitié du budget égale à la part des voix pour la hausse. Rien n'a été réglé sur le passé.
+
+Version 3 (26 décembre 2026) : le pari ne change pas ; la consigne n'agit que si la part placée s'écarte de sa
+cible d'au moins une demi-voix (1/12 de la moitié), au lieu de tout écart d'au moins 1 €.
 """
 
 from statistics import fmean, stdev
 
-VERSION = "2"  # « 1 » : 5 voix, seul le N° 1 du 16 décembre 2026 a été parié avec
+VERSION = "3"  # « 1 » : 5 voix, N° 1 du 16 décembre 2026 ; « 2 » : ordres dès 1 €, jusqu'au 26 décembre
 GELEE_LE = "2026-12-16"
 BUDGET_DEPART = 1000.0  # euros, en caisse au départ
-ORDRE_MIN = 1.0  # euro : en dessous, pas d'ordre
+ORDRE_MIN = 1.0  # euro : en dessous, même une sortie complète ne passe pas d'ordre
 HISTORIQUE_MIN = 366  # la voix la plus longue compare au prix d'il y a 365 jours
 
 
@@ -52,16 +55,19 @@ def parier(closes: dict[str, list[float]]) -> dict[str, float]:
 def consigne(closes: dict[str, list[float]], avoirs: dict[str, float], taux: float = 1.0) -> list[dict]:
     """avoirs = {"caisse": euros, "BTC": quantité, "ETH": quantité} ; taux = euros pour un dollar le jour de la
     dernière clôture (le vote reste calculé en dollars). Renvoie les ordres du jour, ventes d'abord, au plus un par
-    crypto : [{"action": "acheter" | "vendre", "crypto": "BTC", "montant": 42.1}] (en euros) ; [] = rien."""
+    crypto : [{"action": "acheter" | "vendre", "crypto": "BTC", "montant": 42.1}] (en euros) ; [] = rien.
+    Pas d'ordre sous une demi-voix d'écart, sauf pour sortir entièrement quand toutes les voix disent baisse."""
     prix = {s: closes[s][-1] * taux for s in ("BTC", "ETH")}
     moitie = (avoirs["caisse"] + sum(avoirs[s] * prix[s] for s in prix)) / 2
     ordres = []
     for s in prix:
         detenu = avoirs[s] * prix[s]
-        ecart = round(moitie * (sum(voix(closes, s)) + 6) / 12 - detenu, 2)  # cible : voix pour la hausse ÷ 6
-        if ecart >= ORDRE_MIN:
+        cible = moitie * (sum(voix(closes, s)) + 6) / 12  # voix pour la hausse ÷ 6
+        ecart = round(cible - detenu, 2)
+        seuil = ORDRE_MIN if cible == 0 else moitie / 12  # une demi-voix : les prix seuls ne font plus d'ordre
+        if ecart >= seuil:
             ordres.append({"action": "acheter", "crypto": s, "montant": ecart})
-        elif ecart <= -ORDRE_MIN:
+        elif ecart <= -seuil:
             ordres.append({"action": "vendre", "crypto": s, "montant": min(-ecart, round(detenu, 2))})
     return sorted(ordres, key=lambda o: o["action"] == "acheter")
 
